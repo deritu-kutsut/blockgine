@@ -453,7 +453,7 @@ public final class EditorView implements RenderView {
     private List<RenderQueue> fixed() {
         int shapes = host.shapes();
         String problem = models.update();
-        if (problem != null) message(problem);
+        if (problem != null) message(language.sentence(problem));
         if (renewals != models.renewals()) {
             renewals = models.renewals();
             animated.clear();
@@ -652,6 +652,15 @@ public final class EditorView implements RenderView {
 
     boolean placing() {
         return placing != null;
+    }
+
+    /** The English name of what the panel on the right shows. */
+    String panelName() {
+        return panel().label;
+    }
+
+    String type(Component component) {
+        return host.serializer().type(component);
     }
 
     /** Whether the hand is in the middle of something. */
@@ -2047,6 +2056,7 @@ public final class EditorView implements RenderView {
         if (designs()) choices.add(new Choice("Screens of the game", () -> openScreens(false)));
         for (String which : commons) choices.add(new Choice(which, () -> enterCommon(which)));
         if (guide != null && !guide.open()) choices.add(new Choice("First steps", guide::begin));
+        if (guide != null && guide.offersCourses()) choices.add(new Choice("Tutorials", guide::choose));
         if (host.shares()) choices.add(new Choice("Share game", () -> {
             if (save()) onceWritten(host::share);
         }));
@@ -3221,6 +3231,10 @@ public final class EditorView implements RenderView {
         if (blueprint == null && guide != null && !guide.open()) {
             y += row * 1.25f;
             button(painter, "First steps", x, y, w, row, false, guide::begin);
+        }
+        if (blueprint == null && guide != null && guide.offersCourses()) {
+            y += row * 1.25f;
+            button(painter, "Tutorials", x, y, w, row, false, guide::choose);
         }
         if (blueprint == null) for (String which : host.commons()) {
             y += row * 1.25f;

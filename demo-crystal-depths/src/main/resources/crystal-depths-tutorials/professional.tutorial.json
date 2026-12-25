@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "id": "professional",
+  "version": "1.0.0",
+  "title": "Professional tutorial",
+  "steps": [
+    {"id": "script", "title": "Write a script", "description": "Place a script from the list Add. It holds rules of your own, written in a small language.", "highlight": "+ script|Search", "goal": {"type": "object-exists", "object": {"name": "script"}}},
+    {"id": "edit", "title": "Change the script", "description": "Press Edit script, change the message between quotes, and press Esc. It must have no mistake.", "highlight": "Edit script", "goal": {"type": "all", "conditions": [{"type": "property-changed", "object": {"name": "script"}, "property": "text", "component": "script"}, {"type": "host", "check": "scripts-ok"}]}},
+    {"id": "blueprint", "title": "Make a blueprint", "description": "Place a barrel, keep it selected and press Make blueprint, at the end of the values on the right. What you change in a blueprint changes in all that are placed.", "highlight": "Make blueprint|+ barrel|Search", "goal": {"type": "host", "check": "blueprint-placed"}},
+    {"id": "instance", "title": "Place another one", "description": "Find your blueprint under My blueprints, in the list Add, and place it: both share one file.", "highlight": "Search", "goal": {"type": "host", "check": "blueprint-placed"}},
+    {"id": "group", "title": "Group objects", "description": "Place two lights. In the list of objects, click on one, hold Shift and click on the other, then press Group.", "highlight": "Group|+ light|Search", "goal": {"type": "host", "check": "grouped"}},
+    {"id": "check", "title": "Check the level", "description": "Open Check, on the right. It lists what would stop the level from working.", "highlight": "Check", "goal": {"type": "host", "check": "panel:check"}},
+    {"id": "save", "title": "Save", "description": "A star in the button Save says that there is something to save. Press it, or Ctrl+S.", "highlight": "Save *|Save", "goal": {"type": "host", "check": "saved"}},
+    {"id": "play", "title": "Play it", "description": "Press Play to walk in your level. Esc and then Leave bring you back here.", "highlight": "Play", "goal": {"type": "event-received", "event": "played"}},
+    {"id": "share", "title": "Share it", "description": "Open Levels, on the right, and press Share. It makes one file with the whole game, for your friends.", "highlight": "Share game|Levels", "goal": {"type": "event-received", "event": "shared"}}
+  ]
+}

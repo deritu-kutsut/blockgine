@@ -27,7 +27,7 @@ public final class GltfImporter implements ModelImporter {
     private static final int MAX_MAP = 4096;
     private static final long MAX_MAP_PIXELS = 4L * MAX_MAP * MAX_MAP;
 
-    private static final Set<String> SUPPORTED = Set.of("KHR_materials_unlit", "KHR_materials_emissive_strength");
+    private static final Set<String> SUPPORTED = Set.of("KHR_materials_unlit", "KHR_materials_emissive_strength", "KHR_mesh_quantization", "KHR_texture_transform");
 
     @Override
     public List<String> extensions() {
@@ -41,7 +41,7 @@ public final class GltfImporter implements ModelImporter {
         } catch (AssetException e) {
             throw e;
         } catch (RuntimeException e) {
-            throw new AssetException(name + ": damaged glTF file (" + e.getMessage() + ")", e);
+            throw new AssetException(ImportText.of(ImportText.DAMAGED, name + " (" + e.getMessage() + ")"), e);
         }
     }
 
@@ -59,7 +59,7 @@ public final class GltfImporter implements ModelImporter {
             ByteBuffer chunk = null;
             String json;
             if (file.length >= 20 && data.getInt(0) == 0x46546C67) {
-                if (data.getInt(4) != 2) throw new AssetException(name + ": only glTF 2.0 is supported");
+                if (data.getInt(4) != 2) throw ImportText.error(ImportText.VERSION, name);
                 int jsonLength = data.getInt(12);
                 json = new String(file, 20, jsonLength, StandardCharsets.UTF_8);
                 int next = 20 + jsonLength;
@@ -74,9 +74,14 @@ public final class GltfImporter implements ModelImporter {
 
         ModelData read() {
             for (JsonElement required : array(root, "extensionsRequired")) {
-                if (!SUPPORTED.contains(required.getAsString())) {
-                    throw new AssetException(model.name + ": needs the unsupported extension " + required.getAsString());
-                }
+                String extension = required.getAsString();
+                if (SUPPORTED.contains(extension)) continue;
+                String text = switch (extension) {
+                    case "KHR_draco_mesh_compression", "EXT_meshopt_compression" -> ImportText.COMPRESSED;
+                    case "EXT_texture_webp", "KHR_texture_basisu" -> ImportText.IMAGE_FORMAT;
+                    default -> ImportText.EXTENSION;
+                };
+                throw ImportText.error(text, model.name + " (" + extension + ")");
             }
             readTextures();
             readMaterials();
@@ -109,10 +114,7 @@ public final class GltfImporter implements ModelImporter {
                 float[] color = floats(pbr, "baseColorFactor", 1, 1, 1, 1);
                 float[] emissive = floats(material, "emissiveFactor", 0, 0, 0);
                 int texture = -1;
-                if (pbr.has("baseColorTexture")) {
-                    int index = pbr.getAsJsonObject("baseColorTexture").get("index").getAsInt();
-                    texture = array(root, "textures").get(index).getAsJsonObject().get("source").getAsInt();
-                }
+                if (pbr.has("baseColorTexture")) texture = colour(pbr.getAsJsonObject("baseColorTexture"), model.materials.size());
                 int rough = pbr.has("metallicRoughnessTexture") ? map(pbr.getAsJsonObject("metallicRoughnessTexture"), "roughness and metal") : -1;
                 int normal = material.has("normalTexture") ? map(material.getAsJsonObject("normalTexture"), "normals") : -1;
                 float scale = normal < 0 || !material.getAsJsonObject("normalTexture").has("scale") ? 1 : material.getAsJsonObject("normalTexture").get("scale").getAsFloat();
@@ -137,6 +139,38 @@ public final class GltfImporter implements ModelImporter {
                         texture, glowing >= 0 ? 0 : Math.min(1, brightest * strength),
                         material.has("doubleSided") && material.get("doubleSided").getAsBoolean(), surface[0], surface[1], 0, maps));
             }
+        }
+
+        /** For each material whose image is moved or turned over its faces: two rows of three numbers. */
+        private final java.util.Map<Integer, float[]> moved = new java.util.HashMap<>();
+
+        /** The image of the colour of a material, or -1 when it cannot be used. */
+        private int colour(JsonObject reference, int material) {
+            JsonObject texture = array(root, "textures").get(reference.get("index").getAsInt()).getAsJsonObject();
+            int source = texture.has("source") ? texture.get("source").getAsInt() : -1;
+            byte[] bytes = source < 0 ? null : model.textures.get(source).bytes();
+            // WebP begins with RIFF and KTX2 with a sign and KTX.
+            if (bytes == null || bytes.length > 4 && (bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F' || bytes[1] == 'K' && bytes[2] == 'T' && bytes[3] == 'X')) {
+                warn(ImportText.IMAGE_FORMAT, model.name);
+                return -1;
+            }
+            int set = integer(reference, "texCoord", 0);
+            JsonObject extensions = reference.has("extensions") ? reference.getAsJsonObject("extensions") : new JsonObject();
+            if (extensions.has("KHR_texture_transform")) {
+                JsonObject transform = extensions.getAsJsonObject("KHR_texture_transform");
+                set = integer(transform, "texCoord", set);
+                float[] offset = floats(transform, "offset", 0, 0), scale = floats(transform, "scale", 1, 1);
+                float turn = transform.has("rotation") ? transform.get("rotation").getAsFloat() : 0;
+                float cos = (float) Math.cos(turn), sin = (float) Math.sin(turn);
+                moved.put(material, new float[] {cos * scale[0], sin * scale[1], offset[0], -sin * scale[0], cos * scale[1], offset[1]});
+            }
+            if (set != 0) warn(ImportText.UV_SET, model.name);
+            return source;
+        }
+
+        private void warn(String text, String detail) {
+            String warning = ImportText.of(text, detail);
+            if (!model.warnings.contains(warning)) model.warnings.add(warning);
         }
 
         private byte[] picture(JsonObject reference) throws java.io.IOException {
@@ -169,7 +203,7 @@ public final class GltfImporter implements ModelImporter {
                 if (counted.add(index)) mapPixels += pixels;
                 return index;
             } catch (java.io.IOException | RuntimeException e) {
-                model.warnings.add("The image of " + what + " is not used: " + e.getMessage());
+                model.warnings.add(ImportText.of(ImportText.IMAGE, model.name + " (" + what + ": " + e.getMessage() + ")"));
                 return -1;
             }
         }
@@ -197,7 +231,7 @@ public final class GltfImporter implements ModelImporter {
                     model.add(new ModelData.Texture("surface", Images.png(width, height, out)));
                     return model.textures.size() - 1;
                 } catch (java.io.IOException | RuntimeException e) {
-                    model.warnings.add("The image of occlusion is not used: " + e.getMessage());
+                    model.warnings.add(ImportText.of(ImportText.IMAGE, model.name + " (occlusion: " + e.getMessage() + ")"));
                     return -1;
                 }
             });
@@ -222,7 +256,7 @@ public final class GltfImporter implements ModelImporter {
                 out[0] *= (float) (rough / all);
                 out[1] *= (float) (metal / all);
             } catch (java.io.IOException | RuntimeException e) {
-                model.warnings.add("The image of roughness and metal cannot be read: " + e.getMessage());
+                model.warnings.add(ImportText.of(ImportText.IMAGE, model.name + " (roughness and metal: " + e.getMessage() + ")"));
                 out[1] = 0;
             }
             return out;
@@ -235,6 +269,7 @@ public final class GltfImporter implements ModelImporter {
             for (int i = 0; i < parents.length; i++) {
                 for (JsonElement child : array(nodes.get(i).getAsJsonObject(), "children")) parents[child.getAsInt()] = i;
             }
+            String[] names = names(nodes);
             for (int i = 0; i < parents.length; i++) {
                 JsonObject node = nodes.get(i).getAsJsonObject();
                 Vector3f translation = new Vector3f();
@@ -251,8 +286,34 @@ public final class GltfImporter implements ModelImporter {
                     rotation.set(r[0], r[1], r[2], r[3]);
                     scale.set(floats(node, "scale", 1, 1, 1));
                 }
-                model.nodes.add(new ModelData.Node(text(node, "name", "node" + i), parents[i], translation, rotation, scale));
+                model.nodes.add(new ModelData.Node(names[i], parents[i], translation, rotation, scale));
             }
+        }
+
+        /**
+         * Animations find their nodes by name. Blender may give a bone and an object the same one, so those that move keep it and the others get a
+         * number.
+         */
+        private String[] names(JsonArray nodes) {
+            Set<Integer> moving = new java.util.HashSet<>();
+            for (JsonElement animation : array(root, "animations")) {
+                for (JsonElement channel : array(animation.getAsJsonObject(), "channels")) {
+                    JsonObject target = channel.getAsJsonObject().getAsJsonObject("target");
+                    if (target.has("node")) moving.add(target.get("node").getAsInt());
+                }
+            }
+            for (JsonElement skin : array(root, "skins")) for (JsonElement joint : array(skin.getAsJsonObject(), "joints")) moving.add(joint.getAsInt());
+            String[] names = new String[nodes.size()];
+            Set<String> taken = new java.util.HashSet<>();
+            for (boolean first : new boolean[] {true, false}) {
+                for (int i = 0; i < names.length; i++) {
+                    if (moving.contains(i) != first) continue;
+                    String wanted = text(nodes.get(i).getAsJsonObject(), "name", "node" + i), name = wanted;
+                    for (int n = 2; !taken.add(name); n++) name = wanted + "_" + n;
+                    names[i] = name;
+                }
+            }
+            return names;
         }
 
         private void readSkins() {
@@ -280,7 +341,7 @@ public final class GltfImporter implements ModelImporter {
                 for (JsonElement element : mesh.getAsJsonArray("primitives")) {
                     JsonObject primitive = element.getAsJsonObject();
                     if (primitive.has("mode") && primitive.get("mode").getAsInt() != 4) {
-                        model.warnings.add("Skipped a primitive that is not made of triangles");
+                        warn(ImportText.SKIPPED, model.name + " (lines, points or strips)");
                         continue;
                     }
                     JsonObject attributes = primitive.getAsJsonObject("attributes");
@@ -296,16 +357,36 @@ public final class GltfImporter implements ModelImporter {
                     }
                     float[] normals = attributes.has("NORMAL") ? accessor(attributes.get("NORMAL").getAsInt()) : Geometry.normals(positions, indices);
                     float[] uvs = attributes.has("TEXCOORD_0") ? accessor(attributes.get("TEXCOORD_0").getAsInt()) : new float[count * 2];
+                    int material = primitive.has("material") ? primitive.get("material").getAsInt() : defaultMaterial();
+                    float[] move = moved.get(material);
+                    if (move != null) uvs = moved(uvs, move);
+                    if (attributes.has("COLOR_0") && painted(attributes.get("COLOR_0").getAsInt())) warn(ImportText.VERTEX_COLORS, model.name);
                     boolean skinned = skin >= 0 && attributes.has("JOINTS_0") && attributes.has("WEIGHTS_0");
                     int[] joints = skinned ? ints(accessor(attributes.get("JOINTS_0").getAsInt())) : null;
                     float[] weights = skinned ? accessor(attributes.get("WEIGHTS_0").getAsInt()) : null;
-                    int material = primitive.has("material") ? primitive.get("material").getAsInt() : defaultMaterial();
                     boolean bumpy = material >= 0 && material < model.materials.size() && model.materials.get(material).maps() != null && model.materials.get(material).maps().normal() >= 0;
                     float[] tangents = bumpy && attributes.has("TANGENT") ? accessor(attributes.get("TANGENT").getAsInt()) : null;
                     var made = new ModelData.Primitive(n, skinned ? skin : -1, material, positions, normals, uvs, indices, joints, weights, shapes(primitive, mesh, node, n), tangents);
                     model.primitives.add(bumpy && tangents == null ? Tangents.with(made, false) : made);
                 }
             }
+        }
+
+        private static float[] moved(float[] uvs, float[] m) {
+            float[] out = new float[uvs.length];
+            for (int i = 0; i + 1 < uvs.length; i += 2) {
+                out[i] = m[0] * uvs[i] + m[1] * uvs[i + 1] + m[2];
+                out[i + 1] = m[3] * uvs[i] + m[4] * uvs[i + 1] + m[5];
+            }
+            return out;
+        }
+
+        /** Whether vertex colours say anything: white ones change nothing. */
+        private boolean painted(int index) {
+            float[] colours = accessor(index);
+            int width = colours.length / Math.max(1, accessorCount(index));
+            for (int i = 0; i < colours.length; i++) if (i % Math.max(1, width) < 3 && colours[i] < 0.99f) return true;
+            return false;
         }
 
         private long shapeNumbers;
@@ -351,7 +432,7 @@ public final class GltfImporter implements ModelImporter {
                     JsonObject target = channel.getAsJsonObject("target");
                     String path = target.get("path").getAsString();
                     if (!target.has("node") || !Set.of("translation", "rotation", "scale", "weights").contains(path)) {
-                        model.warnings.add("Skipped the animation of something unknown");
+                        warn(ImportText.SKIPPED, model.name + " (animation)");
                         continue;
                     }
                     JsonObject sampler = samplers.get(channel.get("sampler").getAsInt()).getAsJsonObject();

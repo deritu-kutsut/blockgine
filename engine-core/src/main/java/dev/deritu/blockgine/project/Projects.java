@@ -72,7 +72,7 @@ public final class Projects {
     private static final int LOOK = 2, BLUEPRINTS = 3, STORY = 4, FOE = 5, OTHER_GOALS = 6, OWN_RULES = 7, FORMAT = 8, MAX_FILES = 4000, MAX_FILE = 32 * 1024 * 1024, MAX_SCENE = 16 * 1024 * 1024, MAX_PIECE = 4_000_000, MAX_ITEMS = 1_000_000, MAX_RULES = 100_000, MAX_TEXT = 64 * 1024 * 1024;
     private static final long MAX_TOTAL = 256L * 1024 * 1024;
     private static final Pattern ID = Pattern.compile("[a-z0-9][a-z0-9_-]{0,30}");
-    private static final Set<String> MODEL_FILES = Set.of("blocks", "glb", "gltf", "bin", "obj", "mtl", "bbmodel", "mob", "png", "jpg", "jpeg"), PICTURES = Set.of("png", "jpg", "jpeg");
+    private static final Set<String> MODEL_FILES = Set.of("blocks", "glb", "gltf", "bin", "obj", "mtl", "bbmodel", "mimodel", "miobject", "miframes", "mob", "png", "jpg", "jpeg"), PICTURES = Set.of("png", "jpg", "jpeg");
 
     /** {@code name} is what people see. */
     public record Game(String id, String name, Path folder) {}

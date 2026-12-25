@@ -59,6 +59,7 @@ public final class AssetDatabase {
         addImporter(new GltfImporter());
         addImporter(new ObjImporter());
         addImporter(new BlockbenchImporter());
+        addImporter(new MineImatorImporter(() -> extensions.minecraft));
         addImporter(extensions.blocks);
         addImporter(new MobImporter(() -> extensions.minecraft));
         mount(MobFiles.NAMESPACE, new MobFiles());
@@ -192,17 +193,32 @@ public final class AssetDatabase {
         byte[] bytes = read(id);
         Set<ResourceId> dependencies = new TreeSet<>();
         String folder = id.path().contains("/") ? id.path().substring(0, id.path().lastIndexOf('/') + 1) : "";
-        ModelData model = importer.load(id.toString(), bytes, path -> {
+        ModelImporter.Siblings reading = path -> {
             ResourceId sibling;
             try {
                 sibling = new ResourceId(id.namespace(), folder + path);
             } catch (IllegalArgumentException e) {
-                throw new AssetException(id + " points outside its folder: " + path);
+                throw ImportText.error(ImportText.FILE_NAME, id + " (" + path + ")");
             }
             byte[] data = read(sibling);
             register(sibling, data, Set.of());
             dependencies.add(sibling);
             return data;
+        };
+        ModelData model = importer.load(id.toString(), bytes, new ModelImporter.Siblings() {
+            @Override
+            public byte[] read(String path) {
+                return reading.read(path);
+            }
+
+            @Override
+            public List<String> list() {
+                try {
+                    return sources.get(id.namespace()).list().stream().filter(path -> path.startsWith(folder)).map(path -> path.substring(folder.length())).toList();
+                } catch (IOException e) {
+                    return List.of();
+                }
+            }
         });
         model.validate();
         register(id, bytes, dependencies);

@@ -129,6 +129,8 @@ public final class DepthsApp implements AutoCloseable {
         /** The {@link Difficulty#id} that was chosen the last time in the menu, or null for normal. */
         String difficulty;
         DepthsSteps.State steps = new DepthsSteps.State();
+        /** How far each tutorial of {@link DepthsTutorials} went, by its id. */
+        Map<String, DepthsSteps.State> tutorials = new TreeMap<>();
         Comfort comfort = new Comfort();
 
         /** What another thread can write. */
@@ -138,6 +140,8 @@ public final class DepthsApp implements AutoCloseable {
                 copy.levels = new TreeMap<>(levels);
                 copy.comfort = comfort.copy();
                 copy.steps = steps.copy();
+                copy.tutorials = new TreeMap<>();
+                tutorials.forEach((course, state) -> copy.tutorials.put(course, state.copy()));
                 // For an older version of the engine.
                 copy.volume = Math.round(comfort.general / 25f);
                 return copy;
@@ -404,12 +408,15 @@ public final class DepthsApp implements AutoCloseable {
         saved = last != null;
         collection = new Collection(saves);
         if (saved) collection.share(last);
-        language = new Language().addShipped(Language.class, "/blockgine/lang", LANGUAGES).addShipped(DepthsAssets.class, "/crystal-depths/lang", LANGUAGES).addFolder(folder.resolve("lang"));
+        language = new Language().addShipped(Language.class, "/blockgine/lang", LANGUAGES).addShipped(DepthsAssets.class, "/crystal-depths/lang", LANGUAGES).addShipped(DepthsAssets.class, DepthsTutorials.LANG, LANGUAGES).addFolder(folder.resolve("lang"));
         Settings loaded = saves.load("settings", Settings.class);
         if (loaded != null) settings = loaded;
         if (settings.levels == null) settings.levels = new TreeMap<>();
         if (settings.comfort == null) settings.comfort = new Comfort();
         settings.steps = settings.steps == null ? new DepthsSteps.State() : settings.steps.checked();
+        if (settings.tutorials == null) settings.tutorials = new TreeMap<>();
+        settings.tutorials.entrySet().removeIf(entry -> entry.getValue() == null || !DepthsTutorials.STEPS.containsKey(entry.getKey()));
+        settings.tutorials.forEach((course, state) -> state.checked(DepthsTutorials.STEPS.get(course).size()));
         afterSteps();
         settings.comfort.checked(settings.volume);
         settings.rayQuality = Math.clamp(settings.rayQuality, 0, 2);
@@ -1147,7 +1154,7 @@ public final class DepthsApp implements AutoCloseable {
 
     // ---- The first steps in the editor ----
 
-    /** For the editor of one game. */
+    /** For the editor of one game, whose steps are the first ones or those of a tutorial. */
     private final class Steps implements Guide.Keeper {
         private final String game;
 
@@ -1157,17 +1164,34 @@ public final class DepthsApp implements AutoCloseable {
 
         @Override
         public List<Guide.Step> steps() {
-            return DepthsSteps.ALL;
+            String course = courseOf(game);
+            return course == null ? DepthsSteps.ALL : DepthsTutorials.STEPS.get(course);
+        }
+
+        private DepthsSteps.State state() {
+            String course = courseOf(game);
+            return course == null ? settings.steps : settings.tutorials.get(course);
+        }
+
+        @Override
+        public List<Guide.Course> courses() {
+            return DepthsTutorials.COURSES;
+        }
+
+        @Override
+        public Guide.Course course() {
+            String course = courseOf(game);
+            return DepthsTutorials.COURSES.stream().filter(one -> one.id().equals(course)).findFirst().orElse(null);
         }
 
         @Override
         public boolean here() {
-            return game.equals(settings.steps.game);
+            return game.equals(state().game);
         }
 
         @Override
         public boolean offer() {
-            boolean first = !settings.steps.offered && settings.steps.game == null;
+            boolean first = !settings.steps.offered && settings.steps.game == null && courseOf(game) == null;
             if (!settings.steps.offered) {
                 settings.steps.offered = true;
                 saveSettings();
@@ -1177,57 +1201,78 @@ public final class DepthsApp implements AutoCloseable {
 
         @Override
         public int at() {
-            return settings.steps.at;
+            return state().at;
         }
 
         @Override
         public boolean open() {
-            return settings.steps.open;
+            return state().open;
         }
 
         @Override
         public void keep(int at, boolean open) {
-            settings.steps.at = at;
-            settings.steps.open = open;
+            state().at = at;
+            state().open = open;
             saveSettings();
         }
 
         @Override
         public void saw(String what) {
-            if (here() && settings.steps.seen.add(what)) saveSettings();
+            if (here() && state().seen.add(what)) saveSettings();
         }
 
         @Override
         public boolean seen(String what) {
-            return settings.steps.seen.contains(what);
+            return state().seen.contains(what);
         }
 
         @Override
         public void start() {
-            gameAction(DepthsApp.this::startSteps);
+            start(null);
+        }
+
+        @Override
+        public void start(String course) {
+            gameAction(() -> startSteps(course));
             if (editor != null && !message.isEmpty()) editor.message(message);
         }
     }
 
-    /** Opens the game of the first steps. It is one of their own, so what the player has made stays as it is, and so does what was made in it before. */
-    private void startSteps() {
-        DepthsSteps.State steps = settings.steps;
+    /** The tutorial that a game is for, or null. */
+    private String courseOf(String game) {
+        for (var entry : settings.tutorials.entrySet()) if (game != null && game.equals(entry.getValue().game)) return entry.getKey();
+        return null;
+    }
+
+    /** Whether a game was made for the first steps or for a tutorial. */
+    private boolean guided(String game) {
+        return game != null && (game.equals(settings.steps.game) || courseOf(game) != null);
+    }
+
+    /**
+     * Opens the game of the first steps, or with a {@code course} that of a tutorial. Each one is a game of its own, so what the player has made stays
+     * as it is, and so does what was made in it before.
+     */
+    private void startSteps(String course) {
+        DepthsSteps.State steps = course == null ? settings.steps : settings.tutorials.computeIfAbsent(course, id -> new DepthsSteps.State());
+        int all = course == null ? DepthsSteps.ALL.size() : DepthsTutorials.STEPS.get(course).size();
+        String name = course == null ? "First steps" : DepthsTutorials.COURSES.stream().filter(one -> one.id().equals(course)).findFirst().orElseThrow().title();
         Projects.Game game = steps.game == null ? null : projects.find(steps.game);
         message = "";
         if (game == null || !game.id().equals(steps.game)) {
-            game = projects.create(tr("First steps"), DepthsAssets.MAIN, Level.serializer().write(Level.first()));
+            game = projects.create(tr(name), DepthsAssets.MAIN, Level.serializer().write(Level.first()));
             saves.delete(runSlot(game));
             settings.levels.remove(game.id());
             steps.game = game.id();
             steps.at = 0;
             steps.seen.clear();
-        } else if (steps.at >= DepthsSteps.ALL.size()) {
+        } else if (steps.at >= all) {
             settings.levels.put(game.id(), DepthsEditor.another(game.folder(), Level.serializer().write(Level.first())));
             steps.at = 0;
             steps.seen.clear();
         }
         steps.open = true;
-        if (steps.before == null && !game.id().equals(settings.game)) steps.before = settings.game;
+        if (settings.steps.before == null && !game.id().equals(settings.game) && !guided(settings.game)) settings.steps.before = settings.game;
         settings.game = game.id();
         saveSettings();
         editor = null;
@@ -1237,7 +1282,7 @@ public final class DepthsApp implements AutoCloseable {
     /** The game that was chosen before them is chosen again. */
     private void afterSteps() {
         if (settings.steps.before == null) return;
-        if (settings.steps.game != null && settings.steps.game.equals(settings.game)) settings.game = settings.steps.before;
+        if (guided(settings.game)) settings.game = settings.steps.before;
         settings.steps.before = null;
         saveSettings();
     }

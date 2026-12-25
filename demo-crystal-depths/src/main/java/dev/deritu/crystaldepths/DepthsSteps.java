@@ -39,7 +39,12 @@ final class DepthsSteps {
 
         /** The file may say anything. */
         State checked() {
-            at = Math.clamp(at, 0, ALL.size());
+            return checked(ALL.size());
+        }
+
+        /** The same for steps of which there are so many. */
+        State checked(int steps) {
+            at = Math.clamp(at, 0, steps);
             if (seen == null) seen = new HashSet<>();
             seen.removeIf(Objects::isNull);
             return this;

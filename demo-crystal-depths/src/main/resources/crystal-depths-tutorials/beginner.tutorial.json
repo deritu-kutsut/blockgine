@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "id": "beginner",
+  "version": "1.0.0",
+  "title": "Beginner tutorial",
+  "steps": [
+    {"id": "camera", "title": "Move the camera", "description": "Hold the right button of the mouse over the level and drag to turn. Then move with W A S D, or go closer and further away with the wheel.", "goal": {"type": "host", "check": "camera-moved"}},
+    {"id": "place", "title": "Place a barrel", "description": "Everything that you can place is in the list Add, on the left. Write barrel in Search, click on it, and then click on the floor.", "highlight": "+ barrel|Search", "goal": {"type": "object-exists", "object": {"name": "barrel"}}},
+    {"id": "move", "title": "Move an object", "description": "Click on the barrel to select it, and drag one of the coloured arrows, or the point where they meet.", "goal": {"type": "property-changed", "object": {"name": "barrel"}, "property": "position"}},
+    {"id": "name", "title": "Give it a name", "description": "On the right, click on the value of Name, write loot and press Enter.", "highlight": "Name", "goal": {"type": "object-exists", "object": {"name": "loot"}}},
+    {"id": "duplicate", "title": "Make a copy", "description": "Press Duplicate, or Ctrl+D. The copy stays selected.", "highlight": "Duplicate", "goal": {"type": "host", "check": "object-added"}},
+    {"id": "delete", "title": "Delete it", "description": "Press Delete, or the key Del, to remove what is selected.", "highlight": "Delete", "goal": {"type": "host", "check": "object-deleted"}},
+    {"id": "undo", "title": "Take it back", "description": "Press Undo, or Ctrl+Z. Every change can be taken back.", "highlight": "Undo", "goal": {"type": "host", "check": "undone"}},
+    {"id": "save", "title": "Save", "description": "A star in the button Save says that there is something to save. Press it, or Ctrl+S.", "highlight": "Save *|Save", "goal": {"type": "host", "check": "saved"}},
+    {"id": "play", "title": "Play it", "description": "Press Play to walk in your level. Esc and then Leave bring you back here.", "highlight": "Play", "goal": {"type": "event-received", "event": "played"}}
+  ]
+}

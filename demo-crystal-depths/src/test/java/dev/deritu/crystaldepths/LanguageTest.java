@@ -40,7 +40,7 @@ class LanguageTest {
 
     @Test
     void everyTranslationIsCompleteAndKeepsItsHoles() throws IOException {
-        for (String part : List.of("/blockgine/lang/", "/crystal-depths/lang/")) {
+        for (String part : List.of("/blockgine/lang/", "/crystal-depths/lang/", DepthsTutorials.LANG + "/")) {
             Set<String> expected = new TreeSet<>(words(Language.class, part + "es.json").keySet());
             for (String code : DepthsApp.LANGUAGES) {
                 Map<String, String> read = words(Language.class, part + code + ".json");
@@ -60,6 +60,7 @@ class LanguageTest {
     void everythingOnScreenHasATranslation() throws IOException {
         Set<String> known = new TreeSet<>(words(Language.class, "/blockgine/lang/es.json").keySet());
         known.addAll(words(Language.class, "/crystal-depths/lang/es.json").keySet());
+        known.addAll(words(Language.class, DepthsTutorials.LANG + "/es.json").keySet());
         Set<String> used = new TreeSet<>();
         // Under its title a button of the panel only says the first word.
         for (String common : List.of(DepthsEditor.GAME_ITEMS, DepthsEditor.GAME_FOES, DepthsEditor.GAME_ABILITIES)) used.addAll(List.of(common, common.replace(" of the game", "")));

@@ -13,11 +13,13 @@
 
 **For who makes games**
 
+- Tutorials in the editor for beginners, intermediate and professional makers, with the button *Tutorials*. Each step notices when it is done.
 - Several games, each in one file to share. *First steps* teaches the editor, and *Check* says what the players cannot do.
 - Levels of any shape, built with the blocks of Minecraft, with ramps, water, winds, boxes and platforms, and blueprints that change in every level at once.
 - Own enemies, bosses, items, heroes, conversations, tasks and scenes without code, and scripts for the rest.
 - Goals other than a dungeon: waves, races, collecting and defending, with other cameras and a jump.
 - Two to four teams against each other: falls, flags, places to hold, collecting and races.
+- Models and animations from Blockbench (with meshes), Blender and Mine-imator, and [what to do when one cannot be read](docs/IMPORTING.md).
 - Plugins in Java bring whole games. They are contained, and each player accepts them.
 
 **Before changing to it:** everybody in a match needs the same version. Saves, levels and `.mygame` files of 0.1.0 go on working, but 0.1.0 does not open what this one shares if it uses something new.

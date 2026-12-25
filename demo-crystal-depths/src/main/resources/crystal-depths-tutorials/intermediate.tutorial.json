@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "id": "intermediate",
+  "version": "1.0.0",
+  "title": "Intermediate tutorial",
+  "steps": [
+    {"id": "button", "title": "A button", "description": "A button sends a signal, and whatever waits for that name answers. Look for button in the list Add and place it in the room where the players start.", "highlight": "+ button|Search", "goal": {"type": "object-exists", "object": {"name": "button"}}},
+    {"id": "gate", "title": "A gate that waits", "description": "Place a gate in the opening of the wall. It waits for the signal of the last button by itself. If it does not, select it and choose the signal in On, under Mover.", "highlight": "+ gate|Search", "goal": {"type": "host", "check": "gate-connected"}},
+    {"id": "signals", "title": "Follow the signals", "description": "Open Signals, on the right. It shows who sends each signal and who waits for it.", "highlight": "Signals", "goal": {"type": "host", "check": "panel:signals"}},
+    {"id": "light", "title": "Place a light", "description": "Look for light in the list Add and place it on the floor.", "highlight": "+ light|Search", "goal": {"type": "object-exists", "object": {"name": "light"}}},
+    {"id": "radius", "title": "Make it wider", "description": "Change its Radius with the minus and plus buttons, on the right. Its light reaches that far.", "highlight": "Radius", "goal": {"type": "property-changed", "object": {"name": "light"}, "property": "radius", "component": "light"}},
+    {"id": "component", "title": "Add a component", "description": "Keep the light selected. Then press + Mover, at the end of the values on the right: scroll down if you do not see it.", "highlight": "+ Mover", "goal": {"type": "component-exists", "object": {"name": "light"}, "component": "mover"}},
+    {"id": "value", "title": "Change a value", "description": "In Mover, set Move y to 2, so that the light rises.", "highlight": "Move y", "goal": {"type": "property-equals", "object": {"name": "light"}, "component": "mover", "property": "moveY", "value": 2}},
+    {"id": "check", "title": "Check the level", "description": "Open Check, on the right. It lists what would stop the level from working.", "highlight": "Check", "goal": {"type": "host", "check": "panel:check"}},
+    {"id": "play", "title": "Play it", "description": "Press Play. Step on the button to open the gate, and see the light rise. Esc and then Leave bring you back here.", "highlight": "Play", "goal": {"type": "event-received", "event": "played"}}
+  ]
+}

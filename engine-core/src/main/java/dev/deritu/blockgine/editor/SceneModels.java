@@ -1,17 +1,21 @@
 package dev.deritu.blockgine.editor;
 
+import dev.deritu.blockgine.asset.AssetDatabase;
 import dev.deritu.blockgine.asset.BakedMesh;
 import dev.deritu.blockgine.core.ResourceId;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /** The models that the editor shows. Another thread reads them, and reads all of them again when the player chooses other resource packs. */
 final class SceneModels {
     /** {@code problem} says why there is no mesh. */
     private record Made(BakedMesh mesh, String problem) {}
+
+    private static final Set<String> TOLD = Set.of("bbmodel", "gltf", "glb", "mimodel", "miobject");
 
     private final EditorHost host;
     private Map<String, CompletableFuture<Made>> made = new HashMap<>();
@@ -30,11 +34,19 @@ final class SceneModels {
         try {
             BakedMesh mesh = new BakedMesh(host.assets().model(ResourceId.parse(id)));
             if (mesh.indices.length == 0) throw new IllegalArgumentException(id + " has nothing to draw");
-            return new Made(mesh.simplify(), null);
+            return new Made(mesh.simplify(), warning(id));
         } catch (RuntimeException e) {
             // People bring any file here, and a damaged one can fail in any way.
             return new Made(null, String.valueOf(e.getMessage()));
         }
+    }
+
+    /** What a file of the creator lost on the way, or null. */
+    private String warning(String id) {
+        ResourceId resource = ResourceId.parse(id);
+        if (!TOLD.contains(AssetDatabase.extension(resource))) return null;
+        List<String> warnings = host.assets().model(resource).warnings;
+        return warnings.isEmpty() ? null : warnings.getFirst();
     }
 
     private CompletableFuture<Made> ask(String id) {

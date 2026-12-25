@@ -542,7 +542,7 @@ The collection of the players has a tab for the items of each game, which only t
 
 ## Your own models
 
-Put `.blocks`, `.glb`, `.gltf`, `.obj` or `.bbmodel` files in the folder `models` of the game. They show up under **My models**. The names may have letters, digits, `_`, `-` and `.`, without spaces. A model that the level already uses changes when you start Minecraft again.
+Put `.blocks`, `.glb`, `.gltf`, `.obj`, `.bbmodel`, `.mimodel` or `.miobject` files in the folder `models` of the game. [Models and animations from your tools](IMPORTING.md) says how to bring them from Blockbench, Blender and Mine-imator. They show up under **My models**. The names may have letters, digits, `_`, `-` and `.`, without spaces. A model that the level already uses changes when you start Minecraft again.
 
 The folder of a new game is `blockgine/games/<name>`, inside the Minecraft folder. The one of the first game is `blockgine/project`.
 
