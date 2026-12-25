@@ -1,0 +1,15 @@
+{
+  "blocks": [
+    {"mix": [{"id": "deepslate_bricks", "weight": 5}, {"id": "cracked_deepslate_bricks", "weight": 1}], "at": [-2, 0, -0.5], "size": [2, 1, 1]},
+    {"mix": [{"id": "stone_bricks", "weight": 10}, {"id": "cracked_stone_bricks", "weight": 2}, {"id": "mossy_stone_bricks", "weight": 1}, {"id": "andesite", "weight": 1}], "at": [-1, 1, -0.5], "size": [1, 2, 1]},
+    {"id": "stone_brick_wall", "state": "up=false,east=tall,west=tall", "at": [-2, 1, -0.5], "size": [1, 2, 1]},
+    {"mix": [{"id": "deepslate_tiles", "weight": 5}, {"id": "cracked_deepslate_tiles", "weight": 1}], "at": [-2, 3, -0.5], "size": [2, 1, 1]},
+    {"mix": [{"id": "deepslate_bricks", "weight": 5}, {"id": "cracked_deepslate_bricks", "weight": 1}], "at": [-0.5, 0, 0], "size": [1, 1, 2]},
+    {"mix": [{"id": "stone_bricks", "weight": 10}, {"id": "cracked_stone_bricks", "weight": 2}, {"id": "mossy_stone_bricks", "weight": 1}, {"id": "andesite", "weight": 1}], "at": [-0.5, 1, 0], "size": [1, 2, 1]},
+    {"id": "stone_brick_wall", "state": "up=false,north=tall,south=tall", "at": [-0.5, 1, 1], "size": [1, 2, 1]},
+    {"mix": [{"id": "deepslate_tiles", "weight": 5}, {"id": "cracked_deepslate_tiles", "weight": 1}], "at": [-0.5, 3, 0], "size": [1, 1, 2]},
+    {"mix": [{"id": "deepslate_bricks", "weight": 5}, {"id": "cracked_deepslate_bricks", "weight": 1}], "at": [-0.5, 0, -0.5]},
+    {"mix": [{"id": "stone_bricks", "weight": 10}, {"id": "cracked_stone_bricks", "weight": 2}, {"id": "mossy_stone_bricks", "weight": 1}, {"id": "andesite", "weight": 1}], "at": [-0.5, 1, -0.5], "size": [1, 2, 1]},
+    {"mix": [{"id": "deepslate_tiles", "weight": 5}, {"id": "cracked_deepslate_tiles", "weight": 1}], "at": [-0.5, 3, -0.5]}
+  ]
+}

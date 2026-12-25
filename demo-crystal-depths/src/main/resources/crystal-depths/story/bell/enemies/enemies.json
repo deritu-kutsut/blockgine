@@ -1,0 +1,473 @@
+{
+  "format": 1,
+  "entities": [
+    {
+      "id": 1,
+      "name": "The Gale",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game enemy",
+          "data": {
+            "name": "The Gale",
+            "look": "minecraft:mob/breeze.mob",
+            "size": 2.1,
+            "health": 2700.0,
+            "speed": 4.0,
+            "boss": true,
+            "width": 1.4,
+            "height": 3.2,
+            "holds": "",
+            "armor": 0,
+            "coins": 50,
+            "drops": "",
+            "chance": 1.0,
+            "moves": [
+              {
+                "kind": "Blow",
+                "damage": 11.0,
+                "windup": 0.6,
+                "rest": 1.6,
+                "range": 1.8,
+                "radius": 2.0,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 0,
+                "untilPhase": 0
+              },
+              {
+                "kind": "Volley",
+                "damage": 8.0,
+                "windup": 0.9,
+                "rest": 2.2,
+                "range": 14.0,
+                "radius": 2.0,
+                "howMany": 3,
+                "ammo": "wind_charge",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 0,
+                "untilPhase": 0
+              },
+              {
+                "kind": "Leap",
+                "damage": 15.0,
+                "windup": 0.9,
+                "rest": 2.0,
+                "range": 11.0,
+                "radius": 2.4,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 0,
+                "untilPhase": 0
+              },
+              {
+                "kind": "Summon",
+                "damage": 0.0,
+                "windup": 1.0,
+                "rest": 5.0,
+                "range": 20.0,
+                "radius": 2.0,
+                "howMany": 2,
+                "ammo": "",
+                "calls": "Gull of the Gale",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 1,
+                "untilPhase": 0
+              },
+              {
+                "kind": "Ring",
+                "damage": 8.0,
+                "windup": 1.1,
+                "rest": 2.2,
+                "range": 14.0,
+                "radius": 2.0,
+                "howMany": 10,
+                "ammo": "wind_charge",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 1,
+                "untilPhase": 0
+              },
+              {
+                "kind": "Shield",
+                "damage": 0.0,
+                "windup": 1.0,
+                "rest": 1.5,
+                "range": 3.0,
+                "radius": 2.0,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 6,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 8.0,
+                "sincePhase": 1,
+                "untilPhase": 0
+              }
+            ],
+            "phases": [
+              {
+                "below": 0.6,
+                "speed": 1.15,
+                "text": "Come, wings! Blow them off my roof!",
+                "signal": "gale angry"
+              }
+            ],
+            "weaknesses": []
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Gull of the Gale",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game enemy",
+          "data": {
+            "name": "Gull of the Gale",
+            "look": "minecraft:mob/phantom.mob",
+            "size": 0.8,
+            "health": 40.0,
+            "speed": 3.6,
+            "boss": false,
+            "width": 0.0,
+            "height": 0.0,
+            "holds": "",
+            "armor": 0,
+            "coins": 0,
+            "drops": "",
+            "chance": 1.0,
+            "moves": [
+              {
+                "kind": "Blow",
+                "damage": 7.0,
+                "windup": 0.7,
+                "rest": 1.6,
+                "range": 1.6,
+                "radius": 2.0,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 0,
+                "untilPhase": 0
+              }
+            ],
+            "phases": [],
+            "weaknesses": []
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Listener",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game enemy",
+          "data": {
+            "name": "Listener",
+            "look": "minecraft:mob/warden.mob",
+            "size": 1.0,
+            "health": 1900.0,
+            "speed": 2.7,
+            "boss": true,
+            "width": 0.0,
+            "height": 0.0,
+            "holds": "",
+            "armor": 0,
+            "coins": 100,
+            "drops": "",
+            "chance": 1.0,
+            "moves": [
+              {
+                "kind": "Blow",
+                "damage": 18.0,
+                "windup": 0.8,
+                "rest": 1.6,
+                "range": 2.4,
+                "radius": 2.0,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 0,
+                "untilPhase": 0
+              },
+              {
+                "kind": "Slam",
+                "damage": 24.0,
+                "windup": 1.2,
+                "rest": 2.2,
+                "range": 4.5,
+                "radius": 2.0,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 0,
+                "untilPhase": 0
+              },
+              {
+                "kind": "Sonic",
+                "damage": 22.0,
+                "windup": 1.3,
+                "rest": 2.4,
+                "range": 16.0,
+                "radius": 2.0,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 0,
+                "untilPhase": 2
+              },
+              {
+                "kind": "Darkness",
+                "damage": 0.0,
+                "windup": 1.0,
+                "rest": 2.0,
+                "range": 18.0,
+                "radius": 2.0,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 1,
+                "untilPhase": 2
+              },
+              {
+                "kind": "Summon",
+                "damage": 0.0,
+                "windup": 1.2,
+                "rest": 4.0,
+                "range": 20.0,
+                "radius": 2.0,
+                "howMany": 3,
+                "ammo": "",
+                "calls": "Sleepwalker",
+                "limit": 4,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 1,
+                "untilPhase": 2
+              },
+              {
+                "kind": "Shield",
+                "damage": 0.0,
+                "windup": 1.0,
+                "rest": 1.5,
+                "range": 3.0,
+                "radius": 2.0,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 8,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 9.0,
+                "sincePhase": 2,
+                "untilPhase": 0
+              },
+              {
+                "kind": "Circles",
+                "damage": 18.0,
+                "windup": 1.2,
+                "rest": 2.0,
+                "range": 16.0,
+                "radius": 1.8,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 2,
+                "untilPhase": 0
+              },
+              {
+                "kind": "Charge",
+                "damage": 22.0,
+                "windup": 1.1,
+                "rest": 2.4,
+                "range": 12.0,
+                "radius": 2.0,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 2,
+                "untilPhase": 0
+              }
+            ],
+            "phases": [
+              {
+                "below": 0.68,
+                "speed": 1.1,
+                "text": "Who... rings... Come to me. Come, all of you.",
+                "signal": "listener angry"
+              },
+              {
+                "below": 0.34,
+                "speed": 1.2,
+                "text": "Too loud. Too loud! Be quiet!",
+                "signal": "listener desperate"
+              }
+            ],
+            "weaknesses": []
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Sleepwalker",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game enemy",
+          "data": {
+            "name": "Sleepwalker",
+            "look": "minecraft:mob/drowned.mob",
+            "size": 1.0,
+            "health": 60.0,
+            "speed": 2.4,
+            "boss": false,
+            "width": 0.0,
+            "height": 0.0,
+            "holds": "",
+            "armor": 0,
+            "coins": 0,
+            "drops": "",
+            "chance": 1.0,
+            "moves": [
+              {
+                "kind": "Blow",
+                "damage": 8.0,
+                "windup": 0.8,
+                "rest": 1.7,
+                "range": 1.7,
+                "radius": 2.0,
+                "howMany": 5,
+                "ammo": "",
+                "calls": "",
+                "limit": 3,
+                "health": 40.0,
+                "effect": "",
+                "seconds": 4.0,
+                "sincePhase": 0,
+                "untilPhase": 0
+              }
+            ],
+            "phases": [],
+            "weaknesses": []
+          }
+        }
+      ]
+    }
+  ]
+}

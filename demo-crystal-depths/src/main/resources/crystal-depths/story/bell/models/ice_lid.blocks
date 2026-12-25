@@ -1,0 +1,6 @@
+{
+  "blocks": [
+    {"mix": [{"id": "packed_ice", "weight": 3}, {"id": "ice"}, {"id": "blue_ice"}], "at": [-2, -0.6, -2], "size": [4, 1, 4]},
+    {"mix": [{"id": "packed_ice", "weight": 2}, {"id": "blue_ice"}], "at": [-1, -0.35, -1.2], "size": [2, 1, 2]}
+  ]
+}

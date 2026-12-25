@@ -1,0 +1,418 @@
+{
+  "format": 1,
+  "entities": [
+    {
+      "id": 1,
+      "name": "Harpoon",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game item",
+          "data": {
+            "name": "Harpoon",
+            "text": "It has caught more boots than fish.",
+            "kind": "melee",
+            "look": "minecraft:trident",
+            "model": "",
+            "size": 1.0,
+            "rarity": "uncommon",
+            "price": 30,
+            "stack": 1,
+            "damage": 28.0,
+            "speed": 1.7,
+            "reach": 3.2,
+            "arc": 60.0,
+            "push": 3.0,
+            "projectile": "minecraft:arrow",
+            "flies": 22.0,
+            "spread": 0.0,
+            "radius": 0.0,
+            "ammo": "",
+            "cost": 0.0,
+            "health": 0.0,
+            "mana": 0.0,
+            "effect": "",
+            "level": 1,
+            "seconds": 5.0,
+            "slot": "body",
+            "armor": 4,
+            "pace": 1.0,
+            "enchants": true,
+            "signal": "",
+            "near": "",
+            "spent": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Bell Hammer",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game item",
+          "data": {
+            "name": "Bell Hammer",
+            "text": "The voice of the bell is in it. What it hits is slow to get up.",
+            "kind": "melee",
+            "look": "minecraft:mace",
+            "model": "",
+            "size": 1.0,
+            "rarity": "epic",
+            "price": 0,
+            "stack": 1,
+            "damage": 62.0,
+            "speed": 1.15,
+            "reach": 2.8,
+            "arc": 180.0,
+            "push": 9.0,
+            "projectile": "minecraft:arrow",
+            "flies": 22.0,
+            "spread": 0.0,
+            "radius": 0.0,
+            "ammo": "",
+            "cost": 0.0,
+            "health": 0.0,
+            "mana": 0.0,
+            "effect": "slowness",
+            "level": 3,
+            "seconds": 2.5,
+            "slot": "body",
+            "armor": 4,
+            "pace": 1.0,
+            "enchants": true,
+            "signal": "",
+            "near": "",
+            "spent": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Moon Shell",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game item",
+          "data": {
+            "name": "Moon Shell",
+            "text": "Hold it to your ear and it hums. Marta would know the tune.",
+            "kind": "key",
+            "look": "minecraft:nautilus_shell",
+            "model": "",
+            "size": 1.0,
+            "rarity": "rare",
+            "price": 0,
+            "stack": 3,
+            "damage": 24.0,
+            "speed": 1.6,
+            "reach": 2.4,
+            "arc": 120.0,
+            "push": 0.0,
+            "projectile": "minecraft:arrow",
+            "flies": 22.0,
+            "spread": 0.0,
+            "radius": 0.0,
+            "ammo": "",
+            "cost": 0.0,
+            "health": 0.0,
+            "mana": 0.0,
+            "effect": "",
+            "level": 1,
+            "seconds": 5.0,
+            "slot": "body",
+            "armor": 4,
+            "pace": 1.0,
+            "enchants": true,
+            "signal": "shell song",
+            "near": "",
+            "spent": false
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Pearl Charm",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game item",
+          "data": {
+            "name": "Pearl Charm",
+            "text": "It always brought her home.",
+            "kind": "worn",
+            "look": "minecraft:heart_of_the_sea",
+            "model": "",
+            "size": 1.0,
+            "rarity": "epic",
+            "price": 0,
+            "stack": 1,
+            "damage": 24.0,
+            "speed": 1.6,
+            "reach": 2.4,
+            "arc": 120.0,
+            "push": 0.0,
+            "projectile": "minecraft:arrow",
+            "flies": 22.0,
+            "spread": 0.0,
+            "radius": 0.0,
+            "ammo": "",
+            "cost": 0.0,
+            "health": 40.0,
+            "mana": 0.0,
+            "effect": "",
+            "level": 1,
+            "seconds": 5.0,
+            "slot": "offhand",
+            "armor": 2,
+            "pace": 1.0,
+            "enchants": true,
+            "signal": "",
+            "near": "",
+            "spent": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Warm Boots",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game item",
+          "data": {
+            "name": "Warm Boots",
+            "text": "Somebody\u0027s feet are cold now.",
+            "kind": "worn",
+            "look": "minecraft:leather_boots",
+            "model": "",
+            "size": 1.0,
+            "rarity": "uncommon",
+            "price": 25,
+            "stack": 1,
+            "damage": 24.0,
+            "speed": 1.6,
+            "reach": 2.4,
+            "arc": 120.0,
+            "push": 0.0,
+            "projectile": "minecraft:arrow",
+            "flies": 22.0,
+            "spread": 0.0,
+            "radius": 0.0,
+            "ammo": "",
+            "cost": 0.0,
+            "health": 0.0,
+            "mana": 0.0,
+            "effect": "",
+            "level": 1,
+            "seconds": 5.0,
+            "slot": "feet",
+            "armor": 3,
+            "pace": 1.1,
+            "enchants": true,
+            "signal": "",
+            "near": "",
+            "spent": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Wind Bread",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game item",
+          "data": {
+            "name": "Wind Bread",
+            "text": "Mostly air. You feel lighter.",
+            "kind": "food",
+            "look": "minecraft:bread",
+            "model": "",
+            "size": 1.0,
+            "rarity": "common",
+            "price": 6,
+            "stack": 16,
+            "damage": 24.0,
+            "speed": 1.6,
+            "reach": 2.4,
+            "arc": 120.0,
+            "push": 0.0,
+            "projectile": "minecraft:arrow",
+            "flies": 22.0,
+            "spread": 0.0,
+            "radius": 0.0,
+            "ammo": "",
+            "cost": 0.0,
+            "health": 35.0,
+            "mana": 0.0,
+            "effect": "speed",
+            "level": 1,
+            "seconds": 8.0,
+            "slot": "body",
+            "armor": 4,
+            "pace": 1.0,
+            "enchants": true,
+            "signal": "",
+            "near": "",
+            "spent": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Storm Tonic",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "game item",
+          "data": {
+            "name": "Storm Tonic",
+            "text": "For the top of the tower, and for what waits under it.",
+            "kind": "drink",
+            "look": "minecraft:honey_bottle",
+            "model": "",
+            "size": 1.0,
+            "rarity": "uncommon",
+            "price": 18,
+            "stack": 8,
+            "damage": 24.0,
+            "speed": 1.6,
+            "reach": 2.4,
+            "arc": 120.0,
+            "push": 0.0,
+            "projectile": "minecraft:arrow",
+            "flies": 22.0,
+            "spread": 0.0,
+            "radius": 0.0,
+            "ammo": "",
+            "cost": 0.0,
+            "health": 60.0,
+            "mana": 0.0,
+            "effect": "resistance",
+            "level": 1,
+            "seconds": 20.0,
+            "slot": "body",
+            "armor": 4,
+            "pace": 1.0,
+            "enchants": true,
+            "signal": "",
+            "near": "",
+            "spent": true
+          }
+        }
+      ]
+    }
+  ]
+}

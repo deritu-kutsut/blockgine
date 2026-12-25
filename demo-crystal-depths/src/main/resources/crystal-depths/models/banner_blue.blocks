@@ -1,0 +1,5 @@
+{
+  "blocks": [
+    {"id": "blue_wall_banner", "state": "facing=south", "at": [-0.5, 2.2, 0.73], "scale": 1.7}
+  ]
+}

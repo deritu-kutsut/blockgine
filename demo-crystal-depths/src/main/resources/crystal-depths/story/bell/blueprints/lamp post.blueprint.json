@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "entities": [
+    {
+      "id": 1,
+      "name": "lamp post",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "blueprint",
+          "data": {
+            "shared": ""
+          }
+        },
+        {
+          "type": "model",
+          "data": {
+            "model": "project:models/lamp_post.blocks",
+            "animation": "",
+            "roughness": -1.0,
+            "metallic": -1.0
+          }
+        },
+        {
+          "type": "collider",
+          "data": {
+            "width": 0.4,
+            "height": 3.0,
+            "depth": 0.4,
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0,
+            "followTurn": false
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "light",
+      "parent": 1,
+      "position": [
+        0.0,
+        2.4,
+        0.4
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "light",
+          "data": {
+            "red": 1.7,
+            "green": 1.15,
+            "blue": 0.6,
+            "radius": 10.0,
+            "offsetY": 0.0,
+            "flicker": 0.15,
+            "atNight": true
+          }
+        }
+      ]
+    }
+  ]
+}

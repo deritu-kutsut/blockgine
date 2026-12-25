@@ -1,0 +1,6 @@
+{
+  "blocks": [
+    {"id": "candle", "state": "candles=4,lit=true", "at": [-0.5, 0, -0.5], "scale": 1.2, "turn": [0, 20, 0], "glow": 0.7},
+    {"id": "candle", "state": "candles=1,lit=true", "at": [-0.16, 0, -0.4], "scale": 1.2, "glow": 0.7}
+  ]
+}

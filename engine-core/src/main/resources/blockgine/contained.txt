@@ -1,0 +1,396 @@
+# What the code of a contained plugin may use: nothing that is not written here. Allowed.java reads it.
+# "in" gives the package of the lines after it. Each class has the names of its fields and methods, "<init>" for its constructors.
+# A "*" is all that the class shows, and only classes of the engine may have it. A member that takes or gives a class that is not
+# in this file cannot be used either, so one that opens a file or a buffer is out even when it shares its name with another.
+# Before adding a line think of what the plugin could reach through it: a file, the network, another class, a thread, all the memory.
+
+in java.io
+ByteArrayInputStream: <init> available buf close count mark markSupported pos read readAllBytes readNBytes reset skip
+ByteArrayOutputStream: <init> buf close count reset size toByteArray toString write writeBytes writeTo
+DataInputStream: <init> read readBoolean readByte readChar readDouble readFloat readFully readInt readLine readLong readShort readUTF readUnsignedByte readUnsignedShort skipBytes
+DataOutputStream: <init> flush size write writeBoolean writeByte writeBytes writeChar writeChars writeDouble writeFloat writeInt writeLong writeShort writeUTF written
+EOFException: <init>
+IOException: <init>
+InputStream: <init> available close mark markSupported nullInputStream read readAllBytes readNBytes reset skip skipNBytes
+OutputStream: <init> close flush nullOutputStream write
+Serializable:
+UTFDataFormatException: <init>
+UncheckedIOException: <init>
+
+in java.lang
+ArithmeticException: <init>
+ArrayIndexOutOfBoundsException: <init>
+ArrayStoreException: <init>
+AssertionError: <init>
+AutoCloseable: close
+Boolean: <init> FALSE TRUE TYPE booleanValue compare compareTo equals hashCode logicalAnd logicalOr logicalXor parseBoolean toString valueOf
+Byte: <init> BYTES MAX_VALUE MIN_VALUE SIZE TYPE byteValue compare compareTo compareUnsigned decode doubleValue equals floatValue hashCode intValue longValue parseByte shortValue toString toUnsignedInt toUnsignedLong valueOf
+CharSequence: charAt chars codePoints compare getChars isEmpty length subSequence toString
+Character: <init> BYTES COMBINING_SPACING_MARK CONNECTOR_PUNCTUATION CONTROL CURRENCY_SYMBOL DASH_PUNCTUATION DECIMAL_DIGIT_NUMBER DIRECTIONALITY_ARABIC_NUMBER DIRECTIONALITY_BOUNDARY_NEUTRAL DIRECTIONALITY_COMMON_NUMBER_SEPARATOR DIRECTIONALITY_EUROPEAN_NUMBER DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR DIRECTIONALITY_EUROPEAN_NUMBER_TERMINATOR DIRECTIONALITY_FIRST_STRONG_ISOLATE DIRECTIONALITY_LEFT_TO_RIGHT DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING DIRECTIONALITY_LEFT_TO_RIGHT_ISOLATE DIRECTIONALITY_LEFT_TO_RIGHT_OVERRIDE DIRECTIONALITY_NONSPACING_MARK DIRECTIONALITY_OTHER_NEUTRALS DIRECTIONALITY_PARAGRAPH_SEPARATOR DIRECTIONALITY_POP_DIRECTIONAL_FORMAT DIRECTIONALITY_POP_DIRECTIONAL_ISOLATE DIRECTIONALITY_RIGHT_TO_LEFT DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC DIRECTIONALITY_RIGHT_TO_LEFT_EMBEDDING DIRECTIONALITY_RIGHT_TO_LEFT_ISOLATE DIRECTIONALITY_RIGHT_TO_LEFT_OVERRIDE DIRECTIONALITY_SEGMENT_SEPARATOR DIRECTIONALITY_UNDEFINED DIRECTIONALITY_WHITESPACE ENCLOSING_MARK END_PUNCTUATION FINAL_QUOTE_PUNCTUATION FORMAT INITIAL_QUOTE_PUNCTUATION LETTER_NUMBER LINE_SEPARATOR LOWERCASE_LETTER MATH_SYMBOL MAX_CODE_POINT MAX_HIGH_SURROGATE MAX_LOW_SURROGATE MAX_RADIX MAX_SURROGATE MAX_VALUE MIN_CODE_POINT MIN_HIGH_SURROGATE MIN_LOW_SURROGATE MIN_RADIX MIN_SUPPLEMENTARY_CODE_POINT MIN_SURROGATE MIN_VALUE MODIFIER_LETTER MODIFIER_SYMBOL NON_SPACING_MARK OTHER_LETTER OTHER_NUMBER OTHER_PUNCTUATION OTHER_SYMBOL PARAGRAPH_SEPARATOR PRIVATE_USE SIZE SPACE_SEPARATOR START_PUNCTUATION SURROGATE TITLECASE_LETTER TYPE UNASSIGNED UPPERCASE_LETTER charCount charValue codePointAt codePointBefore codePointCount compare compareTo digit equals forDigit getDirectionality getNumericValue getType hashCode highSurrogate isAlphabetic isBmpCodePoint isDefined isDigit isEmoji isEmojiComponent isEmojiModifier isEmojiModifierBase isEmojiPresentation isExtendedPictographic isHighSurrogate isISOControl isIdentifierIgnorable isIdeographic isJavaIdentifierPart isJavaIdentifierStart isJavaLetter isJavaLetterOrDigit isLetter isLetterOrDigit isLowSurrogate isLowerCase isMirrored isSpace isSpaceChar isSupplementaryCodePoint isSurrogate isSurrogatePair isTitleCase isUnicodeIdentifierPart isUnicodeIdentifierStart isUpperCase isValidCodePoint isWhitespace lowSurrogate offsetByCodePoints reverseBytes toChars toCodePoint toLowerCase toString toTitleCase toUpperCase valueOf
+Class: cast desiredAssertionStatus getName getSimpleName isInstance toString
+ClassCastException: <init>
+CloneNotSupportedException: <init>
+Cloneable:
+Comparable: compareTo
+Double: <init> BYTES MAX_EXPONENT MAX_VALUE MIN_EXPONENT MIN_NORMAL MIN_VALUE NEGATIVE_INFINITY NaN POSITIVE_INFINITY PRECISION SIZE TYPE byteValue compare compareTo doubleToLongBits doubleToRawLongBits doubleValue equals floatValue hashCode intValue isFinite isInfinite isNaN longBitsToDouble longValue max min parseDouble shortValue sum toHexString toString valueOf
+Enum: <init> clone compareTo equals getDeclaringClass hashCode name ordinal toString valueOf
+Error: <init>
+Exception: <init>
+Float: <init> BYTES MAX_EXPONENT MAX_VALUE MIN_EXPONENT MIN_NORMAL MIN_VALUE NEGATIVE_INFINITY NaN POSITIVE_INFINITY PRECISION SIZE TYPE byteValue compare compareTo doubleValue equals float16ToFloat floatToFloat16 floatToIntBits floatToRawIntBits floatValue hashCode intBitsToFloat intValue isFinite isInfinite isNaN longValue max min parseFloat shortValue sum toHexString toString valueOf
+IllegalArgumentException: <init>
+IllegalStateException: <init>
+IncompatibleClassChangeError: <init>
+IndexOutOfBoundsException: <init>
+Integer: <init> BYTES MAX_VALUE MIN_VALUE SIZE TYPE bitCount byteValue compare compareTo compareUnsigned compress decode divideUnsigned doubleValue equals expand floatValue hashCode highestOneBit intValue longValue lowestOneBit max min numberOfLeadingZeros numberOfTrailingZeros parseInt parseUnsignedInt remainderUnsigned reverse reverseBytes rotateLeft rotateRight shortValue signum sum toBinaryString toHexString toOctalString toString toUnsignedLong toUnsignedString valueOf
+InterruptedException: <init>
+Iterable: forEach iterator
+LinkageError: <init>
+Long: <init> BYTES MAX_VALUE MIN_VALUE SIZE TYPE bitCount byteValue compare compareTo compareUnsigned compress decode divideUnsigned doubleValue equals expand floatValue hashCode highestOneBit intValue longValue lowestOneBit max min numberOfLeadingZeros numberOfTrailingZeros parseLong parseUnsignedLong remainderUnsigned reverse reverseBytes rotateLeft rotateRight shortValue signum sum toBinaryString toHexString toOctalString toString toUnsignedString valueOf
+MatchException: <init>
+Math: E IEEEremainder PI TAU abs absExact acos addExact asin atan atan2 cbrt ceil ceilDiv ceilDivExact ceilMod clamp copySign cos cosh decrementExact divideExact exp expm1 floor floorDiv floorDivExact floorMod fma getExponent hypot incrementExact log log10 log1p max min multiplyExact multiplyFull multiplyHigh negateExact nextAfter nextDown nextUp pow powExact random rint round scalb signum sin sinh sqrt subtractExact tan tanh toDegrees toIntExact toRadians ulp unsignedMultiplyExact unsignedMultiplyHigh unsignedPowExact
+NegativeArraySizeException: <init>
+NoSuchFieldError: <init>
+NullPointerException: <init>
+Number: <init> byteValue doubleValue floatValue intValue longValue shortValue
+NumberFormatException: <init>
+Object: <init> clone equals getClass hashCode toString
+OutOfMemoryError: <init>
+Record: <init> equals hashCode toString
+Runnable: run
+RuntimeException: <init>
+SecurityException: <init>
+Short: <init> BYTES MAX_VALUE MIN_VALUE SIZE TYPE byteValue compare compareTo compareUnsigned decode doubleValue equals floatValue hashCode intValue longValue parseShort reverseBytes shortValue toString toUnsignedInt toUnsignedLong valueOf
+StackOverflowError: <init>
+StrictMath: E IEEEremainder PI TAU abs absExact acos addExact asin atan atan2 cbrt ceil ceilDiv ceilDivExact ceilMod clamp copySign cos cosh decrementExact divideExact exp expm1 floor floorDiv floorDivExact floorMod fma getExponent hypot incrementExact log log10 log1p max min multiplyExact multiplyFull multiplyHigh negateExact nextAfter nextDown nextUp pow powExact random rint round scalb signum sin sinh sqrt subtractExact tan tanh toDegrees toIntExact toRadians ulp unsignedMultiplyExact unsignedMultiplyHigh unsignedPowExact
+String: <init> CASE_INSENSITIVE_ORDER charAt chars codePointAt codePointBefore codePointCount codePoints compareTo compareToIgnoreCase concat contains contentEquals copyValueOf endsWith equals equalsIgnoreCase format formatted getBytes getChars hashCode indent indexOf isBlank isEmpty join lastIndexOf length lines matches offsetByCodePoints regionMatches repeat replace replaceAll replaceFirst split startsWith strip stripIndent stripLeading stripTrailing subSequence substring toCharArray toLowerCase toString toUpperCase transform translateEscapes trim valueOf
+StringBuffer: <init> append appendCodePoint capacity charAt chars codePointAt codePointBefore codePointCount codePoints compareTo delete deleteCharAt ensureCapacity getChars indexOf insert lastIndexOf length offsetByCodePoints replace reverse setCharAt setLength subSequence substring toString trimToSize
+StringBuilder: <init> append appendCodePoint capacity charAt chars codePointAt codePointBefore codePointCount codePoints compareTo delete deleteCharAt ensureCapacity getChars indexOf insert lastIndexOf length offsetByCodePoints replace reverse setCharAt setLength subSequence substring toString trimToSize
+StringIndexOutOfBoundsException: <init>
+System: arraycopy currentTimeMillis getLogger identityHashCode lineSeparator nanoTime
+System$Logger: getName isLoggable log
+System$Logger$Level: ALL DEBUG ERROR INFO OFF TRACE WARNING getName getSeverity valueOf values
+Throwable: <init> addSuppressed getCause getLocalizedMessage getMessage getSuppressed initCause toString
+UnsupportedOperationException: <init>
+VirtualMachineError: <init>
+
+in java.nio.charset
+Charset: name toString
+StandardCharsets: ISO_8859_1 US_ASCII UTF_16 UTF_16BE UTF_16LE UTF_32 UTF_32BE UTF_32LE UTF_8
+
+in java.util
+AbstractCollection: <init> add addAll clear contains containsAll isEmpty iterator remove removeAll retainAll size toArray toString
+AbstractList: <init> add addAll clear equals get hashCode indexOf iterator lastIndexOf listIterator modCount remove removeRange set subList
+AbstractMap: <init> clear clone containsKey containsValue entrySet equals get hashCode isEmpty keySet put putAll remove size toString values
+AbstractQueue: <init> add addAll clear element remove
+AbstractSequentialList: <init> add addAll get iterator listIterator remove set
+AbstractSet: <init> equals hashCode removeAll
+ArrayDeque: <init> add addAll addFirst addLast clear clone contains descendingIterator element forEach getFirst getLast isEmpty iterator offer offerFirst offerLast peek peekFirst peekLast poll pollFirst pollLast pop push remove removeAll removeFirst removeFirstOccurrence removeIf removeLast removeLastOccurrence retainAll size toArray
+ArrayList: <init> add addAll addFirst addLast clear clone contains ensureCapacity equals forEach get getFirst getLast hashCode indexOf isEmpty iterator lastIndexOf listIterator remove removeAll removeFirst removeIf removeLast removeRange replaceAll retainAll set size sort subList toArray trimToSize
+Arrays: asList binarySearch compare compareUnsigned copyOf copyOfRange deepEquals deepHashCode deepToString equals fill hashCode mismatch setAll sort stream toString
+BitSet: <init> and andNot cardinality clear clone equals flip get hashCode intersects isEmpty length nextClearBit nextSetBit or previousClearBit previousSetBit set size stream toByteArray toLongArray toString valueOf xor
+Collection: add addAll clear contains containsAll equals hashCode isEmpty iterator remove removeAll removeIf retainAll size stream toArray
+Collections: EMPTY_LIST EMPTY_MAP EMPTY_SET addAll asLifoQueue binarySearch checkedCollection checkedList checkedMap checkedNavigableMap checkedNavigableSet checkedQueue checkedSet checkedSortedMap checkedSortedSet copy disjoint emptyIterator emptyList emptyListIterator emptyMap emptyNavigableMap emptyNavigableSet emptySet emptySortedMap emptySortedSet fill frequency indexOfSubList lastIndexOfSubList list max min nCopies newSequencedSetFromMap newSetFromMap replaceAll reverse reverseOrder rotate shuffle singleton singletonList singletonMap sort swap synchronizedCollection synchronizedList synchronizedMap synchronizedNavigableMap synchronizedNavigableSet synchronizedSet synchronizedSortedMap synchronizedSortedSet unmodifiableCollection unmodifiableList unmodifiableMap unmodifiableNavigableMap unmodifiableNavigableSet unmodifiableSequencedCollection unmodifiableSequencedMap unmodifiableSequencedSet unmodifiableSet unmodifiableSortedMap unmodifiableSortedSet
+Comparator: compare comparing comparingDouble comparingInt comparingLong equals naturalOrder nullsFirst nullsLast reverseOrder reversed thenComparing thenComparingDouble thenComparingInt thenComparingLong
+ConcurrentModificationException: <init>
+Deque: add addAll addFirst addLast contains descendingIterator element getFirst getLast iterator offer offerFirst offerLast peek peekFirst peekLast poll pollFirst pollLast pop push remove removeFirst removeFirstOccurrence removeLast removeLastOccurrence reversed size
+DoubleSummaryStatistics: <init> accept combine getAverage getCount getMax getMin getSum toString
+EmptyStackException: <init>
+EnumMap: <init> clear clone containsKey containsValue entrySet equals get hashCode keySet put putAll remove size values
+EnumSet: allOf clone complementOf copyOf noneOf of range
+HashMap: <init> clear clone compute computeIfAbsent computeIfPresent containsKey containsValue entrySet forEach get getOrDefault isEmpty keySet merge newHashMap put putAll putIfAbsent remove replace replaceAll size values
+HashSet: <init> add clear clone contains isEmpty iterator newHashSet remove size toArray
+HexFormat: delimiter equals formatHex fromHexDigit fromHexDigits fromHexDigitsToLong hashCode isHexDigit isUpperCase of ofDelimiter parseHex prefix suffix toHexDigits toHighHexDigit toLowHexDigit toString withDelimiter withLowerCase withPrefix withSuffix withUpperCase
+IdentityHashMap: <init> clear clone containsKey containsValue entrySet equals forEach get hashCode isEmpty keySet put putAll remove replace replaceAll size values
+IllegalFormatException: <init>
+InputMismatchException: <init>
+IntSummaryStatistics: <init> accept combine getAverage getCount getMax getMin getSum toString
+Iterator: forEachRemaining hasNext next remove
+LinkedHashMap: <init> clear containsValue entrySet forEach get getOrDefault keySet newLinkedHashMap putFirst putLast removeEldestEntry replaceAll reversed sequencedEntrySet sequencedKeySet sequencedValues values
+LinkedHashSet: <init> addFirst addLast getFirst getLast newLinkedHashSet removeFirst removeLast reversed
+LinkedList: <init> add addAll addFirst addLast clear clone contains descendingIterator element get getFirst getLast indexOf lastIndexOf listIterator offer offerFirst offerLast peek peekFirst peekLast poll pollFirst pollLast pop push remove removeFirst removeFirstOccurrence removeLast removeLastOccurrence reversed set size toArray
+List: add addAll addFirst addLast clear contains containsAll copyOf equals get getFirst getLast hashCode indexOf isEmpty iterator lastIndexOf listIterator of remove removeAll removeFirst removeLast replaceAll retainAll reversed set size sort subList toArray
+ListIterator: add hasNext hasPrevious next nextIndex previous previousIndex remove set
+Locale: ENGLISH ROOT US equals hashCode toString
+LongSummaryStatistics: <init> accept combine getAverage getCount getMax getMin getSum toString
+Map: clear compute computeIfAbsent computeIfPresent containsKey containsValue copyOf entry entrySet equals forEach get getOrDefault hashCode isEmpty keySet merge of ofEntries put putAll putIfAbsent remove replace replaceAll size values
+Map$Entry: comparingByKey comparingByValue copyOf equals getKey getValue hashCode setValue
+MissingFormatArgumentException: <init>
+NavigableMap: ceilingEntry ceilingKey descendingKeySet descendingMap firstEntry floorEntry floorKey headMap higherEntry higherKey lastEntry lowerEntry lowerKey navigableKeySet pollFirstEntry pollLastEntry reversed subMap tailMap
+NavigableSet: ceiling descendingIterator descendingSet floor headSet higher iterator lower pollFirst pollLast removeFirst removeLast reversed subSet tailSet
+NoSuchElementException: <init>
+Objects: checkFromIndexSize checkFromToIndex checkIndex compare deepEquals equals hash hashCode isNull nonNull requireNonNull requireNonNullElse requireNonNullElseGet toIdentityString toString
+Optional: empty equals filter flatMap get hashCode ifPresent ifPresentOrElse isEmpty isPresent map of ofNullable or orElse orElseGet orElseThrow stream toString
+OptionalDouble: empty equals getAsDouble hashCode ifPresent ifPresentOrElse isEmpty isPresent of orElse orElseGet orElseThrow stream toString
+OptionalInt: empty equals getAsInt hashCode ifPresent ifPresentOrElse isEmpty isPresent of orElse orElseGet orElseThrow stream toString
+OptionalLong: empty equals getAsLong hashCode ifPresent ifPresentOrElse isEmpty isPresent of orElse orElseGet orElseThrow stream toString
+PriorityQueue: <init> add clear comparator contains forEach iterator offer peek poll remove removeAll removeIf retainAll size toArray
+Queue: add element offer peek poll remove
+Random: <init> doubles ints longs next nextBoolean nextBytes nextDouble nextFloat nextGaussian nextInt nextLong setSeed
+RandomAccess:
+SequencedCollection: addFirst addLast getFirst getLast removeFirst removeLast reversed
+SequencedMap: firstEntry lastEntry pollFirstEntry pollLastEntry putFirst putLast reversed sequencedEntrySet sequencedKeySet sequencedValues
+SequencedSet: reversed
+Set: add addAll clear contains containsAll copyOf equals hashCode isEmpty iterator of remove removeAll retainAll size toArray
+SortedMap: comparator entrySet firstKey headMap keySet lastKey putFirst putLast reversed subMap tailMap values
+SortedSet: addFirst addLast comparator first getFirst getLast headSet last removeFirst removeLast reversed subSet tailSet
+StringJoiner: <init> add length merge setEmptyValue toString
+TreeMap: <init> ceilingEntry ceilingKey clear clone comparator compute computeIfAbsent computeIfPresent containsKey containsValue descendingKeySet descendingMap entrySet firstEntry firstKey floorEntry floorKey forEach get headMap higherEntry higherKey keySet lastEntry lastKey lowerEntry lowerKey merge navigableKeySet pollFirstEntry pollLastEntry put putAll putFirst putIfAbsent putLast remove replace replaceAll size subMap tailMap values
+TreeSet: <init> add addAll addFirst addLast ceiling clear clone comparator contains descendingIterator descendingSet first floor headSet higher isEmpty iterator last lower pollFirst pollLast remove size subSet tailSet
+
+in java.util.concurrent.atomic
+AtomicBoolean: <init> compareAndSet get getAndSet set toString
+AtomicInteger: <init> accumulateAndGet addAndGet compareAndSet decrementAndGet get getAndAccumulate getAndAdd getAndDecrement getAndIncrement getAndSet getAndUpdate incrementAndGet intValue set toString updateAndGet
+AtomicLong: <init> accumulateAndGet addAndGet compareAndSet decrementAndGet get getAndAccumulate getAndAdd getAndDecrement getAndIncrement getAndSet getAndUpdate incrementAndGet longValue set toString updateAndGet
+AtomicReference: <init> accumulateAndGet compareAndSet get getAndAccumulate getAndSet getAndUpdate set toString updateAndGet
+
+in java.util.function
+BiConsumer: accept andThen
+BiFunction: andThen apply
+BiPredicate: and negate or test
+BinaryOperator: maxBy minBy
+BooleanSupplier: getAsBoolean
+Consumer: accept andThen
+DoubleBinaryOperator: applyAsDouble
+DoubleConsumer: accept andThen
+DoubleFunction: apply
+DoublePredicate: and negate or test
+DoubleSupplier: getAsDouble
+DoubleToIntFunction: applyAsInt
+DoubleToLongFunction: applyAsLong
+DoubleUnaryOperator: andThen applyAsDouble compose identity
+Function: andThen apply compose identity
+IntBinaryOperator: applyAsInt
+IntConsumer: accept andThen
+IntFunction: apply
+IntPredicate: and negate or test
+IntSupplier: getAsInt
+IntToDoubleFunction: applyAsDouble
+IntToLongFunction: applyAsLong
+IntUnaryOperator: andThen applyAsInt compose identity
+LongBinaryOperator: applyAsLong
+LongConsumer: accept andThen
+LongFunction: apply
+LongPredicate: and negate or test
+LongSupplier: getAsLong
+LongToDoubleFunction: applyAsDouble
+LongToIntFunction: applyAsInt
+LongUnaryOperator: andThen applyAsLong compose identity
+ObjDoubleConsumer: accept
+ObjIntConsumer: accept
+ObjLongConsumer: accept
+Predicate: and isEqual negate not or test
+Supplier: get
+ToDoubleBiFunction: applyAsDouble
+ToDoubleFunction: applyAsDouble
+ToIntBiFunction: applyAsInt
+ToIntFunction: applyAsInt
+ToLongBiFunction: applyAsLong
+ToLongFunction: applyAsLong
+UnaryOperator: identity
+
+in java.util.random
+RandomGenerator: nextBoolean nextBytes nextDouble nextExponential nextFloat nextGaussian nextInt nextLong
+
+in java.util.regex
+MatchResult: end group groupCount hasMatch namedGroups start
+Matcher: appendReplacement appendTail end find group groupCount hitEnd lookingAt matches pattern quoteReplacement region regionEnd regionStart replaceAll replaceFirst results start toMatchResult toString
+Pattern: CASE_INSENSITIVE COMMENTS DOTALL LITERAL MULTILINE UNICODE_CASE UNICODE_CHARACTER_CLASS UNIX_LINES compile flags matcher matches pattern quote split toString
+PatternSyntaxException: <init>
+
+in java.util.stream
+BaseStream: close iterator onClose sequential unordered
+Collector: accumulator characteristics combiner finisher of supplier
+Collectors: averagingDouble averagingInt averagingLong collectingAndThen counting filtering flatMapping groupingBy joining mapping maxBy minBy partitioningBy reducing summarizingDouble summarizingInt summarizingLong summingDouble summingInt summingLong teeing toCollection toList toMap toSet toUnmodifiableList toUnmodifiableMap toUnmodifiableSet
+DoubleStream: allMatch anyMatch average boxed builder collect concat count distinct dropWhile empty filter findAny findFirst flatMap forEach forEachOrdered generate iterate iterator limit map mapMulti mapToInt mapToLong mapToObj max min noneMatch of peek reduce sequential skip sorted sum summaryStatistics takeWhile toArray
+IntStream: allMatch anyMatch asDoubleStream asLongStream average boxed builder collect concat count distinct dropWhile empty filter findAny findFirst flatMap forEach forEachOrdered generate iterate iterator limit map mapMulti mapToDouble mapToLong mapToObj max min noneMatch of peek range rangeClosed reduce sequential skip sorted sum summaryStatistics takeWhile toArray
+LongStream: allMatch anyMatch asDoubleStream average boxed builder collect concat count distinct dropWhile empty filter findAny findFirst flatMap forEach forEachOrdered generate iterate iterator limit map mapMulti mapToDouble mapToInt mapToObj max min noneMatch of peek range rangeClosed reduce sequential skip sorted sum summaryStatistics takeWhile toArray
+Stream: allMatch anyMatch builder collect concat count distinct dropWhile empty filter findAny findFirst flatMap flatMapToDouble flatMapToInt flatMapToLong forEach forEachOrdered generate iterate limit map mapMulti mapMultiToDouble mapMultiToInt mapMultiToLong mapToDouble mapToInt mapToLong max min noneMatch of ofNullable peek reduce skip sorted takeWhile toArray toList
+Stream$Builder: accept add build
+
+in org.joml
+AxisAngle4f: <init> angle clone equals get hashCode normalize rotate set toString transform x y z
+FrustumIntersection: <init> INSIDE INTERSECT OUTSIDE PLANE_MASK_NX PLANE_MASK_NY PLANE_MASK_NZ PLANE_MASK_PX PLANE_MASK_PY PLANE_MASK_PZ PLANE_NX PLANE_NY PLANE_NZ PLANE_PX PLANE_PY PLANE_PZ distanceToPlane intersectAab intersectSphere set testAab testLineSegment testPlaneXY testPlaneXZ testPoint testSphere
+Interpolationf: <init> dFdxLinear dFdyLinear interpolateTriangle interpolationFactorsTriangle
+Intersectionf: <init> AAR_SIDE_MAXX AAR_SIDE_MAXY AAR_SIDE_MINX AAR_SIDE_MINY INSIDE ONE_INTERSECTION OUTSIDE POINT_ON_TRIANGLE_EDGE_01 POINT_ON_TRIANGLE_EDGE_12 POINT_ON_TRIANGLE_EDGE_20 POINT_ON_TRIANGLE_FACE POINT_ON_TRIANGLE_VERTEX_0 POINT_ON_TRIANGLE_VERTEX_1 POINT_ON_TRIANGLE_VERTEX_2 TWO_INTERSECTION distancePointLine distancePointPlane findClosestPointOnLineSegment findClosestPointOnPlane findClosestPointOnRectangle findClosestPointOnTriangle findClosestPointsLineSegmentTriangle findClosestPointsLineSegments intersectCircleCircle intersectLineCircle intersectLineLine intersectLineSegmentAab intersectLineSegmentAar intersectLineSegmentPlane intersectLineSegmentTriangle intersectPlaneSphere intersectPlaneSweptSphere intersectPolygonRay intersectRayAab intersectRayAar intersectRayCircle intersectRayLine intersectRayLineSegment intersectRayPlane intersectRaySphere intersectRayTriangle intersectRayTriangleFront intersectSphereSphere intersectSphereTriangle intersectSweptSphereTriangle testAabAab testAabPlane testAabSphere testAarAar testAarCircle testAarLine testCircleCircle testCircleTriangle testLineCircle testLineSegmentSphere testLineSegmentTriangle testMovingCircleCircle testObOb testPlaneSphere testPlaneSweptSphere testPointAar testPointCircle testPointInTriangle testPointTriangle testPolygonPolygon testRayAab testRayAar testRayCircle testRaySphere testRayTriangle testRayTriangleFront testSphereSphere
+Math: <init> ONE_OVER_PI ONE_OVER_PI_f PI PI_OVER_2 PI_OVER_2_f PI_OVER_4 PI_OVER_4_f PI_TIMES_2 PI_TIMES_2_f PI_f abs acos asin atan2 biLerp ceil clamp cos cosFromSin exp floor fma invsqrt isFinite lerp max min random round roundHalfDown roundHalfEven roundHalfUp roundLongHalfDown roundLongHalfEven roundLongHalfUp roundLongUsing roundUsing safeAcos safeAsin signum sin sqrt tan toDegrees toRadians triLerp
+Matrix2f: <init> add clone determinant equals get getColumn getRotation getRow getScale getTransposed hashCode identity invert isFinite lerp m00 m01 m10 m11 mul mulComponentWise mulLocal normal normalizedPositiveX normalizedPositiveY positiveX positiveY rotate rotateLocal rotation scale scaleLocal scaling set setColumn setRow sub swap toString transform transformTranspose transpose zero
+Matrix2fc: add determinant equals get getColumn getRotation getRow getScale getTransposed invert isFinite lerp m00 m01 m10 m11 mul mulComponentWise mulLocal normal normalizedPositiveX normalizedPositiveY positiveX positiveY rotate rotateLocal scale scaleLocal sub transform transformTranspose transpose
+Matrix3d: <init> add clone cofactor determinant equals get getColumn getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZYX getFloats getNormalizedRotation getRotation getRow getRowColumn getScale getTransposed getTransposedFloats getUnnormalizedRotation hashCode identity invert isFinite lerp lookAlong m00 m01 m02 m10 m11 m12 m20 m21 m22 mapXZY mapXZnY mapXnYnZ mapXnZY mapXnZnY mapYXZ mapYXnZ mapYZX mapYZnX mapYnXZ mapYnXnZ mapYnZX mapYnZnX mapZXY mapZXnY mapZYX mapZYnX mapZnXY mapZnXnY mapZnYX mapZnYnX mapnXYnZ mapnXZY mapnXZnY mapnXnYZ mapnXnYnZ mapnXnZY mapnXnZnY mapnYXZ mapnYXnZ mapnYZX mapnYZnX mapnYnXZ mapnYnXnZ mapnYnZX mapnYnZnX mapnZXY mapnZXnY mapnZYX mapnZYnX mapnZnXY mapnZnXnY mapnZnYX mapnZnYnX mul mulComponentWise mulLocal negateX negateY negateZ normal normalizedPositiveX normalizedPositiveY normalizedPositiveZ obliqueZ positiveX positiveY positiveZ quadraticFormProduct reflect reflection rotate rotateLocal rotateLocalX rotateLocalY rotateLocalZ rotateTowards rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX rotation rotationTowards rotationX rotationXYZ rotationY rotationYXZ rotationZ rotationZYX scale scaleLocal scaling set setColumn setFloats setLookAlong setRow setRowColumn setSkewSymmetric setTransposed sub swap toString transform transformTranspose transpose zero
+Matrix3dc: add cofactor determinant equals get getColumn getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZYX getFloats getNormalizedRotation getRotation getRow getRowColumn getScale getTransposed getTransposedFloats getUnnormalizedRotation invert isFinite lerp lookAlong m00 m01 m02 m10 m11 m12 m20 m21 m22 mapXZY mapXZnY mapXnYnZ mapXnZY mapXnZnY mapYXZ mapYXnZ mapYZX mapYZnX mapYnXZ mapYnXnZ mapYnZX mapYnZnX mapZXY mapZXnY mapZYX mapZYnX mapZnXY mapZnXnY mapZnYX mapZnYnX mapnXYnZ mapnXZY mapnXZnY mapnXnYZ mapnXnYnZ mapnXnZY mapnXnZnY mapnYXZ mapnYXnZ mapnYZX mapnYZnX mapnYnXZ mapnYnXnZ mapnYnZX mapnYnZnX mapnZXY mapnZXnY mapnZYX mapnZYnX mapnZnXY mapnZnXnY mapnZnYX mapnZnYnX mul mulComponentWise mulLocal negateX negateY negateZ normal normalizedPositiveX normalizedPositiveY normalizedPositiveZ obliqueZ positiveX positiveY positiveZ quadraticFormProduct reflect rotate rotateLocal rotateLocalX rotateLocalY rotateLocalZ rotateTowards rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX scale scaleLocal sub transform transformTranspose transpose
+Matrix3f: <init> add clone cofactor determinant equals get get3x4 getColumn getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZYX getNormalizedRotation getRotation getRow getRowColumn getScale getTransposed getUnnormalizedRotation hashCode identity invert isFinite lerp lookAlong m00 m01 m02 m10 m11 m12 m20 m21 m22 mapXZY mapXZnY mapXnYnZ mapXnZY mapXnZnY mapYXZ mapYXnZ mapYZX mapYZnX mapYnXZ mapYnXnZ mapYnZX mapYnZnX mapZXY mapZXnY mapZYX mapZYnX mapZnXY mapZnXnY mapZnYX mapZnYnX mapnXYnZ mapnXZY mapnXZnY mapnXnYZ mapnXnYnZ mapnXnZY mapnXnZnY mapnYXZ mapnYXnZ mapnYZX mapnYZnX mapnYnXZ mapnYnXnZ mapnYnZX mapnYnZnX mapnZXY mapnZXnY mapnZYX mapnZYnX mapnZnXY mapnZnXnY mapnZnYX mapnZnYnX mul mulComponentWise mulLocal negateX negateY negateZ normal normalizedPositiveX normalizedPositiveY normalizedPositiveZ obliqueZ positiveX positiveY positiveZ quadraticFormProduct reflect reflection rotate rotateLocal rotateLocalX rotateLocalY rotateLocalZ rotateTowards rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX rotation rotationTowards rotationX rotationXYZ rotationY rotationYXZ rotationZ rotationZYX scale scaleLocal scaling set setColumn setLookAlong setRow setRowColumn setSkewSymmetric setTransposed sub swap toString transform transformTranspose transpose zero
+Matrix3fc: add cofactor determinant equals get get3x4 getColumn getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZYX getNormalizedRotation getRotation getRow getRowColumn getScale getTransposed getUnnormalizedRotation invert isFinite lerp lookAlong m00 m01 m02 m10 m11 m12 m20 m21 m22 mapXZY mapXZnY mapXnYnZ mapXnZY mapXnZnY mapYXZ mapYXnZ mapYZX mapYZnX mapYnXZ mapYnXnZ mapYnZX mapYnZnX mapZXY mapZXnY mapZYX mapZYnX mapZnXY mapZnXnY mapZnYX mapZnYnX mapnXYnZ mapnXZY mapnXZnY mapnXnYZ mapnXnYnZ mapnXnZY mapnXnZnY mapnYXZ mapnYXnZ mapnYZX mapnYZnX mapnYnXZ mapnYnXnZ mapnYnZX mapnYnZnX mapnZXY mapnZXnY mapnZYX mapnZYnX mapnZnXY mapnZnXnY mapnZnYX mapnZnYnX mul mulComponentWise mulLocal negateX negateY negateZ normal normalizedPositiveX normalizedPositiveY normalizedPositiveZ obliqueZ positiveX positiveY positiveZ quadraticFormProduct reflect rotate rotateLocal rotateLocalX rotateLocalY rotateLocalZ rotateTowards rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX scale scaleLocal sub transform transformTranspose transpose
+Matrix3x2f: <init> clone determinant equals get get3x3 get4x4 hashCode identity invert isFinite m00 m01 m10 m11 m20 m21 mul mulLocal normalizedPositiveX normalizedPositiveY origin positiveX positiveY rotate rotateAbout rotateLocal rotateTo rotation scale scaleAround scaleAroundLocal scaleLocal scaling set setTranslation setView shearX shearY span testAar testCircle testPoint toString transform transformDirection transformPosition translate translateLocal translation unproject unprojectInv view viewArea zero
+Matrix3x2fc: determinant equals get get3x3 get4x4 invert isFinite m00 m01 m10 m11 m20 m21 mul mulLocal normalizedPositiveX normalizedPositiveY origin positiveX positiveY rotate rotateAbout rotateLocal rotateTo scale scaleAround scaleAroundLocal scaleLocal testAar testCircle testPoint transform transformDirection transformPosition translate translateLocal unproject unprojectInv view viewArea
+Matrix4d: <init> add add4x3 affineSpan arcball assume billboardCylindrical billboardSpherical clone cofactor3x3 determinant determinant3x3 determinantAffine determineProperties equals fma4x3 frustum frustumAabb frustumCorner frustumLH frustumPlane frustumRayDir get get3x3 get4x3 get4x3Transposed getColumn getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZYX getFloats getNormalizedRotation getRow getRowColumn getScale getTranslation getTransposed getTransposedFloats getUnnormalizedRotation hashCode identity invert invertAffine invertFrustum invertOrtho invertPerspective invertPerspectiveView isAffine isFinite lerp lookAlong lookAt lookAtLH lookAtPerspective lookAtPerspectiveLH m00 m01 m02 m03 m10 m11 m12 m13 m20 m21 m22 m23 m30 m31 m32 m33 mapXZY mapXZnY mapXnYnZ mapXnZY mapXnZnY mapYXZ mapYXnZ mapYZX mapYZnX mapYnXZ mapYnXnZ mapYnZX mapYnZnX mapZXY mapZXnY mapZYX mapZYnX mapZnXY mapZnXnY mapZnYX mapZnYnX mapnXYnZ mapnXZY mapnXZnY mapnXnYZ mapnXnYnZ mapnXnZY mapnXnZnY mapnYXZ mapnYXnZ mapnYZX mapnYZnX mapnYnXZ mapnYnXnZ mapnYnZX mapnYnZnX mapnZXY mapnZXnY mapnZYX mapnZYnX mapnZnXY mapnZnXnY mapnZnYX mapnZnYnX mul mul0 mul3x3 mul4x3ComponentWise mulAffine mulAffineR mulComponentWise mulLocal mulLocalAffine mulOrthoAffine mulPerspectiveAffine mulTranslationAffine negateX negateY negateZ normal normalize3x3 normalizedPositiveX normalizedPositiveY normalizedPositiveZ obliqueZ origin originAffine ortho ortho2D ortho2DLH orthoCrop orthoLH orthoSymmetric orthoSymmetricLH perspective perspectiveFar perspectiveFov perspectiveFrustumSlice perspectiveInvOrigin perspectiveLH perspectiveNear perspectiveOffCenter perspectiveOffCenterFov perspectiveOffCenterFovLH perspectiveOffCenterViewFromRectangle perspectiveOrigin perspectiveRect pick positiveX positiveY positiveZ project projectedGridRange properties reflect reflection rotate rotateAffine rotateAffineXYZ rotateAffineYXZ rotateAffineZYX rotateAround rotateAroundAffine rotateAroundLocal rotateLocal rotateLocalX rotateLocalY rotateLocalZ rotateTowards rotateTowardsXY rotateTranslation rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX rotation rotationAround rotationTowards rotationTowardsXY rotationX rotationXYZ rotationY rotationYXZ rotationZ rotationZYX scale scaleAround scaleAroundLocal scaleLocal scaleXY scaling set set3x3 set4x3 setColumn setFloats setFromIntrinsic setFrustum setFrustumLH setLookAlong setLookAt setLookAtLH setOrtho setOrtho2D setOrtho2DLH setOrthoLH setOrthoSymmetric setOrthoSymmetricLH setPerspective setPerspectiveLH setPerspectiveOffCenter setPerspectiveOffCenterFov setPerspectiveOffCenterFovLH setPerspectiveRect setRotationXYZ setRotationYXZ setRotationZYX setRow setRowColumn setTranslation setTransposed shadow sub sub4x3 swap testAab testPoint testSphere tile toString transform transformAab transformAffine transformDirection transformPosition transformProject transformTranspose translate translateLocal translation translationRotate translationRotateInvert translationRotateScale translationRotateScaleInvert translationRotateScaleMulAffine translationRotateTowards transpose transpose3x3 trapezoidCrop unproject unprojectInv unprojectInvRay unprojectRay withLookAtUp zero
+Matrix4dc: CORNER_NXNYNZ CORNER_NXNYPZ CORNER_NXPYNZ CORNER_NXPYPZ CORNER_PXNYNZ CORNER_PXNYPZ CORNER_PXPYNZ CORNER_PXPYPZ PLANE_NX PLANE_NY PLANE_NZ PLANE_PX PLANE_PY PLANE_PZ PROPERTY_AFFINE PROPERTY_IDENTITY PROPERTY_ORTHONORMAL PROPERTY_PERSPECTIVE PROPERTY_TRANSLATION PROPERTY_UNKNOWN add add4x3 arcball cofactor3x3 determinant determinant3x3 determinantAffine equals fma4x3 frustum frustumCorner frustumLH frustumPlane frustumRayDir get get3x3 get4x3 get4x3Transposed getColumn getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZYX getFloats getNormalizedRotation getRow getRowColumn getScale getTranslation getTransposed getTransposedFloats getUnnormalizedRotation invert invertAffine invertFrustum invertOrtho invertPerspective invertPerspectiveView isAffine isFinite lerp lookAlong lookAt lookAtLH lookAtPerspective lookAtPerspectiveLH m00 m01 m02 m03 m10 m11 m12 m13 m20 m21 m22 m23 m30 m31 m32 m33 mapXZY mapXZnY mapXnYnZ mapXnZY mapXnZnY mapYXZ mapYXnZ mapYZX mapYZnX mapYnXZ mapYnXnZ mapYnZX mapYnZnX mapZXY mapZXnY mapZYX mapZYnX mapZnXY mapZnXnY mapZnYX mapZnYnX mapnXYnZ mapnXZY mapnXZnY mapnXnYZ mapnXnYnZ mapnXnZY mapnXnZnY mapnYXZ mapnYXnZ mapnYZX mapnYZnX mapnYnXZ mapnYnXnZ mapnYnZX mapnYnZnX mapnZXY mapnZXnY mapnZYX mapnZYnX mapnZnXY mapnZnXnY mapnZnYX mapnZnYnX mul mul0 mul3x3 mul4x3ComponentWise mulAffine mulAffineR mulComponentWise mulLocal mulLocalAffine mulOrthoAffine mulPerspectiveAffine mulTranslationAffine negateX negateY negateZ normal normalize3x3 normalizedPositiveX normalizedPositiveY normalizedPositiveZ obliqueZ origin originAffine ortho ortho2D ortho2DLH orthoCrop orthoLH orthoSymmetric orthoSymmetricLH perspective perspectiveFar perspectiveFov perspectiveFrustumSlice perspectiveInvOrigin perspectiveLH perspectiveNear perspectiveOffCenter perspectiveOffCenterFov perspectiveOffCenterFovLH perspectiveOrigin perspectiveRect pick positiveX positiveY positiveZ project projectedGridRange properties reflect rotate rotateAffine rotateAffineXYZ rotateAffineYXZ rotateAffineZYX rotateAround rotateAroundAffine rotateAroundLocal rotateLocal rotateLocalX rotateLocalY rotateLocalZ rotateTowards rotateTowardsXY rotateTranslation rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX scale scaleAround scaleAroundLocal scaleLocal scaleXY shadow sub sub4x3 testAab testPoint testSphere tile transform transformAab transformAffine transformDirection transformPosition transformProject transformTranspose translate translateLocal transpose transpose3x3 unproject unprojectInv unprojectInvRay unprojectRay withLookAtUp
+Matrix4f: <init> add add4x3 affineSpan arcball assume billboardCylindrical billboardSpherical clone cofactor3x3 determinant determinant3x3 determinantAffine determineProperties equals fma4x3 frustum frustumAabb frustumCorner frustumLH frustumPlane frustumRayDir get get3x3 get3x4 get4x3 get4x3Transposed getColumn getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZYX getNormalizedRotation getRotation getRow getRowColumn getScale getTranslation getTransposed getUnnormalizedRotation hashCode identity invert invertAffine invertFrustum invertOrtho invertPerspective invertPerspectiveView isAffine isFinite lerp lookAlong lookAt lookAtLH lookAtPerspective lookAtPerspectiveLH m00 m01 m02 m03 m10 m11 m12 m13 m20 m21 m22 m23 m30 m31 m32 m33 mapXZY mapXZnY mapXnYnZ mapXnZY mapXnZnY mapYXZ mapYXnZ mapYZX mapYZnX mapYnXZ mapYnXnZ mapYnZX mapYnZnX mapZXY mapZXnY mapZYX mapZYnX mapZnXY mapZnXnY mapZnYX mapZnYnX mapnXYnZ mapnXZY mapnXZnY mapnXnYZ mapnXnYnZ mapnXnZY mapnXnZnY mapnYXZ mapnYXnZ mapnYZX mapnYZnX mapnYnXZ mapnYnXnZ mapnYnZX mapnYnZnX mapnZXY mapnZXnY mapnZYX mapnZYnX mapnZnXY mapnZnXnY mapnZnYX mapnZnYnX mul mul0 mul3x3 mul4x3ComponentWise mulAffine mulAffineR mulComponentWise mulLocal mulLocalAffine mulOrthoAffine mulPerspectiveAffine mulTranslationAffine negateX negateY negateZ normal normalize3x3 normalizedPositiveX normalizedPositiveY normalizedPositiveZ obliqueZ origin originAffine ortho ortho2D ortho2DLH orthoCrop orthoLH orthoSymmetric orthoSymmetricLH perspective perspectiveFar perspectiveFov perspectiveFrustumSlice perspectiveInvOrigin perspectiveLH perspectiveNear perspectiveOffCenter perspectiveOffCenterFov perspectiveOffCenterFovLH perspectiveOffCenterViewFromRectangle perspectiveOrigin perspectiveRect pick positiveX positiveY positiveZ project projectedGridRange properties reflect reflection rotate rotateAffine rotateAffineXYZ rotateAffineYXZ rotateAffineZYX rotateAround rotateAroundAffine rotateAroundLocal rotateLocal rotateLocalX rotateLocalY rotateLocalZ rotateTowards rotateTowardsXY rotateTranslation rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX rotation rotationAround rotationTowards rotationTowardsXY rotationX rotationXYZ rotationY rotationYXZ rotationZ rotationZYX scale scaleAround scaleAroundLocal scaleLocal scaleXY scaling set set3x3 set4x3 setColumn setFromIntrinsic setFrustum setFrustumLH setLookAlong setLookAt setLookAtLH setOrtho setOrtho2D setOrtho2DLH setOrthoLH setOrthoSymmetric setOrthoSymmetricLH setPerspective setPerspectiveLH setPerspectiveOffCenter setPerspectiveOffCenterFov setPerspectiveOffCenterFovLH setPerspectiveRect setRotationXYZ setRotationYXZ setRotationZYX setRow setRowColumn setTranslation setTransposed shadow sub sub4x3 swap testAab testPoint testSphere tile toString transform transformAab transformAffine transformDirection transformPosition transformProject transformTranspose translate translateLocal translation translationRotate translationRotateInvert translationRotateScale translationRotateScaleInvert translationRotateScaleMulAffine translationRotateTowards transpose transpose3x3 trapezoidCrop unproject unprojectInv unprojectInvRay unprojectRay withLookAtUp zero
+Matrix4fc: CORNER_NXNYNZ CORNER_NXNYPZ CORNER_NXPYNZ CORNER_NXPYPZ CORNER_PXNYNZ CORNER_PXNYPZ CORNER_PXPYNZ CORNER_PXPYPZ PLANE_NX PLANE_NY PLANE_NZ PLANE_PX PLANE_PY PLANE_PZ PROPERTY_AFFINE PROPERTY_IDENTITY PROPERTY_ORTHONORMAL PROPERTY_PERSPECTIVE PROPERTY_TRANSLATION PROPERTY_UNKNOWN add add4x3 arcball cofactor3x3 determinant determinant3x3 determinantAffine equals fma4x3 frustum frustumAabb frustumCorner frustumLH frustumPlane frustumRayDir get get3x3 get3x4 get4x3 get4x3Transposed getColumn getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZYX getNormalizedRotation getRotation getRow getRowColumn getScale getTranslation getTransposed getUnnormalizedRotation invert invertAffine invertFrustum invertOrtho invertPerspective invertPerspectiveView isAffine isFinite lerp lookAlong lookAt lookAtLH lookAtPerspective lookAtPerspectiveLH m00 m01 m02 m03 m10 m11 m12 m13 m20 m21 m22 m23 m30 m31 m32 m33 mapXZY mapXZnY mapXnYnZ mapXnZY mapXnZnY mapYXZ mapYXnZ mapYZX mapYZnX mapYnXZ mapYnXnZ mapYnZX mapYnZnX mapZXY mapZXnY mapZYX mapZYnX mapZnXY mapZnXnY mapZnYX mapZnYnX mapnXYnZ mapnXZY mapnXZnY mapnXnYZ mapnXnYnZ mapnXnZY mapnXnZnY mapnYXZ mapnYXnZ mapnYZX mapnYZnX mapnYnXZ mapnYnXnZ mapnYnZX mapnYnZnX mapnZXY mapnZXnY mapnZYX mapnZYnX mapnZnXY mapnZnXnY mapnZnYX mapnZnYnX mul mul0 mul3x3 mul4x3ComponentWise mulAffine mulAffineR mulComponentWise mulLocal mulLocalAffine mulOrthoAffine mulPerspectiveAffine mulTranslationAffine negateX negateY negateZ normal normalize3x3 normalizedPositiveX normalizedPositiveY normalizedPositiveZ obliqueZ origin originAffine ortho ortho2D ortho2DLH orthoCrop orthoLH orthoSymmetric orthoSymmetricLH perspective perspectiveFar perspectiveFov perspectiveFrustumSlice perspectiveInvOrigin perspectiveLH perspectiveNear perspectiveOffCenter perspectiveOffCenterFov perspectiveOffCenterFovLH perspectiveOrigin perspectiveRect pick positiveX positiveY positiveZ project projectedGridRange properties reflect rotate rotateAffine rotateAffineXYZ rotateAffineYXZ rotateAffineZYX rotateAround rotateAroundAffine rotateAroundLocal rotateLocal rotateLocalX rotateLocalY rotateLocalZ rotateTowards rotateTowardsXY rotateTranslation rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX scale scaleAround scaleAroundLocal scaleLocal scaleXY shadow sub sub4x3 testAab testPoint testSphere tile transform transformAab transformAffine transformDirection transformPosition transformProject transformTranspose translate translateLocal transpose transpose3x3 unproject unprojectInv unprojectInvRay unprojectRay withLookAtUp
+Matrix4x3f: <init> add arcball assume billboardCylindrical billboardSpherical clone cofactor3x3 determinant determineProperties equals fma frustumPlane get get3x4 get4x4 getColumn getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZYX getNormalizedRotation getRotation getRow getScale getTranslation getTransposed getUnnormalizedRotation hashCode identity invert invertOrtho isFinite lerp lookAlong lookAt lookAtLH m00 m01 m02 m10 m11 m12 m20 m21 m22 m30 m31 m32 mapXZY mapXZnY mapXnYnZ mapXnZY mapXnZnY mapYXZ mapYXnZ mapYZX mapYZnX mapYnXZ mapYnXnZ mapYnZX mapYnZnX mapZXY mapZXnY mapZYX mapZYnX mapZnXY mapZnXnY mapZnYX mapZnYnX mapnXYnZ mapnXZY mapnXZnY mapnXnYZ mapnXnYnZ mapnXnZY mapnXnZnY mapnYXZ mapnYXnZ mapnYZX mapnYZnX mapnYnXZ mapnYnXnZ mapnYnZX mapnYnZnX mapnZXY mapnZXnY mapnZYX mapnZYnX mapnZnXY mapnZnXnY mapnZnYX mapnZnYnX mul mul3x3 mulComponentWise mulOrtho mulTranslation negateX negateY negateZ normal normalize3x3 normalizedPositiveX normalizedPositiveY normalizedPositiveZ obliqueZ origin ortho ortho2D ortho2DLH orthoLH orthoSymmetric orthoSymmetricLH pick positiveX positiveY positiveZ properties reflect reflection rotate rotateAround rotateLocal rotateLocalX rotateLocalY rotateLocalZ rotateTowards rotateTranslation rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX rotation rotationAround rotationTowards rotationX rotationXYZ rotationY rotationYXZ rotationZ rotationZYX scale scaleAround scaleLocal scaleXY scaling set set3x3 setColumn setLookAlong setLookAt setLookAtLH setOrtho setOrtho2D setOrtho2DLH setOrthoLH setOrthoSymmetric setOrthoSymmetricLH setRotationXYZ setRotationYXZ setRotationZYX setRow setTranslation shadow sub swap toString transform transformAab transformDirection transformPosition translate translateLocal translation translationRotate translationRotateInvert translationRotateMul translationRotateScale translationRotateScaleMul translationRotateTowards transpose3x3 withLookAtUp zero
+Matrix4x3fc: PLANE_NX PLANE_NY PLANE_NZ PLANE_PX PLANE_PY PLANE_PZ PROPERTY_IDENTITY PROPERTY_ORTHONORMAL PROPERTY_TRANSLATION PROPERTY_UNKNOWN add arcball cofactor3x3 determinant equals fma frustumPlane get get3x4 get4x4 getColumn getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZYX getNormalizedRotation getRotation getRow getScale getTranslation getTransposed getUnnormalizedRotation invert invertOrtho isFinite lerp lookAlong lookAt lookAtLH m00 m01 m02 m10 m11 m12 m20 m21 m22 m30 m31 m32 mapXZY mapXZnY mapXnYnZ mapXnZY mapXnZnY mapYXZ mapYXnZ mapYZX mapYZnX mapYnXZ mapYnXnZ mapYnZX mapYnZnX mapZXY mapZXnY mapZYX mapZYnX mapZnXY mapZnXnY mapZnYX mapZnYnX mapnXYnZ mapnXZY mapnXZnY mapnXnYZ mapnXnYnZ mapnXnZY mapnXnZnY mapnYXZ mapnYXnZ mapnYZX mapnYZnX mapnYnXZ mapnYnXnZ mapnYnZX mapnYnZnX mapnZXY mapnZXnY mapnZYX mapnZYnX mapnZnXY mapnZnXnY mapnZnYX mapnZnYnX mul mul3x3 mulComponentWise mulOrtho mulTranslation negateX negateY negateZ normal normalize3x3 normalizedPositiveX normalizedPositiveY normalizedPositiveZ obliqueZ origin ortho ortho2D ortho2DLH orthoLH orthoSymmetric orthoSymmetricLH pick positiveX positiveY positiveZ properties reflect rotate rotateAround rotateLocal rotateTowards rotateTranslation rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX scale scaleAround scaleLocal scaleXY shadow sub transform transformAab transformDirection transformPosition translate translateLocal transpose3x3 withLookAtUp
+Quaterniond: <init> add angle clone conjugate conjugateBy difference div dot equals fromAxisAngleDeg fromAxisAngleRad get getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZXY getEulerAnglesZYX hashCode identity integrate invert isFinite lengthSquared lookAlong mul nlerp nlerpIterative normalize normalizedPositiveX normalizedPositiveY normalizedPositiveZ positiveX positiveY positiveZ premul rotateAxis rotateLocalX rotateLocalY rotateLocalZ rotateTo rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX rotationAxis rotationTo rotationX rotationXYZ rotationY rotationYXZ rotationZ rotationZYX scale scaling set setAngleAxis setFromNormalized setFromUnnormalized slerp sub toString transform transformInverse transformInverseUnit transformPositiveX transformPositiveY transformPositiveZ transformUnit transformUnitPositiveX transformUnitPositiveY transformUnitPositiveZ w x y z
+Quaterniondc: add angle conjugate conjugateBy difference div dot equals get getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZXY getEulerAnglesZYX integrate invert isFinite lengthSquared lookAlong mul nlerp nlerpIterative normalize normalizedPositiveX normalizedPositiveY normalizedPositiveZ positiveX positiveY positiveZ premul rotateAxis rotateLocalX rotateLocalY rotateLocalZ rotateTo rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX scale slerp sub transform transformInverse transformInverseUnit transformPositiveX transformPositiveY transformPositiveZ transformUnit transformUnitPositiveX transformUnitPositiveY transformUnitPositiveZ w x y z
+Quaternionf: <init> add angle clone conjugate conjugateBy difference div dot equals fromAxisAngleDeg fromAxisAngleRad get getAsMatrix3f getAsMatrix4f getAsMatrix4x3f getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZXY getEulerAnglesZYX hashCode identity integrate invert isFinite lengthSquared lookAlong mul nlerp nlerpIterative normalize normalizedPositiveX normalizedPositiveY normalizedPositiveZ positiveX positiveY positiveZ premul rotateAxis rotateLocalX rotateLocalY rotateLocalZ rotateTo rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX rotationAxis rotationTo rotationX rotationXYZ rotationY rotationYXZ rotationZ rotationZYX scale scaling set setAngleAxis setFromNormalized setFromUnnormalized slerp sub toString transform transformInverse transformInverseUnit transformPositiveX transformPositiveY transformPositiveZ transformUnit transformUnitPositiveX transformUnitPositiveY transformUnitPositiveZ w x y z
+Quaternionfc: add angle conjugate conjugateBy difference div equals get getAsMatrix3f getAsMatrix4f getAsMatrix4x3f getEulerAnglesXYZ getEulerAnglesYXZ getEulerAnglesZXY getEulerAnglesZYX integrate invert isFinite lengthSquared lookAlong mul nlerp nlerpIterative normalize normalizedPositiveX normalizedPositiveY normalizedPositiveZ positiveX positiveY positiveZ premul rotateAxis rotateLocalX rotateLocalY rotateLocalZ rotateTo rotateX rotateXYZ rotateY rotateYXZ rotateZ rotateZYX scale slerp sub transform transformInverse transformInverseUnit transformPositiveX transformPositiveY transformPositiveZ transformUnit transformUnitPositiveX transformUnitPositiveY transformUnitPositiveZ w x y z
+SimplexNoise: <init> noise
+Vector2d: <init> absolute add angle ceil clone distance distanceSquared div dot equals floor fma get hashCode isFinite length lengthSquared lerp max maxComponent min minComponent mul mulDirection mulPosition mulTranspose negate normalize perpendicular round set setComponent sub toString x y zero
+Vector2dc: absolute add angle ceil distance distanceSquared div dot equals floor fma get isFinite length lengthSquared lerp max maxComponent min minComponent mul mulDirection mulPosition mulTranspose negate normalize round sub x y
+Vector2f: <init> absolute add angle ceil clone distance distanceSquared div dot equals floor fma get hashCode isFinite length lengthSquared lerp max maxComponent min minComponent mul mulDirection mulPosition mulTranspose negate normalize perpendicular round set setComponent sub toString x y zero
+Vector2fc: absolute add angle ceil distance distanceSquared div dot equals floor fma get isFinite length lengthSquared lerp max maxComponent min minComponent mul mulDirection mulPosition mulTranspose negate normalize round sub x y
+Vector2i: <init> absolute add clone distance distanceSquared div equals get gridDistance hashCode length lengthSquared max maxComponent min minComponent mul negate set setComponent sub toString x y zero
+Vector2ic: absolute add distance distanceSquared div equals get gridDistance length lengthSquared max maxComponent min minComponent mul negate sub x y
+Vector3d: <init> absolute add angle angleCos angleSigned ceil clone cross distance distanceSquared div dot equals floor fma get getf half hashCode hermite isFinite length lengthSquared lerp max maxComponent min minComponent mul mulAdd mulDirection mulPosition mulPositionGeneric mulPositionTranslation mulPositionW mulProject mulProjectAffine mulProjectGeneric mulProjectTranslation mulTranspose mulTransposeDirection mulTransposePosition negate normalize orthogonalize orthogonalizeUnit reflect rotate rotateAxis rotateX rotateY rotateZ rotationTo round set setComponent smoothStep sub toString x xy y z zero
+Vector3dc: absolute add angle angleCos angleSigned ceil cross distance distanceSquared div dot equals floor fma get getf half hermite isFinite length lengthSquared lerp max maxComponent min minComponent mul mulAdd mulDirection mulPosition mulPositionGeneric mulPositionTranslation mulPositionW mulProject mulProjectAffine mulProjectGeneric mulProjectTranslation mulTranspose mulTransposeDirection mulTransposePosition negate normalize orthogonalize orthogonalizeUnit reflect rotate rotateAxis rotateX rotateY rotateZ rotationTo round smoothStep sub x y z
+Vector3f: <init> absolute add angle angleCos angleSigned ceil clone cross distance distanceSquared div dot equals floor fma get half hashCode hermite isFinite length lengthSquared lerp max maxComponent min minComponent mul mulAdd mulDirection mulPosition mulPositionGeneric mulPositionTranslation mulPositionW mulProject mulProjectAffine mulProjectGeneric mulProjectTranslation mulTranspose mulTransposeDirection mulTransposePosition mulTransposePositionGeneric negate normalize orthogonalize orthogonalizeUnit reflect rotate rotateAxis rotateX rotateY rotateZ rotationTo round set setComponent smoothStep sub toString x xy y z zero
+Vector3fc: absolute add angle angleCos angleSigned ceil cross distance distanceSquared div dot equals floor fma get half hermite isFinite length lengthSquared lerp max maxComponent min minComponent mul mulAdd mulDirection mulPosition mulPositionGeneric mulPositionTranslation mulPositionW mulProject mulProjectAffine mulProjectGeneric mulProjectTranslation mulTranspose mulTransposeDirection mulTransposePosition negate normalize orthogonalize orthogonalizeUnit reflect rotate rotateAxis rotateX rotateY rotateZ rotationTo round smoothStep sub x y z
+Vector3i: <init> absolute add clone distance distanceSquared div equals get gridDistance hashCode length lengthSquared max maxComponent min minComponent mul negate set setComponent sub toString x xy y z zero
+Vector3ic: absolute add distance distanceSquared div equals get gridDistance length lengthSquared max maxComponent min minComponent mul negate sub x y z
+Vector4d: <init> absolute add angle angleCos ceil clone distance distanceSquared div dot equals floor fma get getf hashCode hermite isFinite length lengthSquared lerp max maxComponent min minComponent mul mulAdd mulAffine mulAffineTranspose mulGeneric mulGenericTranspose mulProject mulProjectAffine mulProjectGeneric mulProjectTranslation mulTranslation mulTranspose negate normalize normalize3 rotate rotateAxis rotateX rotateY rotateZ round set setComponent smoothStep sub toString w x xy xyz y z zero
+Vector4dc: absolute add angle angleCos ceil distance distanceSquared div dot equals floor fma get getf hermite isFinite length lengthSquared lerp max maxComponent min minComponent mul mulAdd mulAffine mulAffineTranspose mulGeneric mulGenericTranspose mulProject mulProjectAffine mulProjectGeneric mulProjectTranslation mulTranslation mulTranspose negate normalize normalize3 rotate rotateAxis rotateX rotateY rotateZ round smoothStep sub w x y z
+Vector4f: <init> absolute add angle angleCos ceil clone distance distanceSquared div dot equals floor fma get hashCode hermite isFinite length lengthSquared lerp max maxComponent min minComponent mul mulAdd mulAffine mulAffineTranspose mulGeneric mulGenericTranspose mulProject mulProjectAffine mulProjectGeneric mulProjectTranslation mulTranslation mulTranspose negate normalize normalize3 rotate rotateAxis rotateX rotateY rotateZ round set setComponent smoothStep sub toString w x xy xyz y z zero
+Vector4fc: absolute add angle angleCos ceil distance distanceSquared div dot equals floor fma get hermite isFinite length lengthSquared lerp max maxComponent min minComponent mul mulAdd mulAffine mulAffineTranspose mulGeneric mulGenericTranspose mulProject mulProjectAffine mulProjectGeneric mulProjectTranslation mulTranslation mulTranspose negate normalize normalize3 rotate rotateAxis rotateX rotateY rotateZ round smoothStep sub w x y z
+Vector4i: <init> absolute add clone distance distanceSquared div dot equals get gridDistance hashCode length lengthSquared max maxComponent min minComponent mul negate set setComponent sub toString w x xy xyz y z zero
+Vector4ic: absolute add distance distanceSquared div dot equals get gridDistance length lengthSquared max maxComponent min minComponent mul negate sub w x y z
+
+in dev.deritu.blockgine.plugin
+Plugin: *
+PluginContext: addComponent addGame addImporter addItem on readAsset
+MatchStarted: *
+MatchEnded: *
+
+in dev.deritu.blockgine.game
+GameView: *
+PluginGame: *
+PluginGame$Files: assets particles saves
+
+in dev.deritu.blockgine.net
+EntityState: *
+GameEvent: *
+InputCommand: *
+NetGame: *
+GameClient: closeReason entities input latest latestTick pendingInputs phase player shownTick stats tickRate
+GameClient$Phase: *
+GameClient$Predictor: *
+
+in dev.deritu.blockgine.core
+LongMap: *
+ResourceId: *
+SaveStore: delete finish load save saveLater
+
+in dev.deritu.blockgine.input
+InputMap: axis bind down group inputs label pad pads pressed title
+
+in dev.deritu.blockgine.audio
+AudioOutput: play side SILENT
+
+in dev.deritu.blockgine.asset
+AssetDatabase: extension imports model models read
+AssetException: <init>
+BakedMesh: *
+BakedMesh$Level: *
+BakedMesh$Part: *
+BlockbenchImporter: *
+GltfImporter: *
+ModelData: *
+ModelData$Maps: *
+ModelData$Material: *
+ModelData$Node: *
+ModelData$Primitive: *
+ModelData$Shape: *
+ModelData$Skin: *
+ModelData$Texture: *
+ModelImporter: extensions load
+ModelImporter$Siblings: *
+ObjImporter: *
+
+in dev.deritu.blockgine.animation
+AnimationClip: *
+AnimationClip$Channel: *
+AnimationClip$Target: *
+Animator: *
+Pose: *
+
+in dev.deritu.blockgine.render
+Camera: *
+Cutaway: *
+Layers: *
+LightRig: *
+LightRig$Point: *
+ModelInstance: *
+Particles: <init> blown burst count crumbs draw still stream update
+Particles$Kind: *
+RenderQueue: <init> GHOST PLAIN add clear expect grid ring spark sprite strip
+RenderView: *
+
+in dev.deritu.blockgine.scene
+BlockGrid: *
+BlockGrid$Section: *
+BoxCollider: *
+Component: <init> entity removed saving start update
+Entity: *
+ModelRenderer: *
+PointLight: *
+Scene: all create entities entity remove spawn
+Transform: *
+
+in dev.deritu.blockgine.logic
+Counter: *
+Cutscene: *
+Cutscene$Ease: *
+Cutscene$Kind: *
+Cutscene$Step: *
+Effect: *
+Hazard: *
+Liquid: *
+Message: *
+Mover: *
+ParticleEmitter: *
+Push: *
+Pushable: *
+Relay: *
+Script: *
+ServerComponent: *
+SignalUser: heardBy hears names rename renamed sends sentBy
+Sky: *
+SkyChange: *
+SoundEmitter: *
+Talk: *
+Talk$Listener: *
+Talker: *
+Talker$Answer: *
+Talker$Deed: *
+Talker$Deed$Kind: *
+Talker$Line: *
+Talker$When: *
+Talker$When$Kind: *
+TaskBook: *
+TaskBook$Host: *
+TaskBook$Was: *
+Tasks: *
+Tasks$Kind: *
+Tasks$Step: *
+Tasks$Task: *
+Teleporter: *
+Timer: *
+Trigger: *
+Weather: *
+Zone: *
+
+in dev.deritu.blockgine.physics
+Body: *
+Box: *
+Crate: *
+Lean: *
+PhysicsWorld: *
+PhysicsWorld$Collider: *
+PhysicsWorld$Hit: *
+Volume: *
+Volume$Kind: *
+
+in dev.deritu.blockgine.ui
+GuiColors: *
+GuiSprites: CHEST GUI WINDOW unit valid
+Skin: *
+Skin$Line: *
+UiPainter: *
+UiPainter$Line: *
+UiPainter$Triangle: *

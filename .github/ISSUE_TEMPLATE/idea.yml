@@ -1,0 +1,16 @@
+name: An idea
+description: Something that the engine or the editor should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: game
+    attributes:
+      label: What game or level do you want to make?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is missing for it?
+    validations:
+      required: true

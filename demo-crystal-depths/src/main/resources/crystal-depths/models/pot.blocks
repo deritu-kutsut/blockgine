@@ -1,0 +1,5 @@
+{
+  "blocks": [
+    {"id": "decorated_pot", "state": "facing=south", "at": [-0.5, 0, -0.5], "scale": 0.8, "turn": [0, 15, 0]}
+  ]
+}

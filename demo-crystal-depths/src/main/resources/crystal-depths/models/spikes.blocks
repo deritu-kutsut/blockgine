@@ -1,0 +1,13 @@
+{
+  "blocks": [
+    {"id": "pointed_dripstone", "state": "thickness=tip,vertical_direction=up", "at": [-1.12, 0, -1.12], "scale": 1.22},
+    {"id": "pointed_dripstone", "state": "thickness=tip,vertical_direction=up", "at": [-1.12, 0, -0.5], "turn": [0, 40, 0]},
+    {"id": "pointed_dripstone", "state": "thickness=tip,vertical_direction=up", "at": [-1.12, 0, 0.12], "scale": 1.22, "turn": [0, 80, 0]},
+    {"id": "pointed_dripstone", "state": "thickness=tip,vertical_direction=up", "at": [-0.5, 0, -1.12], "turn": [0, 120, 0]},
+    {"id": "pointed_dripstone", "state": "thickness=tip,vertical_direction=up", "at": [-0.5, 0, -0.5], "scale": 1.22, "turn": [0, 160, 0]},
+    {"id": "pointed_dripstone", "state": "thickness=tip,vertical_direction=up", "at": [-0.5, 0, 0.12], "turn": [0, 200, 0]},
+    {"id": "pointed_dripstone", "state": "thickness=tip,vertical_direction=up", "at": [0.12, 0, -1.12], "scale": 1.22, "turn": [0, 240, 0]},
+    {"id": "pointed_dripstone", "state": "thickness=tip,vertical_direction=up", "at": [0.12, 0, -0.5], "turn": [0, 280, 0]},
+    {"id": "pointed_dripstone", "state": "thickness=tip,vertical_direction=up", "at": [0.12, 0, 0.12], "scale": 1.22, "turn": [0, 320, 0]}
+  ]
+}

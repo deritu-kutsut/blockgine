@@ -1,0 +1,16 @@
+package dev.deritu.blockgine.asset;
+
+import java.util.List;
+
+/** Turns one file format into {@link ModelData}. Plugins can add more. */
+public interface ModelImporter {
+    /** Reads a file that sits next to the model, such as its texture. */
+    @FunctionalInterface
+    interface Siblings {
+        byte[] read(String relativePath);
+    }
+
+    List<String> extensions();
+
+    ModelData load(String name, byte[] file, Siblings siblings);
+}

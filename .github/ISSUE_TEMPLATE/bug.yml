@@ -1,0 +1,39 @@
+name: Something goes wrong
+description: A fault in the engine, the editor or the demo
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can somebody else see it?
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Blockgine, Minecraft, Fabric Loader and Fabric API
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Computer
+      description: System, graphics card, and Vulkan or OpenGL
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: The engine can make one without private data. docs/TRIAL.md says how. Read it before you paste it here.
+      render: text

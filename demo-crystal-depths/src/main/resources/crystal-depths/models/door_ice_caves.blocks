@@ -1,0 +1,23 @@
+{
+  "parts": [
+  {"name": "wall", "blocks": [
+    {"id": "chiseled_packed_ice", "at": [-2, 0, -0.5]},
+    {"id": "chiseled_packed_ice", "at": [1, 0, -0.5]},
+    {"id": "packed_ice_bricks", "at": [-2, 1, -0.5], "size": [1, 2, 1]},
+    {"id": "packed_ice_bricks", "at": [1, 1, -0.5], "size": [1, 2, 1]},
+    {"id": "chiseled_packed_ice", "at": [-2, 3, -0.5]},
+    {"id": "chiseled_packed_ice", "at": [1, 3, -0.5]},
+    {"id": "packed_ice_bricks", "at": [-1, 3, -0.5], "size": [2, 1, 1]},
+    {"id": "packed_ice_brick_stairs", "state": "facing=west,half=top", "at": [-1, 2, -0.5]},
+    {"id": "packed_ice_brick_stairs", "state": "facing=east,half=top", "at": [0, 2, -0.5]}
+  ]},
+  {"name": "door_left", "parent": "wall", "pivot": [-1, 0, 0], "blocks": [
+    {"id": "spruce_door", "state": "facing=south,half=lower,hinge=right,open=false", "at": [-1, 0, -0.0937]},
+    {"id": "spruce_door", "state": "facing=south,half=upper,hinge=right,open=false", "at": [-1, 1, -0.0937]}
+  ]},
+  {"name": "door_right", "parent": "wall", "pivot": [1, 0, 0], "blocks": [
+    {"id": "spruce_door", "state": "facing=south,half=lower,hinge=left,open=false", "at": [0, 0, -0.0937]},
+    {"id": "spruce_door", "state": "facing=south,half=upper,hinge=left,open=false", "at": [0, 1, -0.0937]}
+  ]}
+  ]
+}

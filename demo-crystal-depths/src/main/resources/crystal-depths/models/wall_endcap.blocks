@@ -1,0 +1,7 @@
+{
+  "blocks": [
+    {"mix": [{"id": "deepslate_bricks", "weight": 5}, {"id": "cracked_deepslate_bricks", "weight": 1}], "at": [0, 0, -0.5]},
+    {"mix": [{"id": "stone_bricks", "weight": 10}, {"id": "cracked_stone_bricks", "weight": 2}, {"id": "mossy_stone_bricks", "weight": 1}, {"id": "andesite", "weight": 1}], "at": [0, 1, -0.5], "size": [1, 2, 1]},
+    {"mix": [{"id": "deepslate_tiles", "weight": 5}, {"id": "cracked_deepslate_tiles", "weight": 1}], "at": [0, 3, -0.5]}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "blocks": [
+    {"id": "chiseled_stone_bricks", "at": [-0.5, 0, -0.5], "scale": 0.8},
+    {"id": "lever", "state": "face=floor,facing=south", "at": [-0.5, 0.8, -0.5]}
+  ]
+}

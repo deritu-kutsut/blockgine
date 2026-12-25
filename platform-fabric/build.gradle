@@ -1,0 +1,122 @@
+plugins { id 'net.fabricmc.fabric-loom' }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    implementation project(':engine-core')
+    implementation project(':demo-crystal-depths')
+    // The examples are tried with the real Minecraft, but never packed into the mod.
+    testImplementation project(':plugin-gem-rush')
+}
+
+// One jar: the engine core and the demo travel inside the mod.
+base { archivesName = 'blockgine' }
+
+jar {
+    from project(':engine-core').sourceSets.main.output
+    from project(':demo-crystal-depths').sourceSets.main.output
+    from(rootProject.files('CREDITS.md', 'LICENSE.md', 'LICENSE-MIT.txt')) { into 'META-INF' }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+
+// -Plauncher=1 collects garbage as the launcher of Minecraft tells Java to, instead of as Java does by itself.
+def launcher = project.hasProperty('launcher') ? ['-XX:+UseZGC', '-XX:+UseCompactObjectHeaders', '-XX:+AlwaysPreTouch', '-XX:+UseStringDeduplication'] : []
+
+loom {
+    mods { blockgine {
+        sourceSet sourceSets.main
+        sourceSet project(':engine-core').sourceSets.main
+        sourceSet project(':demo-crystal-depths').sourceSets.main
+    } }
+    runs { client {
+        vmArgs '-Xmx2G'
+        vmArgs launcher
+        programArgs '--width', '1280', '--height', '720'
+        // gradlew runClient -Pselftest=<folder> plays the demo alone and saves pictures.
+        if (project.hasProperty('selftest')) vmArgs "-Dblockgine.selftest=${project.property('selftest')}", "-Dblockgine.selftest.seconds=${project.findProperty('seconds') ?: 60}"
+        if (project.hasProperty('rays')) vmArgs '-Dblockgine.selftest.rays=true'
+        if (project.hasProperty('language')) vmArgs "-Dblockgine.selftest.language=${project.property('language')}"
+        if (project.hasProperty('editor')) vmArgs '-Dblockgine.selftest.editor=true'
+        if (project.hasProperty('edits')) vmArgs "-Dblockgine.selftest.edits=${project.property('edits')}"
+        if (project.hasProperty('windows')) vmArgs '-Dblockgine.selftest.windows=true'
+        if (project.hasProperty('pad')) vmArgs '-Dblockgine.selftest.pad=true'
+        if (project.hasProperty('talk')) vmArgs '-Dblockgine.selftest.talk=true'
+        if (project.hasProperty('ride')) vmArgs '-Dblockgine.selftest.ride=true'
+        if (project.hasProperty('sky')) vmArgs '-Dblockgine.selftest.sky=true'
+        if (project.hasProperty('lag')) vmArgs "-Dblockgine.lag=${project.property('lag')}"
+        if (project.hasProperty('steps')) vmArgs '-Dblockgine.selftest.steps=true'
+        if (project.hasProperty('story')) vmArgs "-Dblockgine.selftest.story=${project.property('story')}"
+        if (project.hasProperty('hero')) vmArgs "-Dblockgine.selftest.hero=${project.property('hero')}"
+        if (project.hasProperty('endless')) vmArgs '-Dblockgine.selftest.endless=true'
+        if (project.hasProperty('free')) vmArgs '-Dblockgine.selftest.free=true'
+        if (project.hasProperty('breakrays')) vmArgs '-Dblockgine.selftest.breakrays=true'
+        if (project.hasProperty('continue')) vmArgs '-Dblockgine.selftest.continue=true'
+        if (project.hasProperty('join')) vmArgs "-Dblockgine.selftest.join=${project.property('join')}"
+        // Two Minecrafts on one computer: the first opens a match with -Phost=<file>, and the second, with another -PrunDir, joins with -Pjoin=@<file>.
+        if (project.hasProperty('host')) vmArgs "-Dblockgine.selftest.host=${project.property('host')}"
+        // With -Pteams both, the match is the example with two teams.
+        if (project.hasProperty('teams')) vmArgs '-Dblockgine.selftest.teams=true'
+        if (project.hasProperty('player')) programArgs '--username', project.property('player')
+        if (project.hasProperty('runDir')) runDir project.property('runDir')
+    } }
+}
+
+// The tests read the files of Minecraft from its jar. -Psheets=<folder> also saves pictures of all the items and of the character, to look at them.
+test {
+    testLogging.showStandardStreams = project.hasProperty('sheets')
+    // -Pmeasure=<seconds> is how long the measure of the levels of detail takes.
+    if (project.hasProperty('measure')) systemProperty 'blockgine.measure', project.property('measure')
+    // -Plook=<folder> draws the exhibits with the graphics card, without opening Minecraft, and saves pictures.
+    if (project.hasProperty('look')) {
+        systemProperty 'blockgine.look', project.property('look')
+        systemProperty 'blockgine.look.vulkan', project.hasProperty('vulkan')
+        systemProperty 'blockgine.look.rays', project.hasProperty('rays')
+        systemProperty 'blockgine.look.only', project.findProperty('only') ?: ''
+        testLogging.showStandardStreams = true
+        outputs.upToDateWhen { false }
+    }
+    if (project.hasProperty('sheets')) {
+        systemProperty 'blockgine.sheets', project.property('sheets')
+        outputs.upToDateWhen { false }
+    }
+}
+
+// Opens the finished jar in a normal Minecraft installation instead of the development classes.
+// -PrunDir=<folder> uses that game folder, which may be empty or not exist, to try it as a new player.
+tasks.register('runJar', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    mods.from(tasks.named('jar'), configurations.detachedConfiguration(dependencies.create("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}")))
+    runDir = project.hasProperty('runDir') ? rootProject.file(project.property('runDir')) : file('run')
+    jvmArgs.add('-Xmx2G')
+    jvmArgs.addAll(launcher)
+    programArgs.addAll('--width', '1280', '--height', '720')
+    if (project.hasProperty('selftest')) jvmArgs.addAll("-Dblockgine.selftest=${project.property('selftest')}", "-Dblockgine.selftest.seconds=${project.findProperty('seconds') ?: 60}")
+    if (project.hasProperty('rays')) jvmArgs.add('-Dblockgine.selftest.rays=true')
+    if (project.hasProperty('language')) jvmArgs.add("-Dblockgine.selftest.language=${project.property('language')}")
+    if (project.hasProperty('editor')) jvmArgs.add('-Dblockgine.selftest.editor=true')
+    if (project.hasProperty('edits')) jvmArgs.add("-Dblockgine.selftest.edits=${project.property('edits')}")
+    if (project.hasProperty('windows')) jvmArgs.add('-Dblockgine.selftest.windows=true')
+    if (project.hasProperty('pad')) jvmArgs.add('-Dblockgine.selftest.pad=true')
+    if (project.hasProperty('talk')) jvmArgs.add('-Dblockgine.selftest.talk=true')
+    if (project.hasProperty('ride')) jvmArgs.add('-Dblockgine.selftest.ride=true')
+    if (project.hasProperty('sky')) jvmArgs.add('-Dblockgine.selftest.sky=true')
+    if (project.hasProperty('lag')) jvmArgs.add("-Dblockgine.lag=${project.property('lag')}")
+    if (project.hasProperty('steps')) jvmArgs.add('-Dblockgine.selftest.steps=true')
+    if (project.hasProperty('story')) jvmArgs.add("-Dblockgine.selftest.story=${project.property('story')}")
+    if (project.hasProperty('hero')) jvmArgs.add("-Dblockgine.selftest.hero=${project.property('hero')}")
+    if (project.hasProperty('endless')) jvmArgs.add('-Dblockgine.selftest.endless=true')
+    if (project.hasProperty('free')) jvmArgs.add('-Dblockgine.selftest.free=true')
+    // Only writes the list of items of this Minecraft, for demo-crystal-depths/src/main/resources/crystal-depths/items.json.
+    if (project.hasProperty('items')) jvmArgs.add("-Dblockgine.items=${project.property('items')}")
+    if (project.hasProperty('continue')) jvmArgs.add('-Dblockgine.selftest.continue=true')
+    if (project.hasProperty('breakrays')) jvmArgs.add('-Dblockgine.selftest.breakrays=true')
+    if (project.hasProperty('join')) jvmArgs.add("-Dblockgine.selftest.join=${project.property('join')}")
+    if (project.hasProperty('host')) jvmArgs.add("-Dblockgine.selftest.host=${project.property('host')}")
+    if (project.hasProperty('teams')) jvmArgs.add('-Dblockgine.selftest.teams=true')
+    if (project.hasProperty('player')) programArgs.addAll('--username', project.property('player'))
+    if (project.hasProperty('reloads')) jvmArgs.add('-Dblockgine.selftest.reloads=true')
+}

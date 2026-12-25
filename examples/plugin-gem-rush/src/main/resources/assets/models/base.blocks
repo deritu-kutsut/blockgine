@@ -1,0 +1,9 @@
+{
+  "blocks": [
+    {"id": "gold_block", "hide": ["down"], "at": [-4, -0.435, -2], "size": [8, 1, 4], "scale": 0.475},
+    {"id": "gold_block", "hide": ["down"], "at": [-3, -0.435, -1.6875], "size": [6, 1, 1], "scale": 0.475},
+    {"id": "gold_block", "hide": ["down"], "at": [-2, -0.435, -2.1625], "size": [4, 1, 1], "scale": 0.475},
+    {"id": "gold_block", "hide": ["down"], "at": [-3, -0.435, 0.6875], "size": [6, 1, 1], "scale": 0.475},
+    {"id": "gold_block", "hide": ["down"], "at": [-2, -0.435, 1.1625], "size": [4, 1, 1], "scale": 0.475}
+  ]
+}

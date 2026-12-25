@@ -1,0 +1,12 @@
+{
+  "blocks": [
+    {"id": "deepslate_gold_ore", "at": [-0.9, 0, -0.8], "scale": 1.4, "turn": [0, 12, 0]},
+    {"id": "gold_ore", "at": [0.25, 0, -0.35], "turn": [0, -20, 0]},
+    {"id": "raw_gold_block", "at": [-0.35, 0, 0.35], "scale": 0.6, "turn": [0, 30, 0]},
+    {"id": "stone", "at": [-1.45, 0, 0.3], "scale": 0.7, "turn": [0, -15, 0]},
+    {"id": "gold_ore", "at": [-0.2, 0.95, -1], "scale": 0.65, "turn": [0, 40, 0]},
+    {"id": "raw_gold_block", "at": [-1.65, 0, -1.45], "scale": 0.4, "turn": [0, 15, 0]},
+    {"id": "cobblestone", "at": [0.3, 0, -1.4], "scale": 0.6, "turn": [0, 25, 0]},
+    {"item": "raw_gold", "at": [0.05, 0.0125, 0.4268], "scale": 0.4, "turn": [90, 30, 0]}
+  ]
+}

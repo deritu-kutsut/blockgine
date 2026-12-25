@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "entities": [
+    {
+      "id": 1,
+      "name": "echo bell",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "blueprint",
+          "data": {
+            "shared": "bells wake"
+          }
+        },
+        {
+          "type": "model",
+          "data": {
+            "model": "project:models/echo_bell.blocks",
+            "animation": "",
+            "roughness": -1.0,
+            "metallic": -1.0
+          }
+        },
+        {
+          "type": "collider",
+          "data": {
+            "width": 3.0,
+            "height": 2.8,
+            "depth": 1.0,
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0,
+            "followTurn": false
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "rope",
+      "parent": 1,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "trigger",
+          "data": {
+            "signal": "pulled",
+            "leave": "",
+            "use": true,
+            "repeat": true,
+            "delay": 0.0,
+            "width": 4.0,
+            "height": 3.0,
+            "depth": 4.0,
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0,
+            "followTurn": false
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "glow",
+      "parent": 1,
+      "position": [
+        0.0,
+        1.4,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "light",
+          "data": {
+            "red": 0.3,
+            "green": 1.1,
+            "blue": 1.3,
+            "radius": 9.0,
+            "offsetY": 0.0,
+            "flicker": 0.1
+          }
+        },
+        {
+          "type": "particles",
+          "data": {
+            "sprite": "sonic_boom",
+            "red": 1.0,
+            "green": 1.0,
+            "blue": 1.0,
+            "rate": 0.0,
+            "burst": 2.0,
+            "speed": 0.0,
+            "size": 1.0,
+            "life": 1.2,
+            "rise": 0.0,
+            "spread": 0.2,
+            "on": "rung",
+            "off": "",
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "voice",
+      "parent": 1,
+      "position": [
+        0.0,
+        2.9,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "particles",
+          "data": {
+            "sprite": "note",
+            "red": 1.0,
+            "green": 1.0,
+            "blue": 1.0,
+            "rate": 3.0,
+            "burst": 0.0,
+            "speed": 0.8,
+            "size": 0.25,
+            "life": 1.2,
+            "rise": 0.5,
+            "spread": 0.7,
+            "on": "ready",
+            "off": "rung",
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "rules",
+      "parent": 1,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "script",
+          "data": {
+            "text": "# An echo bell rings once, and again when all of them wake.\nlet silent \u003d false\n\non start\n  send \"ready\"\nend\n\non signal \"bells wake\"\n  silent \u003d false\n  send \"ready\"\nend\n\non signal \"pulled\"\n  if silent\n    show(\"This bell has to find its voice again\", 2)\n    return\n  end\n  let ringer \u003d nothing\n  for player in players(\"rope\")\n    if has(player, \"bell hammer\")\n      ringer \u003d player\n    end\n  end\n  if ringer \u003d\u003d nothing\n    show(\"Only the bell hammer can ring this\")\n    return\n  end\n  silent \u003d true\n  send \"rung\"\n  sound(\"block.bell.use\")\n  for foe in enemies()\n    if distance(foe, \"rope\") \u003c 34\n      particles(\"sonic_boom\", foe, 1)\n      hurt(foe, 100)\n    end\n  end\nend\n"
+          }
+        }
+      ]
+    }
+  ]
+}

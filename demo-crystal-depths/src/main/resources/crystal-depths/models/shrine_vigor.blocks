@@ -1,0 +1,11 @@
+{
+  "blocks": [
+    {"id": "stone_brick_slab", "at": [-0.5, 0, -0.5], "scale": 1.1},
+    {"id": "mossy_stone_bricks", "at": [-0.5, 0.25, -0.5], "scale": 0.75},
+    {"id": "lime_candle", "state": "candles=1,lit=true", "at": [-0.95, 0.55, -0.95], "scale": 0.9, "glow": 0.7},
+    {"id": "lime_candle", "state": "candles=1,lit=true", "at": [-0.05, 0.55, -0.95], "scale": 0.9, "turn": [0, 40, 0], "glow": 0.7},
+    {"id": "lime_candle", "state": "candles=1,lit=true", "at": [-0.95, 0.55, -0.05], "scale": 0.9, "turn": [0, 80, 0], "glow": 0.7},
+    {"id": "lime_candle", "state": "candles=1,lit=true", "at": [-0.05, 0.55, -0.05], "scale": 0.9, "turn": [0, 120, 0], "glow": 0.7},
+    {"item": "golden_apple", "at": [-0.5, 1.05, -0.5], "scale": 0.7, "glow": 0.35}
+  ]
+}

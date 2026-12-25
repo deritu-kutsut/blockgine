@@ -1,0 +1,9 @@
+{
+  "blocks": [
+    {"mix": [{"id": "polished_andesite", "weight": 6}, {"id": "andesite", "weight": 1}], "at": [-2, -0.95, -2], "size": [4, 1, 1], "hide": ["down"]},
+    {"mix": [{"id": "polished_andesite", "weight": 6}, {"id": "andesite", "weight": 1}], "at": [-2, -0.95, 1], "size": [4, 1, 1], "hide": ["down"]},
+    {"mix": [{"id": "polished_andesite", "weight": 6}, {"id": "andesite", "weight": 1}], "at": [-2, -0.95, -1], "size": [1, 1, 2], "hide": ["down"]},
+    {"mix": [{"id": "polished_andesite", "weight": 6}, {"id": "andesite", "weight": 1}], "at": [1, -0.95, -1], "size": [1, 1, 2], "hide": ["down"]},
+    {"mix": [{"id": "stone_bricks", "weight": 10}, {"id": "cracked_stone_bricks", "weight": 2}, {"id": "mossy_stone_bricks", "weight": 1}, {"id": "andesite", "weight": 1}], "at": [-1, -0.95, -1], "size": [2, 1, 2], "hide": ["down"]}
+  ]
+}

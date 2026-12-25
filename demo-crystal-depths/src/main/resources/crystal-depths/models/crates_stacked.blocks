@@ -1,0 +1,12 @@
+{
+  "blocks": [
+    {"id": "barrel", "state": "facing=up", "at": [-1, 0, -1]},
+    {"id": "spruce_planks", "at": [0, 0, -1]},
+    {"id": "barrel", "state": "facing=south", "at": [0, 0, 0]},
+    {"id": "composter", "state": "level=0", "at": [-1, 0, 0]},
+    {"id": "barrel", "state": "facing=up", "at": [-0.95, 1, -0.95], "turn": [0, 15, 0]},
+    {"id": "decorated_pot", "at": [0, 1, -0.05], "scale": 0.7, "turn": [0, -20, 0]},
+    {"id": "spruce_trapdoor", "state": "half=bottom", "at": [0, 1, -1], "scale": 0.9, "turn": [0, 8, 0]},
+    {"id": "lantern", "at": [0, 1.17, -1], "glow": 0.8}
+  ]
+}

@@ -1,0 +1,54 @@
+#version 460
+
+#include common.glsl
+
+// Few rays leave grain. Each pass averages neighbours twice as far, but only those of the same surface.
+const float KERNEL[3] = float[](0.375, 0.25, 0.0625);
+
+float brightness(vec3 color) {
+    return dot(color, vec3(0.3, 0.6, 0.1));
+}
+
+void main() {
+    ivec2 pixel = ivec2(gl_GlobalInvocationID.xy), size = imageSize(images[0]);
+    if (any(greaterThanEqual(pixel, size))) return;
+    vec4 here = imageLoad(images[1], pixel);
+    vec4 directMetal = imageLoad(images[2 + from], pixel), shineRough = imageLoad(images[6 + from], pixel);
+    vec4 bouncedOpen = imageLoad(images[4 + from], pixel);
+    vec3 direct = directMetal.rgb, bounced = bouncedOpen.rgb, shine = shineRough.rgb;
+    if (here.w > 0.0) {
+        vec3 position = direction(pixel) * here.w;
+        vec3 sums[3] = vec3[](vec3(0.0), vec3(0.0), vec3(0.0));
+        vec3 weights = vec3(0.0);
+        // Shadows stay sharp, so the far passes leave them alone. Reflections are as sharp as the surface is polished.
+        float sharp = stepSize <= 2 ? 1.0 : 0.0, soft = float(stepSize) <= max(2.0, shineRough.a * 20.0) ? 1.0 : 0.0;
+        for (int y = -2; y <= 2; y++) {
+            for (int x = -2; x <= 2; x++) {
+                ivec2 other = pixel + ivec2(x, y) * stepSize;
+                if (any(lessThan(other, ivec2(0))) || any(greaterThanEqual(other, size))) continue;
+                vec4 there = imageLoad(images[1], other);
+                if (there.w <= 0.0) continue;
+                vec3 apart = direction(other) * there.w - position;
+                float same = KERNEL[abs(x)] * KERNEL[abs(y)] * pow(max(dot(here.xyz, there.xyz), 0.0), 32.0)
+                        * exp(-abs(dot(apart, here.xyz)) * 24.0);
+                vec3 d = imageLoad(images[2 + from], other).rgb;
+                vec4 s = imageLoad(images[6 + from], other);
+                bool centre = x == 0 && y == 0;
+                float forDirect = centre ? KERNEL[0] * KERNEL[0] : same * sharp * exp(-abs(brightness(d) - brightness(direct)) * 0.8);
+                float forShine = centre ? KERNEL[0] * KERNEL[0] : same * soft * exp(-abs(s.a - shineRough.a) * 16.0);
+                float forBounced = centre ? KERNEL[0] * KERNEL[0] : same;
+                sums[0] += d * forDirect;
+                sums[1] += imageLoad(images[4 + from], other).rgb * forBounced;
+                sums[2] += s.rgb * forShine;
+                weights += vec3(forDirect, forBounced, forShine);
+            }
+        }
+        direct = sums[0] / weights.x;
+        bounced = sums[1] / weights.y;
+        shine = sums[2] / weights.z;
+    }
+    int to = 1 - from;
+    imageStore(images[2 + to], pixel, vec4(direct, directMetal.a));
+    imageStore(images[4 + to], pixel, vec4(bounced, bouncedOpen.a));
+    imageStore(images[6 + to], pixel, vec4(shine, shineRough.a));
+}

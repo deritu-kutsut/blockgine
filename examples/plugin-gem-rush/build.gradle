@@ -1,0 +1,20 @@
+// The finished jar is tested apart, without the classes of the plugin around: with them, Java would not take them from the jar.
+sourceSets { jarTest }
+configurations {
+    jarTestImplementation.extendsFrom testImplementation
+    jarTestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+dependencies {
+    // The engine is already in the game, so the jar only has the plugin.
+    compileOnly project(':engine-core')
+    testImplementation project(':engine-core')
+}
+
+tasks.register('jarTest', Test) {
+    testClassesDirs = sourceSets.jarTest.output.classesDirs
+    classpath = sourceSets.jarTest.runtimeClasspath
+    inputs.files(jar)
+    systemProperty 'plugin.jar', jar.archiveFile.get().asFile.path
+}
+test { dependsOn 'jarTest' }

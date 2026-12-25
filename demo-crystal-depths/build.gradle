@@ -1,0 +1,43 @@
+dependencies { api project(':engine-core') }
+
+// The list of resources that the editor offers. A program cannot list the files inside its own jar.
+def resources = file('src/main/resources/crystal-depths')
+processResources {
+    doLast {
+        def names = fileTree(resources).files.collect { resources.toPath().relativize(it.toPath()).toString().replace('\\', '/') }.sort()
+        new File(destinationDir, 'crystal-depths/index.txt').text = names.join('\n') + '\n'
+    }
+}
+
+def scene = file('src/main/resources/crystal-depths/scenes/dungeon.scene.json')
+
+tasks.register('writeLevel', JavaExec) {
+    description = 'Writes the scene file from Level.java.'
+    classpath = files(sourceSets.main.java.classesDirectory, configurations.runtimeClasspath)
+    dependsOn 'compileJava'
+    mainClass = 'dev.deritu.crystaldepths.Level'
+    args scene.path
+}
+
+tasks.register('writeStory', JavaExec) {
+    description = 'Writes the levels, the blueprints, the items and the tasks of The Drowned Bell from DrownedBell.java.'
+    classpath = files(sourceSets.main.java.classesDirectory, configurations.runtimeClasspath)
+    dependsOn 'compileJava'
+    mainClass = 'dev.deritu.crystaldepths.DrownedBell'
+    args file('src/main/resources/crystal-depths/story/bell').path
+}
+
+tasks.register('runServer', JavaExec) {
+    description = 'Runs a dedicated server: gradlew runServer --args="0.0.0.0 25580 saves". The invitation is in saves/invitation.txt'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.deritu.crystaldepths.DedicatedServer'
+}
+
+// The tests load the example as a player would: from its finished jar.
+configurations { examplePlugin { transitive = false } }
+dependencies { examplePlugin project(':plugin-spinner') }
+test {
+    inputs.files(configurations.examplePlugin, rootProject.file('docs/MAKING_GAMES.md'), rootProject.file('docs/SCRIPTING.md'))
+    def jar = configurations.examplePlugin
+    doFirst { systemProperty 'blockgine.example', jar.singleFile.path }
+}

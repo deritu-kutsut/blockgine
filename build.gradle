@@ -1,0 +1,19 @@
+plugins { id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false }
+
+subprojects {
+    apply plugin: 'java-library'
+    repositories { mavenCentral() }
+    java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+    dependencies {
+        testImplementation platform('org.junit:junit-bom:5.13.4')
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        // The default of 512 MB is sometimes not enough for the levels with huge texts.
+        maxHeapSize = '1G'
+        testLogging { events 'failed', 'skipped'; exceptionFormat = 'full' }
+    }
+}

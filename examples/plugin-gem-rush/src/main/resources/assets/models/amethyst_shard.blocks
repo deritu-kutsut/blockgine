@@ -1,0 +1,5 @@
+{
+  "blocks": [
+    {"item": "amethyst_shard", "at": [-0.5, -0.6, -0.5], "scale": 1.2, "glow": 0.5}
+  ]
+}

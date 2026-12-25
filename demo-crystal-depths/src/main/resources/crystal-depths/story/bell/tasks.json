@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "entities": [
+    {
+      "id": 1,
+      "name": "Tasks",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": [
+        {
+          "type": "tasks",
+          "data": {
+            "tasks": [
+              {
+                "name": "harbour",
+                "title": "The way down",
+                "text": "The bell of Hollow Lake fell into the water. The way to it begins at the old landing.",
+                "on": "harbour key",
+                "signal": "harbour done",
+                "coins": 15,
+                "item": "",
+                "count": 1,
+                "steps": [
+                  {
+                    "kind": "SIGNAL",
+                    "text": "Dive for the key in Marta\u0027s pool",
+                    "what": "harbour key",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "REACH",
+                    "text": "Follow the shore to the old landing",
+                    "what": "old landing",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "SIGNAL",
+                    "text": "Drive the drowned off the landing",
+                    "what": "landing clear",
+                    "who": "",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "name": "clapper",
+                "title": "A voice for the bell",
+                "text": "The bell lost its clapper on the way down. Without it, it cannot ring.",
+                "on": "harbour done, chapel",
+                "signal": "clapper done",
+                "coins": 30,
+                "item": "",
+                "count": 1,
+                "steps": [
+                  {
+                    "kind": "TALK",
+                    "text": "Go down to the chapel and look for Brother Anselm",
+                    "what": "Brother Anselm",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "SIGNAL",
+                    "text": "Close the sluice, north of the nave",
+                    "what": "sluice",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "SIGNAL",
+                    "text": "Take the clapper from the Choirmaster",
+                    "what": "clapper",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "TALK",
+                    "text": "Take the clapper to Hilda, at the Tower of Winds",
+                    "what": "Hilda",
+                    "who": "",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "name": "hammer",
+                "title": "The storm over the lake",
+                "text": "The Gale sits on top of the tower, and its storm keeps the lake shut.",
+                "on": "clapper done",
+                "signal": "hammer done",
+                "coins": 40,
+                "item": "",
+                "count": 1,
+                "steps": [
+                  {
+                    "kind": "SIGNAL",
+                    "text": "Break the ice over the first wind, in the wood",
+                    "what": "wind free",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "SIGNAL",
+                    "text": "Turn the first wind vane",
+                    "what": "vane one",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "SIGNAL",
+                    "text": "Turn the second wind vane",
+                    "what": "vane two",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "SIGNAL",
+                    "text": "Calm the Gale, at the top of the tower",
+                    "what": "gale calm",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "TALK",
+                    "text": "Tobias waits for you at the bottom of the lake",
+                    "what": "Tobias",
+                    "who": "",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "name": "listener",
+                "title": "Good night",
+                "text": "Something under the lake has been awake since the bell fell.",
+                "on": "hammer done",
+                "signal": "",
+                "coins": 100,
+                "item": "",
+                "count": 1,
+                "steps": [
+                  {
+                    "kind": "REACH",
+                    "text": "Find the hall where the bell lies",
+                    "what": "bell hall",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "DEFEAT",
+                    "text": "Bring the Listener to its knees",
+                    "what": "Listener",
+                    "who": "",
+                    "count": 1
+                  },
+                  {
+                    "kind": "SIGNAL",
+                    "text": "Ring the bell of Hollow Lake",
+                    "what": "bell rang",
+                    "who": "",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "name": "shells",
+                "title": "Three moon shells",
+                "text": "They were her mother\u0027s. They hide behind the water, where nobody goes.",
+                "on": "",
+                "signal": "",
+                "coins": 30,
+                "item": "pearl charm",
+                "count": 1,
+                "steps": [
+                  {
+                    "kind": "BRING",
+                    "text": "Find the moon shells and take them to Marta, at the bottom of the lake",
+                    "what": "moon shell",
+                    "who": "Marta",
+                    "count": 3
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "spinner",
+  "name": "Surprise walls",
+  "version": "1.0",
+  "engine": "0.1.0",
+  "main": "dev.deritu.examples.spinner.SpinnerPlugin",
+  "permissions": ["COMPONENTS"]
+}

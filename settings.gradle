@@ -1,0 +1,15 @@
+pluginManagement {
+    repositories {
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+rootProject.name = 'blockgine'
+include 'engine-core', 'demo-crystal-depths', 'platform-fabric'
+// An example for authors. It is built and tested here, but never packed into the mod.
+include 'plugin-spinner'
+project(':plugin-spinner').projectDir = file('examples/plugin-spinner')
+// A whole game in a plugin, the same way.
+include 'plugin-gem-rush'
+project(':plugin-gem-rush').projectDir = file('examples/plugin-gem-rush')

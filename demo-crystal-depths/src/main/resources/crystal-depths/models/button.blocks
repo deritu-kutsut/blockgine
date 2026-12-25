@@ -1,0 +1,9 @@
+{
+  "blocks": [
+    {"id": "polished_deepslate_slab", "at": [-0.9, -0.34, -0.9], "scale": 0.8},
+    {"id": "polished_deepslate_slab", "at": [-0.1, -0.34, -0.9], "scale": 0.8},
+    {"id": "polished_deepslate_slab", "at": [-0.9, -0.34, -0.1], "scale": 0.8},
+    {"id": "polished_deepslate_slab", "at": [-0.1, -0.34, -0.1], "scale": 0.8},
+    {"id": "light_weighted_pressure_plate", "at": [-0.5, 0.06, -0.5], "scale": 1.5}
+  ]
+}

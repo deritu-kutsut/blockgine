@@ -1,0 +1,9 @@
+{
+  "blocks": [
+    {"id": "polished_blackstone_brick_slab", "at": [-1.5, -0.2, -1.5], "size": [3, 1, 1]},
+    {"id": "polished_blackstone_brick_slab", "at": [-1.5, -0.2, 0.5], "size": [3, 1, 1]},
+    {"id": "polished_blackstone_brick_slab", "at": [-1.5, -0.2, -0.5]},
+    {"id": "polished_blackstone_brick_slab", "at": [0.5, -0.2, -0.5]},
+    {"id": "smooth_stone_slab", "at": [-0.5, -0.2, -0.5]}
+  ]
+}

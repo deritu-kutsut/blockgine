@@ -1,0 +1,5 @@
+{
+  "blocks": [
+    {"id": "iron_bars", "state": "east=true,west=true", "at": [-1, 0, -0.5], "size": [2, 3, 1]}
+  ]
+}

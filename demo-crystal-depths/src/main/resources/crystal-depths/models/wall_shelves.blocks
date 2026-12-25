@@ -1,0 +1,9 @@
+{
+  "blocks": [
+    {"mix": [{"id": "deepslate_bricks", "weight": 5}, {"id": "cracked_deepslate_bricks", "weight": 1}], "at": [-2, 0, -0.5], "size": [4, 1, 1]},
+    {"mix": [{"id": "stone_bricks", "weight": 10}, {"id": "cracked_stone_bricks", "weight": 2}, {"id": "mossy_stone_bricks", "weight": 1}, {"id": "andesite", "weight": 1}], "at": [-1, 1, -0.5], "size": [2, 2, 1]},
+    {"id": "bookshelf", "at": [-2, 1, -0.5], "size": [1, 2, 1]},
+    {"mix": [{"id": "bookshelf", "weight": 2}, {"id": "chiseled_bookshelf", "state": "facing=south,slot_0_occupied=true,slot_1_occupied=true,slot_3_occupied=true,slot_5_occupied=true"}], "at": [1, 1, -0.5], "size": [1, 2, 1]},
+    {"mix": [{"id": "deepslate_tiles", "weight": 5}, {"id": "cracked_deepslate_tiles", "weight": 1}], "at": [-2, 3, -0.5], "size": [4, 1, 1]}
+  ]
+}

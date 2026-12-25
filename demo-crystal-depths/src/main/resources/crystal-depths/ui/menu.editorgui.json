@@ -1,0 +1,5465 @@
+{
+ "title": "Menu",
+ "width": 1284,
+ "height": 720,
+ "canvas_match": 0.5,
+ "background": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "targets": {
+  "blockgine": {
+   "pixel": 3
+  }
+ },
+ "elements": [
+  {
+   "id": 1,
+   "name": "Main",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "menu.main"
+    }
+   }
+  },
+  {
+   "id": 2,
+   "name": "Title",
+   "kind": "Text",
+   "x": 192,
+   "y": 72,
+   "w": 900,
+   "h": 144,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{menu.title}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 180,
+   "targets": {
+    "blockgine": {
+     "text": "{menu.title}",
+     "look": "block:amethyst_block"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "name": "Subtitle",
+   "kind": "Text",
+   "x": 861,
+   "y": 195,
+   "w": 300,
+   "h": 24,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Made with Blockgine!",
+   "text_color": [
+    255,
+    255,
+    85,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Made with Blockgine!",
+     "look": "text:splash"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "name": "New game",
+   "kind": "Button",
+   "x": 342,
+   "y": 288,
+   "w": 600,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "New game",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "New game",
+     "action": "new game",
+     "visible": "save.none"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "name": "Continue",
+   "kind": "Button",
+   "x": 342,
+   "y": 288,
+   "w": 294,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Continue",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Continue",
+     "action": "continue",
+     "visible": "save.exists"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "name": "New game again",
+   "kind": "Button",
+   "x": 648,
+   "y": 288,
+   "w": 294,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "New game",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "New game",
+     "action": "new game",
+     "visible": "save.exists"
+    }
+   }
+  },
+  {
+   "id": 7,
+   "name": "Story",
+   "kind": "Button",
+   "x": 342,
+   "y": 360,
+   "w": 294,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Adventure",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Adventure",
+     "action": "story",
+     "tip": "A story in four levels, made with the scene editor"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "name": "Co-op",
+   "kind": "Button",
+   "x": 648,
+   "y": 360,
+   "w": 294,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Co-op",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Co-op",
+     "action": "coop"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "name": "My games",
+   "kind": "Button",
+   "x": 342,
+   "y": 432,
+   "w": 294,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "My games",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "My games",
+     "action": "games"
+    }
+   }
+  },
+  {
+   "id": 10,
+   "name": "Scene editor",
+   "kind": "Button",
+   "x": 648,
+   "y": 432,
+   "w": 294,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Scene editor",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Scene editor",
+     "action": "editor"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "name": "Collection",
+   "kind": "Button",
+   "x": 468,
+   "y": 504,
+   "w": 60,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "",
+     "action": "collection",
+     "tip": "Collection"
+    }
+   }
+  },
+  {
+   "id": 12,
+   "name": "Collection icon",
+   "kind": "Panel",
+   "x": 474,
+   "y": 510,
+   "w": 48,
+   "h": 48,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "item:knowledge_book"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "name": "Advancements",
+   "kind": "Button",
+   "x": 540,
+   "y": 504,
+   "w": 60,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "",
+     "action": "advancements",
+     "tip": "Advancements"
+    }
+   }
+  },
+  {
+   "id": 14,
+   "name": "Advancements icon",
+   "kind": "Panel",
+   "x": 546,
+   "y": 510,
+   "w": 48,
+   "h": 48,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "item:nether_star"
+    }
+   }
+  },
+  {
+   "id": 15,
+   "name": "Statistics",
+   "kind": "Button",
+   "x": 612,
+   "y": 504,
+   "w": 60,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "",
+     "action": "statistics",
+     "tip": "Statistics"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "name": "Statistics icon",
+   "kind": "Panel",
+   "x": 618,
+   "y": 510,
+   "w": 48,
+   "h": 48,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "item:writable_book"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "name": "Plugins",
+   "kind": "Button",
+   "x": 684,
+   "y": 504,
+   "w": 60,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "",
+     "action": "plugins",
+     "tip": "{plugins.text}"
+    }
+   }
+  },
+  {
+   "id": 18,
+   "name": "Plugins icon",
+   "kind": "Panel",
+   "x": 690,
+   "y": 510,
+   "w": 48,
+   "h": 48,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "item:redstone"
+    }
+   }
+  },
+  {
+   "id": 19,
+   "name": "Plugins new",
+   "kind": "Panel",
+   "x": 729,
+   "y": 495,
+   "w": 24,
+   "h": 24,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "gui:icon/unseen_notification",
+     "visible": "plugins.new"
+    }
+   }
+  },
+  {
+   "id": 20,
+   "name": "Language",
+   "kind": "Button",
+   "x": 756,
+   "y": 504,
+   "w": 60,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "",
+     "action": "language",
+     "tip": "{language.name}"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "name": "Language icon",
+   "kind": "Panel",
+   "x": 762,
+   "y": 510,
+   "w": 48,
+   "h": 48,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "gui:icon/language"
+    }
+   }
+  },
+  {
+   "id": 22,
+   "name": "Plugin games",
+   "kind": "Button",
+   "x": 828,
+   "y": 504,
+   "w": 60,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "",
+     "action": "plugged",
+     "tip": "Plugin games",
+     "visible": "plugged.some"
+    }
+   }
+  },
+  {
+   "id": 23,
+   "name": "Plugin games icon",
+   "kind": "Panel",
+   "x": 834,
+   "y": 510,
+   "w": 48,
+   "h": 48,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "item:jukebox",
+     "visible": "plugged.some"
+    }
+   }
+  },
+  {
+   "id": 24,
+   "name": "Options button",
+   "kind": "Button",
+   "x": 342,
+   "y": 576,
+   "w": 294,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Options",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Options",
+     "action": "options"
+    }
+   }
+  },
+  {
+   "id": 25,
+   "name": "Back to Minecraft",
+   "kind": "Button",
+   "x": 648,
+   "y": 576,
+   "w": 294,
+   "h": 60,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Back to Minecraft",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Back to Minecraft",
+     "action": "exit"
+    }
+   }
+  },
+  {
+   "id": 26,
+   "name": "Version",
+   "kind": "Text",
+   "x": 6,
+   "y": 690,
+   "w": 450,
+   "h": 24,
+   "parent": 1,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    0,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{app.version}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{app.version}"
+    }
+   }
+  },
+  {
+   "id": 27,
+   "name": "Levels",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "menu.levels"
+    }
+   }
+  },
+  {
+   "id": 28,
+   "name": "Levels shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 27,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:menu"
+    }
+   }
+  },
+  {
+   "id": 29,
+   "name": "Levels title",
+   "kind": "Text",
+   "x": 180,
+   "y": 21,
+   "w": 924,
+   "h": 24,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{levels.title}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{levels.title}"
+    }
+   }
+  },
+  {
+   "id": 30,
+   "name": "Levels hint",
+   "kind": "Text",
+   "x": 180,
+   "y": 60,
+   "w": 924,
+   "h": 24,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{levels.hint}",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{levels.hint}"
+    }
+   }
+  },
+  {
+   "id": 31,
+   "name": "Levels list",
+   "kind": "Empty",
+   "x": 0,
+   "y": 99,
+   "w": 1284,
+   "h": 366,
+   "parent": 27,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 32,
+   "name": "Level difficulty",
+   "kind": "Button",
+   "x": 180,
+   "y": 492,
+   "w": 924,
+   "h": 60,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "{difficulty.text}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "{difficulty.text}",
+     "action": "difficulty",
+     "visible": "difficulty.free"
+    }
+   }
+  },
+  {
+   "id": 33,
+   "name": "Level difficulty off",
+   "kind": "Panel",
+   "x": 180,
+   "y": 492,
+   "w": 924,
+   "h": 60,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    48,
+    48,
+    48,
+    255
+   ],
+   "text": "{difficulty.text}",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button_disabled",
+     "text": "{difficulty.text}",
+     "visible": "difficulty.fixed"
+    }
+   }
+  },
+  {
+   "id": 34,
+   "name": "Level continue",
+   "kind": "Button",
+   "x": 180,
+   "y": 564,
+   "w": 456,
+   "h": 60,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Continue",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Continue",
+     "action": "level continue",
+     "visible": "level.saved"
+    }
+   }
+  },
+  {
+   "id": 35,
+   "name": "Level continue off",
+   "kind": "Panel",
+   "x": 180,
+   "y": 564,
+   "w": 456,
+   "h": 60,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    48,
+    48,
+    48,
+    255
+   ],
+   "text": "Continue",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button_disabled",
+     "text": "Continue",
+     "visible": "level.unsaved"
+    }
+   }
+  },
+  {
+   "id": 36,
+   "name": "Level play",
+   "kind": "Button",
+   "x": 648,
+   "y": 564,
+   "w": 456,
+   "h": 60,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Play from the start",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Play from the start",
+     "action": "level play"
+    }
+   }
+  },
+  {
+   "id": 37,
+   "name": "Level host",
+   "kind": "Button",
+   "x": 180,
+   "y": 636,
+   "w": 456,
+   "h": 60,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Host co-op",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Host co-op",
+     "action": "level host",
+     "visible": "level.mine"
+    }
+   }
+  },
+  {
+   "id": 38,
+   "name": "Levels back",
+   "kind": "Button",
+   "x": 648,
+   "y": 636,
+   "w": 456,
+   "h": 60,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Back",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Back",
+     "action": "levels back",
+     "visible": "level.mine"
+    }
+   }
+  },
+  {
+   "id": 39,
+   "name": "Story host",
+   "kind": "Button",
+   "x": 180,
+   "y": 636,
+   "w": 300,
+   "h": 60,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Host co-op",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Host co-op",
+     "action": "level host",
+     "visible": "level.story"
+    }
+   }
+  },
+  {
+   "id": 40,
+   "name": "Story copy",
+   "kind": "Button",
+   "x": 492,
+   "y": 636,
+   "w": 300,
+   "h": 60,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Edit a copy",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Edit a copy",
+     "action": "level copy",
+     "visible": "level.story"
+    }
+   }
+  },
+  {
+   "id": 41,
+   "name": "Story back",
+   "kind": "Button",
+   "x": 804,
+   "y": 636,
+   "w": 300,
+   "h": 60,
+   "parent": 27,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Back",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Back",
+     "action": "levels back",
+     "visible": "level.story"
+    }
+   }
+  },
+  {
+   "id": 42,
+   "name": "Games",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "menu.games"
+    }
+   }
+  },
+  {
+   "id": 43,
+   "name": "Games shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 42,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:menu"
+    }
+   }
+  },
+  {
+   "id": 44,
+   "name": "Games title",
+   "kind": "Text",
+   "x": 180,
+   "y": 21,
+   "w": 924,
+   "h": 24,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "My games",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "My games"
+    }
+   }
+  },
+  {
+   "id": 45,
+   "name": "Games hint",
+   "kind": "Text",
+   "x": 180,
+   "y": 60,
+   "w": 924,
+   "h": 24,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Drop a .mygame file on the window to install it",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Drop a .mygame file on the window to install it"
+    }
+   }
+  },
+  {
+   "id": 46,
+   "name": "Games list",
+   "kind": "Empty",
+   "x": 0,
+   "y": 99,
+   "w": 1284,
+   "h": 366,
+   "parent": 42,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 47,
+   "name": "Game levels",
+   "kind": "Button",
+   "x": 180,
+   "y": 492,
+   "w": 300,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "{mine.open}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "{mine.open}",
+     "action": "game open"
+    }
+   }
+  },
+  {
+   "id": 48,
+   "name": "Game edit",
+   "kind": "Button",
+   "x": 492,
+   "y": 492,
+   "w": 300,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Scene editor",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Scene editor",
+     "action": "editor"
+    }
+   }
+  },
+  {
+   "id": 49,
+   "name": "Game translate",
+   "kind": "Button",
+   "x": 804,
+   "y": 492,
+   "w": 300,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Translate",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Translate",
+     "action": "game translate"
+    }
+   }
+  },
+  {
+   "id": 50,
+   "name": "Game create",
+   "kind": "Button",
+   "x": 180,
+   "y": 564,
+   "w": 300,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Create a game",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Create a game",
+     "action": "game create"
+    }
+   }
+  },
+  {
+   "id": 51,
+   "name": "Game look",
+   "kind": "Button",
+   "x": 492,
+   "y": 564,
+   "w": 300,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Own look",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Own look",
+     "action": "game look"
+    }
+   }
+  },
+  {
+   "id": 52,
+   "name": "Game rename",
+   "kind": "Button",
+   "x": 804,
+   "y": 564,
+   "w": 300,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Rename",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Rename",
+     "action": "game rename"
+    }
+   }
+  },
+  {
+   "id": 53,
+   "name": "Game share",
+   "kind": "Button",
+   "x": 180,
+   "y": 636,
+   "w": 300,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Share",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Share",
+     "action": "game share"
+    }
+   }
+  },
+  {
+   "id": 54,
+   "name": "Game delete",
+   "kind": "Button",
+   "x": 492,
+   "y": 636,
+   "w": 300,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Delete",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Delete",
+     "action": "game delete",
+     "visible": "mine.extra"
+    }
+   }
+  },
+  {
+   "id": 55,
+   "name": "Game delete off",
+   "kind": "Panel",
+   "x": 492,
+   "y": 636,
+   "w": 300,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    48,
+    48,
+    48,
+    255
+   ],
+   "text": "Delete",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button_disabled",
+     "text": "Delete",
+     "visible": "mine.first"
+    }
+   }
+  },
+  {
+   "id": 56,
+   "name": "Games back",
+   "kind": "Button",
+   "x": 804,
+   "y": 636,
+   "w": 300,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Back",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Back",
+     "action": "games back"
+    }
+   }
+  },
+  {
+   "id": 57,
+   "name": "Name of a game",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "menu.naming"
+    }
+   }
+  },
+  {
+   "id": 58,
+   "name": "Naming shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 57,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:menu"
+    }
+   }
+  },
+  {
+   "id": 59,
+   "name": "Naming title",
+   "kind": "Text",
+   "x": 180,
+   "y": 60,
+   "w": 924,
+   "h": 24,
+   "parent": 57,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Rename",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Rename"
+    }
+   }
+  },
+  {
+   "id": 60,
+   "name": "Naming text",
+   "kind": "Text",
+   "x": 342,
+   "y": 192,
+   "w": 600,
+   "h": 24,
+   "parent": 57,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Name of the game",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Name of the game"
+    }
+   }
+  },
+  {
+   "id": 61,
+   "name": "Game name slot",
+   "kind": "Empty",
+   "x": 342,
+   "y": 228,
+   "w": 600,
+   "h": 60,
+   "parent": 57,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 62,
+   "name": "Game name save",
+   "kind": "Button",
+   "x": 342,
+   "y": 396,
+   "w": 600,
+   "h": 60,
+   "parent": 57,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Save name",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Save name",
+     "action": "game name save"
+    }
+   }
+  },
+  {
+   "id": 63,
+   "name": "Game name cancel",
+   "kind": "Button",
+   "x": 342,
+   "y": 468,
+   "w": 600,
+   "h": 60,
+   "parent": 57,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Cancel",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Cancel",
+     "action": "game name cancel"
+    }
+   }
+  },
+  {
+   "id": 64,
+   "name": "Plugged",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "menu.plugged"
+    }
+   }
+  },
+  {
+   "id": 65,
+   "name": "Plugged shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 64,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:menu"
+    }
+   }
+  },
+  {
+   "id": 66,
+   "name": "Plugged title",
+   "kind": "Text",
+   "x": 180,
+   "y": 39,
+   "w": 924,
+   "h": 24,
+   "parent": 64,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Plugin games",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Plugin games"
+    }
+   }
+  },
+  {
+   "id": 67,
+   "name": "Plugged list",
+   "kind": "Empty",
+   "x": 0,
+   "y": 99,
+   "w": 1284,
+   "h": 438,
+   "parent": 64,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 68,
+   "name": "Address in the list",
+   "kind": "Empty",
+   "x": 180,
+   "y": 564,
+   "w": 456,
+   "h": 60,
+   "parent": 64,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 69,
+   "name": "Plugged join",
+   "kind": "Button",
+   "x": 648,
+   "y": 564,
+   "w": 456,
+   "h": 60,
+   "parent": 64,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Join",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Join",
+     "action": "plugged join"
+    }
+   }
+  },
+  {
+   "id": 70,
+   "name": "Plugged play",
+   "kind": "Button",
+   "x": 180,
+   "y": 636,
+   "w": 300,
+   "h": 60,
+   "parent": 64,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Play alone",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Play alone",
+     "action": "plugged play"
+    }
+   }
+  },
+  {
+   "id": 71,
+   "name": "Plugged host",
+   "kind": "Button",
+   "x": 492,
+   "y": 636,
+   "w": 300,
+   "h": 60,
+   "parent": 64,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Open to others",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Open to others",
+     "action": "plugged host"
+    }
+   }
+  },
+  {
+   "id": 72,
+   "name": "Plugged back",
+   "kind": "Button",
+   "x": 804,
+   "y": 636,
+   "w": 300,
+   "h": 60,
+   "parent": 64,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Back",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Back",
+     "action": "plugged back"
+    }
+   }
+  },
+  {
+   "id": 73,
+   "name": "Plugins window",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "menu.plugins"
+    }
+   }
+  },
+  {
+   "id": 74,
+   "name": "Plugins shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 73,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:menu"
+    }
+   }
+  },
+  {
+   "id": 75,
+   "name": "Plugins title",
+   "kind": "Text",
+   "x": 180,
+   "y": 39,
+   "w": 924,
+   "h": 24,
+   "parent": 73,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Plugins",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Plugins"
+    }
+   }
+  },
+  {
+   "id": 76,
+   "name": "Plugins list",
+   "kind": "Empty",
+   "x": 0,
+   "y": 99,
+   "w": 1284,
+   "h": 258,
+   "parent": 73,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 77,
+   "name": "Plugin asks",
+   "kind": "Text",
+   "x": 180,
+   "y": 363,
+   "w": 924,
+   "h": 162,
+   "parent": 73,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{plugin.wants}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{plugin.wants}"
+    }
+   }
+  },
+  {
+   "id": 78,
+   "name": "Plugin warning",
+   "kind": "Text",
+   "x": 180,
+   "y": 525,
+   "w": 924,
+   "h": 108,
+   "parent": 73,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{plugin.warning}",
+   "text_color": [
+    255,
+    85,
+    85,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{plugin.warning}",
+     "visible": "plugin.free"
+    }
+   }
+  },
+  {
+   "id": 79,
+   "name": "Plugin limits",
+   "kind": "Text",
+   "x": 180,
+   "y": 525,
+   "w": 924,
+   "h": 108,
+   "parent": 73,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{plugin.limits}",
+   "text_color": [
+    128,
+    255,
+    32,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{plugin.limits}",
+     "visible": "plugin.contained"
+    }
+   }
+  },
+  {
+   "id": 80,
+   "name": "Plugin accept",
+   "kind": "Button",
+   "x": 180,
+   "y": 636,
+   "w": 456,
+   "h": 60,
+   "parent": 73,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Accept",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Accept",
+     "action": "plugin accept",
+     "visible": "plugin.accept"
+    }
+   }
+  },
+  {
+   "id": 81,
+   "name": "Plugin off",
+   "kind": "Button",
+   "x": 180,
+   "y": 636,
+   "w": 456,
+   "h": 60,
+   "parent": 73,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Turn off",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Turn off",
+     "action": "plugin off",
+     "visible": "plugin.off"
+    }
+   }
+  },
+  {
+   "id": 82,
+   "name": "Plugin accept off",
+   "kind": "Panel",
+   "x": 180,
+   "y": 636,
+   "w": 456,
+   "h": 60,
+   "parent": 73,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    48,
+    48,
+    48,
+    255
+   ],
+   "text": "Accept",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button_disabled",
+     "text": "Accept",
+     "visible": "plugin.none"
+    }
+   }
+  },
+  {
+   "id": 83,
+   "name": "Plugins back",
+   "kind": "Button",
+   "x": 648,
+   "y": 636,
+   "w": 456,
+   "h": 60,
+   "parent": 73,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Back",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Back",
+     "action": "plugins back"
+    }
+   }
+  },
+  {
+   "id": 84,
+   "name": "New game window",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "menu.new"
+    }
+   }
+  },
+  {
+   "id": 85,
+   "name": "New shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 84,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:menu"
+    }
+   }
+  },
+  {
+   "id": 86,
+   "name": "New title",
+   "kind": "Text",
+   "x": 180,
+   "y": 60,
+   "w": 924,
+   "h": 24,
+   "parent": 84,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "New game",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "New game"
+    }
+   }
+  },
+  {
+   "id": 87,
+   "name": "Seed text",
+   "kind": "Text",
+   "x": 342,
+   "y": 192,
+   "w": 600,
+   "h": 24,
+   "parent": 84,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Seed for the dungeons",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Seed for the dungeons"
+    }
+   }
+  },
+  {
+   "id": 88,
+   "name": "Seed slot",
+   "kind": "Empty",
+   "x": 342,
+   "y": 228,
+   "w": 600,
+   "h": 60,
+   "parent": 84,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 89,
+   "name": "Seed hint",
+   "kind": "Text",
+   "x": 342,
+   "y": 300,
+   "w": 600,
+   "h": 24,
+   "parent": 84,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Leave blank for a random seed",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Leave blank for a random seed"
+    }
+   }
+  },
+  {
+   "id": 90,
+   "name": "New begin",
+   "kind": "Button",
+   "x": 342,
+   "y": 348,
+   "w": 600,
+   "h": 60,
+   "parent": 84,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Start",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Start",
+     "action": "new"
+    }
+   }
+  },
+  {
+   "id": 91,
+   "name": "New today",
+   "kind": "Button",
+   "x": 342,
+   "y": 420,
+   "w": 600,
+   "h": 60,
+   "parent": 84,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Dungeon of the day",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Dungeon of the day",
+     "action": "today"
+    }
+   }
+  },
+  {
+   "id": 92,
+   "name": "New difficulty",
+   "kind": "Button",
+   "x": 342,
+   "y": 492,
+   "w": 600,
+   "h": 60,
+   "parent": 84,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "{difficulty.text}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "{difficulty.text}",
+     "action": "difficulty"
+    }
+   }
+  },
+  {
+   "id": 93,
+   "name": "New back",
+   "kind": "Button",
+   "x": 342,
+   "y": 576,
+   "w": 600,
+   "h": 60,
+   "parent": 84,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Back",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Back",
+     "action": "new game back"
+    }
+   }
+  },
+  {
+   "id": 94,
+   "name": "Co-op window",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "menu.coop"
+    }
+   }
+  },
+  {
+   "id": 95,
+   "name": "Co-op shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 94,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:menu"
+    }
+   }
+  },
+  {
+   "id": 96,
+   "name": "Co-op title",
+   "kind": "Text",
+   "x": 180,
+   "y": 60,
+   "w": 924,
+   "h": 24,
+   "parent": 94,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Co-op",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Co-op"
+    }
+   }
+  },
+  {
+   "id": 97,
+   "name": "Host co-op",
+   "kind": "Button",
+   "x": 342,
+   "y": 180,
+   "w": 600,
+   "h": 60,
+   "parent": 94,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Host co-op",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Host co-op",
+     "action": "host"
+    }
+   }
+  },
+  {
+   "id": 98,
+   "name": "New invitation",
+   "kind": "Button",
+   "x": 342,
+   "y": 252,
+   "w": 600,
+   "h": 60,
+   "parent": 94,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "New invitation",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "New invitation",
+     "action": "invite new"
+    }
+   }
+  },
+  {
+   "id": 99,
+   "name": "Address text",
+   "kind": "Text",
+   "x": 342,
+   "y": 342,
+   "w": 600,
+   "h": 24,
+   "parent": 94,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Invitation of the host",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Invitation of the host"
+    }
+   }
+  },
+  {
+   "id": 100,
+   "name": "Address slot",
+   "kind": "Empty",
+   "x": 342,
+   "y": 378,
+   "w": 600,
+   "h": 60,
+   "parent": 94,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 101,
+   "name": "Join",
+   "kind": "Button",
+   "x": 342,
+   "y": 450,
+   "w": 600,
+   "h": 60,
+   "parent": 94,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Join",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Join",
+     "action": "join"
+    }
+   }
+  },
+  {
+   "id": 102,
+   "name": "Co-op back",
+   "kind": "Button",
+   "x": 342,
+   "y": 534,
+   "w": 600,
+   "h": 60,
+   "parent": 94,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Back",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Back",
+     "action": "coop back"
+    }
+   }
+  },
+  {
+   "id": 103,
+   "name": "Options",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "menu.options"
+    }
+   }
+  },
+  {
+   "id": 104,
+   "name": "Options shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 103,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:menu"
+    }
+   }
+  },
+  {
+   "id": 105,
+   "name": "Options title",
+   "kind": "Text",
+   "x": 180,
+   "y": 60,
+   "w": 924,
+   "h": 24,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Options",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Options"
+    }
+   }
+  },
+  {
+   "id": 106,
+   "name": "Sound",
+   "kind": "Slider",
+   "x": 180,
+   "y": 216,
+   "w": 450,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "fill2": [
+    48,
+    48,
+    48,
+    255
+   ],
+   "value": 1,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/slider",
+     "bind": "sound.level",
+     "action": "sound"
+    }
+   }
+  },
+  {
+   "id": 107,
+   "name": "Sound text",
+   "kind": "Text",
+   "x": 192,
+   "y": 234,
+   "w": 426,
+   "h": 24,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{sound.text}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{sound.text}"
+    }
+   }
+  },
+  {
+   "id": 108,
+   "name": "Language",
+   "kind": "Button",
+   "x": 654,
+   "y": 216,
+   "w": 450,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "{language.label}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "{language.label}",
+     "action": "language"
+    }
+   }
+  },
+  {
+   "id": 109,
+   "name": "Rays on",
+   "kind": "Button",
+   "x": 180,
+   "y": 288,
+   "w": 450,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Ray tracing: On",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Ray tracing: On",
+     "action": "rays",
+     "visible": "rays.on"
+    }
+   }
+  },
+  {
+   "id": 110,
+   "name": "Ray quality",
+   "kind": "Button",
+   "x": 654,
+   "y": 288,
+   "w": 450,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "{rays.quality}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "{rays.quality}",
+     "action": "ray quality",
+     "visible": "rays.on"
+    }
+   }
+  },
+  {
+   "id": 111,
+   "name": "Rays off",
+   "kind": "Button",
+   "x": 180,
+   "y": 288,
+   "w": 924,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Ray tracing: Off",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Ray tracing: Off",
+     "action": "rays",
+     "visible": "rays.off"
+    }
+   }
+  },
+  {
+   "id": 112,
+   "name": "Rays failed",
+   "kind": "Button",
+   "x": 180,
+   "y": 288,
+   "w": 924,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Ray tracing failed. Try again",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Ray tracing failed. Try again",
+     "action": "rays",
+     "visible": "rays.failed"
+    }
+   }
+  },
+  {
+   "id": 113,
+   "name": "Rays missing",
+   "kind": "Panel",
+   "x": 180,
+   "y": 288,
+   "w": 924,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    48,
+    48,
+    48,
+    255
+   ],
+   "text": "{rays.why}",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button_disabled",
+     "text": "{rays.why}",
+     "visible": "rays.missing"
+    }
+   }
+  },
+  {
+   "id": 114,
+   "name": "Options controls",
+   "kind": "Button",
+   "x": 180,
+   "y": 360,
+   "w": 300,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Controls",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Controls",
+     "action": "controls"
+    }
+   }
+  },
+  {
+   "id": 115,
+   "name": "Options sounds",
+   "kind": "Button",
+   "x": 492,
+   "y": 360,
+   "w": 300,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Sounds",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Sounds",
+     "action": "sounds"
+    }
+   }
+  },
+  {
+   "id": 116,
+   "name": "Options accessibility",
+   "kind": "Button",
+   "x": 804,
+   "y": 360,
+   "w": 300,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Accessibility",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Accessibility",
+     "action": "accessibility"
+    }
+   }
+  },
+  {
+   "id": 117,
+   "name": "Options report",
+   "kind": "Button",
+   "x": 342,
+   "y": 432,
+   "w": 600,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Save a report",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Save a report",
+     "action": "report"
+    }
+   }
+  },
+  {
+   "id": 118,
+   "name": "Options done",
+   "kind": "Button",
+   "x": 342,
+   "y": 504,
+   "w": 600,
+   "h": 60,
+   "parent": 103,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Done",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Done",
+     "action": "options back"
+    }
+   }
+  },
+  {
+   "id": 119,
+   "name": "Message",
+   "kind": "Text",
+   "x": 192,
+   "y": 12,
+   "w": 900,
+   "h": 162,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{menu.message}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{menu.message}",
+     "visible": "menu.said",
+     "look": "gui:popup/background"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "blocks": [
+    {"id": "iron_chain", "state": "axis=y", "at": [-0.5, 1, -0.5], "size": [1, 2, 1]},
+    {"id": "lantern", "state": "hanging=true", "at": [-0.5, 0, -0.5], "glow": 0.8}
+  ]
+}

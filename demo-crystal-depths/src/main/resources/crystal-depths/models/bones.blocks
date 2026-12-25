@@ -1,0 +1,7 @@
+{
+  "blocks": [
+    {"id": "skeleton_skull", "state": "rotation=0", "at": [-0.5, 0, -0.5], "scale": 0.9, "turn": [0, 25, 0]},
+    {"item": "bone", "at": [-0.25, 0.0188, -0.6098], "scale": 0.6, "turn": [90, 30, 0]},
+    {"item": "bone", "at": [-1.1084, 0.0172, -0.1059], "scale": 0.55, "turn": [90, 110, 0]}
+  ]
+}

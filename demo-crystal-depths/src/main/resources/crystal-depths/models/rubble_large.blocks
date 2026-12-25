@@ -1,0 +1,21 @@
+{
+  "blocks": [
+    {"mix": [{"id": "cobblestone", "weight": 3}, {"id": "cracked_stone_bricks", "weight": 2}, {"id": "cobbled_deepslate", "weight": 2}], "at": [-2, 0, -1], "size": [4, 1, 2]},
+    {"mix": [{"id": "mossy_cobblestone", "weight": 2}, {"id": "cracked_stone_bricks", "weight": 2}, {"id": "cobblestone"}], "at": [-1, 1, -1], "size": [2, 1, 2]},
+    {"id": "stone_brick_stairs", "state": "facing=east", "at": [-3, 0, -1]},
+    {"id": "cobblestone_stairs", "state": "facing=east", "at": [-3, 0, 0]},
+    {"id": "cobblestone_stairs", "state": "facing=west", "at": [2, 0, -1]},
+    {"id": "mossy_cobblestone_slab", "at": [2, 0, 0]},
+    {"id": "cracked_stone_bricks", "at": [0, 2, -1]},
+    {"id": "stone_brick_stairs", "state": "facing=east", "at": [-1, 2, -1]},
+    {"id": "cobbled_deepslate_slab", "at": [-1, 2, 0]},
+    {"id": "cobblestone", "at": [-3.4, 0, 0.4], "scale": 0.7, "turn": [0, 30, 0]},
+    {"id": "cracked_stone_bricks", "at": [2.8, 0, -0.9], "scale": 0.8, "turn": [0, -25, 0]},
+    {"id": "cobbled_deepslate", "at": [2.6, 0, 0.4], "scale": 0.5, "turn": [0, 50, 0]},
+    {"id": "mossy_cobblestone", "at": [-2.1, 1, -0.2], "scale": 0.6, "turn": [0, 20, 0]},
+    {"id": "stone_bricks", "at": [1, 1, -0.9], "scale": 0.7, "turn": [0, -15, 0]},
+    {"id": "cobblestone", "at": [-0.1, 0, 0.8], "scale": 0.5, "turn": [0, 35, 0]},
+    {"id": "gravel", "at": [-4.1, 0, -1.1], "scale": 0.4, "turn": [0, 10, 0]},
+    {"id": "mossy_cobblestone", "at": [0, 3, -1], "scale": 0.5, "turn": [0, 30, 0]}
+  ]
+}

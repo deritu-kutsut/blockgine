@@ -1,0 +1,2450 @@
+{
+ "title": "HUD",
+ "width": 1284,
+ "height": 720,
+ "canvas_match": 0.5,
+ "background": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "targets": {
+  "blockgine": {
+   "pixel": 3
+  }
+ },
+ "elements": [
+  {
+   "id": 1,
+   "name": "Vitals",
+   "kind": "Empty",
+   "x": 369,
+   "y": 573,
+   "w": 243,
+   "h": 57,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Armor",
+   "kind": "Slider",
+   "x": 369,
+   "y": 573,
+   "w": 243,
+   "h": 27,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "fill2": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "value": 1,
+   "targets": {
+    "blockgine": {
+     "look": "gui:hud/armor",
+     "bind": "player.armorBar",
+     "visible": "player.armored"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "name": "Health bar",
+   "kind": "Slider",
+   "x": 369,
+   "y": 603,
+   "w": 243,
+   "h": 27,
+   "parent": 1,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    255,
+    85,
+    85,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "fill2": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "value": 1,
+   "targets": {
+    "blockgine": {
+     "look": "gui:hud/heart",
+     "bind": "player.health"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "name": "Mana bar",
+   "kind": "Slider",
+   "x": 369,
+   "y": 633,
+   "w": 546,
+   "h": 15,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    128,
+    255,
+    32,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "fill2": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "value": 1,
+   "targets": {
+    "blockgine": {
+     "look": "gui:hud/experience_bar",
+     "bind": "player.mana"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "name": "Mana text",
+   "kind": "Text",
+   "x": 612,
+   "y": 615,
+   "w": 60,
+   "h": 24,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{player.manaText}",
+   "text_color": [
+    128,
+    255,
+    32,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{player.manaText}",
+     "look": "text:outline"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "name": "Purse",
+   "kind": "Empty",
+   "x": 672,
+   "y": 582,
+   "w": 243,
+   "h": 48,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Coins icon",
+   "kind": "Panel",
+   "x": 672,
+   "y": 582,
+   "w": 48,
+   "h": 48,
+   "parent": 6,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "item:gold_nugget"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "name": "Coins",
+   "kind": "Text",
+   "x": 723,
+   "y": 597,
+   "w": 87,
+   "h": 24,
+   "parent": 6,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{player.coins}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{player.coins}"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "name": "Potions icon",
+   "kind": "Panel",
+   "x": 813,
+   "y": 582,
+   "w": 48,
+   "h": 48,
+   "parent": 6,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "item:potion"
+    }
+   }
+  },
+  {
+   "id": 10,
+   "name": "Potions",
+   "kind": "Text",
+   "x": 864,
+   "y": 597,
+   "w": 51,
+   "h": 24,
+   "parent": 6,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{player.potions}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{player.potions}"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "name": "Dodge bar",
+   "kind": "Slider",
+   "x": 933,
+   "y": 660,
+   "w": 54,
+   "h": 54,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "fill2": [
+    85,
+    85,
+    85,
+    255
+   ],
+   "value": 1,
+   "targets": {
+    "blockgine": {
+     "look": "gui:hud/hotbar_attack_indicator",
+     "bind": "player.dodge"
+    }
+   }
+  },
+  {
+   "id": 12,
+   "name": "Objective",
+   "kind": "Text",
+   "x": 192,
+   "y": 507,
+   "w": 900,
+   "h": 24,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{game.objective}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{game.objective}"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "name": "Hint",
+   "kind": "Text",
+   "x": 192,
+   "y": 468,
+   "w": 900,
+   "h": 24,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{hint.text}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{hint.text}",
+     "visible": "chest.near",
+     "look": "text:caption"
+    }
+   }
+  },
+  {
+   "id": 14,
+   "name": "Boss",
+   "kind": "Empty",
+   "x": 369,
+   "y": 9,
+   "w": 546,
+   "h": 42,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "boss.visible"
+    }
+   }
+  },
+  {
+   "id": 15,
+   "name": "Boss name",
+   "kind": "Text",
+   "x": 369,
+   "y": 9,
+   "w": 546,
+   "h": 24,
+   "parent": 14,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{boss.name}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{boss.name}"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "name": "Boss bar",
+   "kind": "Slider",
+   "x": 369,
+   "y": 36,
+   "w": 546,
+   "h": 15,
+   "parent": 14,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    170,
+    0,
+    170,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "fill2": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "value": 1,
+   "targets": {
+    "blockgine": {
+     "look": "gui:boss_bar/purple",
+     "bind": "boss.health"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "name": "Depth",
+   "kind": "Text",
+   "x": 6,
+   "y": 6,
+   "w": 684,
+   "h": 24,
+   "parent": null,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{game.depth}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{game.depth}",
+     "visible": "boss.away"
+    }
+   }
+  },
+  {
+   "id": 18,
+   "name": "Depth under a boss",
+   "kind": "Text",
+   "x": 6,
+   "y": 156,
+   "w": 318,
+   "h": 54,
+   "parent": null,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{game.depth}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{game.depth}",
+     "visible": "boss.visible"
+    }
+   }
+  },
+  {
+   "id": 19,
+   "name": "Lives",
+   "kind": "Text",
+   "x": 6,
+   "y": 36,
+   "w": 252,
+   "h": 24,
+   "parent": null,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{lives.text}",
+   "text_color": [
+    255,
+    85,
+    85,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{lives.text}",
+     "visible": "lives.visible"
+    }
+   }
+  },
+  {
+   "id": 20,
+   "name": "Net",
+   "kind": "Text",
+   "x": 6,
+   "y": 66,
+   "w": 474,
+   "h": 24,
+   "parent": null,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{net.status}",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{net.status}"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "name": "Level",
+   "kind": "Text",
+   "x": 6,
+   "y": 96,
+   "w": 252,
+   "h": 24,
+   "parent": null,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{growth.level}",
+   "text_color": [
+    128,
+    255,
+    32,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{growth.level}",
+     "visible": "growth.on"
+    }
+   }
+  },
+  {
+   "id": 22,
+   "name": "Experience bar",
+   "kind": "Slider",
+   "x": 6,
+   "y": 126,
+   "w": 180,
+   "h": 15,
+   "parent": null,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    128,
+    255,
+    32,
+    255
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "fill2": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "value": 1,
+   "targets": {
+    "blockgine": {
+     "look": "gui:boss_bar/green",
+     "bind": "growth.part",
+     "visible": "growth.on"
+    }
+   }
+  },
+  {
+   "id": 23,
+   "name": "Message",
+   "kind": "Text",
+   "x": 342,
+   "y": 102,
+   "w": 600,
+   "h": 162,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{message.text}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{message.text}",
+     "visible": "message.visible",
+     "look": "gui:popup/background"
+    }
+   }
+  },
+  {
+   "id": 24,
+   "name": "Hotbar",
+   "kind": "Empty",
+   "x": 369,
+   "y": 654,
+   "w": 546,
+   "h": 66,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 25,
+   "name": "Abilities",
+   "kind": "Empty",
+   "x": 207,
+   "y": 645,
+   "w": 156,
+   "h": 72,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 26,
+   "name": "Item name",
+   "kind": "Empty",
+   "x": 369,
+   "y": 540,
+   "w": 546,
+   "h": 30,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0
+   ],
+   "anchor_max": [
+    0.5,
+    0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Skills",
+   "kind": "Panel",
+   "x": 918,
+   "y": 264,
+   "w": 360,
+   "h": 204,
+   "parent": null,
+   "anchor_min": [
+    1,
+    1
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "gui:toast/tutorial",
+     "visible": "tips.visible"
+    }
+   }
+  },
+  {
+   "id": 28,
+   "name": "Skill 1",
+   "kind": "Text",
+   "x": 936,
+   "y": 279,
+   "w": 324,
+   "h": 24,
+   "parent": 27,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{key.attack}  Use item",
+   "text_color": [
+    64,
+    64,
+    64,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{key.attack}  Use item"
+    }
+   }
+  },
+  {
+   "id": 29,
+   "name": "Skill 2",
+   "kind": "Text",
+   "x": 936,
+   "y": 309,
+   "w": 324,
+   "h": 24,
+   "parent": 27,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{key.spin}  {ability.first}",
+   "text_color": [
+    64,
+    64,
+    64,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{key.spin}  {ability.first}"
+    }
+   }
+  },
+  {
+   "id": 30,
+   "name": "Skill 3",
+   "kind": "Text",
+   "x": 936,
+   "y": 339,
+   "w": 324,
+   "h": 24,
+   "parent": 27,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{key.dodge}  Dodge",
+   "text_color": [
+    64,
+    64,
+    64,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{key.dodge}  Dodge"
+    }
+   }
+  },
+  {
+   "id": 31,
+   "name": "Skill 4",
+   "kind": "Text",
+   "x": 936,
+   "y": 369,
+   "w": 324,
+   "h": 24,
+   "parent": 27,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{key.potion}  Potion",
+   "text_color": [
+    64,
+    64,
+    64,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{key.potion}  Potion"
+    }
+   }
+  },
+  {
+   "id": 32,
+   "name": "Skill 5",
+   "kind": "Text",
+   "x": 936,
+   "y": 399,
+   "w": 324,
+   "h": 24,
+   "parent": 27,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{key.interact}  Open",
+   "text_color": [
+    64,
+    64,
+    64,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{key.interact}  Open"
+    }
+   }
+  },
+  {
+   "id": 33,
+   "name": "Skill 6",
+   "kind": "Text",
+   "x": 936,
+   "y": 429,
+   "w": 324,
+   "h": 24,
+   "parent": 27,
+   "anchor_min": [
+    0,
+    1
+   ],
+   "anchor_max": [
+    0,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{key.bag}  Bag",
+   "text_color": [
+    64,
+    64,
+    64,
+    255
+   ],
+   "align": 0,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{key.bag}  Bag"
+    }
+   }
+  },
+  {
+   "id": 34,
+   "name": "Intro",
+   "kind": "Text",
+   "x": 180,
+   "y": 240,
+   "w": 924,
+   "h": 96,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0.5
+   ],
+   "anchor_max": [
+    0.5,
+    0.5
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{game.depth}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 120,
+   "targets": {
+    "blockgine": {
+     "text": "{game.depth}",
+     "fade": "game.intro",
+     "visible": "depth.short"
+    }
+   }
+  },
+  {
+   "id": 35,
+   "name": "Intro long",
+   "kind": "Text",
+   "x": 180,
+   "y": 282,
+   "w": 924,
+   "h": 48,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0.5
+   ],
+   "anchor_max": [
+    0.5,
+    0.5
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{game.depth}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 60,
+   "targets": {
+    "blockgine": {
+     "text": "{game.depth}",
+     "fade": "game.intro",
+     "visible": "depth.long"
+    }
+   }
+  },
+  {
+   "id": 36,
+   "name": "Intro theme",
+   "kind": "Text",
+   "x": 180,
+   "y": 354,
+   "w": 924,
+   "h": 48,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0.5
+   ],
+   "anchor_max": [
+    0.5,
+    0.5
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{game.theme}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 60,
+   "targets": {
+    "blockgine": {
+     "text": "{game.theme}",
+     "fade": "game.intro"
+    }
+   }
+  },
+  {
+   "id": 37,
+   "name": "Fallen",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "player.fallen"
+    }
+   }
+  },
+  {
+   "id": 38,
+   "name": "Fallen shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 37,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:death"
+    }
+   }
+  },
+  {
+   "id": 39,
+   "name": "Fallen title",
+   "kind": "Text",
+   "x": 162,
+   "y": 180,
+   "w": 960,
+   "h": 48,
+   "parent": 37,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "You fell",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 60,
+   "targets": {
+    "blockgine": {
+     "text": "You fell"
+    }
+   }
+  },
+  {
+   "id": 40,
+   "name": "Fallen text",
+   "kind": "Text",
+   "x": 162,
+   "y": 255,
+   "w": 960,
+   "h": 24,
+   "parent": 37,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Back in {player.respawn}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "Back in {player.respawn}"
+    }
+   }
+  },
+  {
+   "id": 41,
+   "name": "Fallen help",
+   "kind": "Text",
+   "x": 162,
+   "y": 291,
+   "w": 960,
+   "h": 24,
+   "parent": 37,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{fallen.help}",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{fallen.help}"
+    }
+   }
+  },
+  {
+   "id": 42,
+   "name": "Victory",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "game.won"
+    }
+   }
+  },
+  {
+   "id": 43,
+   "name": "Victory shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 42,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:window"
+    }
+   }
+  },
+  {
+   "id": 44,
+   "name": "Victory frame",
+   "kind": "Panel",
+   "x": 603,
+   "y": 96,
+   "w": 78,
+   "h": 78,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "gui:advancements/challenge_frame_obtained"
+    }
+   }
+  },
+  {
+   "id": 45,
+   "name": "Victory gem",
+   "kind": "Panel",
+   "x": 618,
+   "y": 111,
+   "w": 48,
+   "h": 48,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "item:amethyst_cluster"
+    }
+   }
+  },
+  {
+   "id": 46,
+   "name": "Victory title",
+   "kind": "Text",
+   "x": 162,
+   "y": 198,
+   "w": 960,
+   "h": 48,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{victory.title}",
+   "text_color": [
+    255,
+    85,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 60,
+   "targets": {
+    "blockgine": {
+     "text": "{victory.title}"
+    }
+   }
+  },
+  {
+   "id": 47,
+   "name": "Victory text",
+   "kind": "Text",
+   "x": 162,
+   "y": 270,
+   "w": 960,
+   "h": 24,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{victory.text}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{victory.text}"
+    }
+   }
+  },
+  {
+   "id": 48,
+   "name": "Run text",
+   "kind": "Text",
+   "x": 162,
+   "y": 312,
+   "w": 960,
+   "h": 24,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{run.text}",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{run.text}"
+    }
+   }
+  },
+  {
+   "id": 49,
+   "name": "Victory Next depth",
+   "kind": "Button",
+   "x": 342,
+   "y": 396,
+   "w": 600,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "{next.text}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "{next.text}",
+     "action": "next",
+     "visible": "game.next"
+    }
+   }
+  },
+  {
+   "id": 50,
+   "name": "Victory Leave",
+   "kind": "Button",
+   "x": 342,
+   "y": 468,
+   "w": 600,
+   "h": 60,
+   "parent": 42,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Leave",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Leave",
+     "action": "leave"
+    }
+   }
+  },
+  {
+   "id": 51,
+   "name": "Defeat",
+   "kind": "Empty",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": null,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "visible": "game.lost"
+    }
+   }
+  },
+  {
+   "id": 52,
+   "name": "Defeat shade",
+   "kind": "Panel",
+   "x": 0,
+   "y": 0,
+   "w": 1284,
+   "h": 720,
+   "parent": 51,
+   "anchor_min": [
+    0,
+    0
+   ],
+   "anchor_max": [
+    1,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "targets": {
+    "blockgine": {
+     "look": "shade:death"
+    }
+   }
+  },
+  {
+   "id": 53,
+   "name": "Defeat title",
+   "kind": "Text",
+   "x": 162,
+   "y": 180,
+   "w": 960,
+   "h": 48,
+   "parent": 51,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Defeat",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 60,
+   "targets": {
+    "blockgine": {
+     "text": "Defeat"
+    }
+   }
+  },
+  {
+   "id": 54,
+   "name": "Defeat text",
+   "kind": "Text",
+   "x": 162,
+   "y": 255,
+   "w": 960,
+   "h": 24,
+   "parent": 51,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{lost.text}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{lost.text}"
+    }
+   }
+  },
+  {
+   "id": 55,
+   "name": "Defeat Try again",
+   "kind": "Button",
+   "x": 342,
+   "y": 396,
+   "w": 600,
+   "h": 60,
+   "parent": 51,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Try again",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Try again",
+     "action": "retry",
+     "visible": "game.retry"
+    }
+   }
+  },
+  {
+   "id": 56,
+   "name": "Defeat Leave",
+   "kind": "Button",
+   "x": 342,
+   "y": 468,
+   "w": 600,
+   "h": 60,
+   "parent": 51,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Leave",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Leave",
+     "action": "leave"
+    }
+   }
+  },
+  {
+   "id": 57,
+   "name": "Defeat easier",
+   "kind": "Button",
+   "x": 342,
+   "y": 324,
+   "w": 600,
+   "h": 60,
+   "parent": 51,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "{easier.text}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "{easier.text}",
+     "action": "retry easier",
+     "visible": "lost.easier"
+    }
+   }
+  }
+ ]
+}

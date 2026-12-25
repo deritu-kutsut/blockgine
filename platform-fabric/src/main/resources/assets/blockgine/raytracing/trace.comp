@@ -1,0 +1,287 @@
+#version 460
+#extension GL_EXT_ray_query : require
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_buffer_reference_uvec2 : require
+#extension GL_EXT_nonuniform_qualifier : require
+
+#include common.glsl
+
+layout(set = 0, binding = 0) uniform accelerationStructureEXT world;
+// The first ones are a white one, those of the glint, for items and for armour, the sky and the map of the roofs.
+layout(set = 0, binding = 2) uniform sampler2D pictures[PICTURES];
+// Here the glint waits for the light, because it is added to what is seen. So does the light of an image, and the last number is 0.5 then. Nothing else uses this picture until the last step.
+layout(set = 0, binding = 5, rgba8) uniform writeonly image2D finished;
+
+#include sky.glsl
+
+struct Surface {
+    uvec2 vertices;
+    uvec2 indices;
+    // Where the tangents and the light of the vertices are, or 0 with only one picture.
+    uvec2 details;
+    uvec2 nothing;
+    // The colour, the normal map, roughness with metal, and light. The last three may be 0.
+    uvec4 picture;
+};
+layout(std430, set = 0, binding = 4) readonly buffer Surfaces { Surface surfaces[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer Words { uint at[]; };
+
+// Things that glow do not cast shadows: they would cover the light that they carry.
+// Particles are the only thing that is not opaque. They are left out of the light that bounces, which would stop at each of them.
+// What stays and what moves have a bit each too.
+const uint SOLID = 1u, EVERYTHING = 3u, STILL = 4u, MOVING = 8u;
+const float FAR = 200.0, PI = 3.14159265;
+
+struct Hit {
+    bool found;
+    vec3 position, normal, face, albedo, glint, light;
+    float glow, distance, roughness, metallic, open;
+};
+
+uint seed;
+
+float random() {
+    seed = seed * 747796405u + 2891336453u;
+    uint word = ((seed >> ((seed >> 28u) + 4u)) ^ seed) * 277803737u;
+    return float((word >> 22u) ^ word) / 4294967296.0;
+}
+
+vec3 onSphere() {
+    float z = random() * 2.0 - 1.0, a = random() * 2.0 * PI, r = sqrt(max(0.0, 1.0 - z * z));
+    return vec3(r * cos(a), r * sin(a), z);
+}
+
+// Where the picture of a triangle is touched.
+vec2 place(Surface surface, int triangle, vec2 corner) {
+    float weight[3] = float[](1.0 - corner.x - corner.y, corner.x, corner.y);
+    Words vertices = Words(surface.vertices), indices = Words(surface.indices);
+    vec2 uv = vec2(0.0);
+    for (int i = 0; i < 3; i++) {
+        uint v = indices.at[triangle * 3 + i] * 8u;
+        uv += weight[i] * uintBitsToFloat(uvec2(vertices.at[v + 3u], vertices.at[v + 4u]));
+    }
+    return uv;
+}
+
+// An image as small as it is seen from there. Only those of materials have smaller versions: the pixels of Minecraft are never mixed.
+// From the side a pixel covers a long piece of it, so four places along {longer} are looked at.
+vec4 seen(uint picture, vec2 uv, float detail, vec2 longer) {
+    int which = int(picture);
+    if (textureQueryLevels(pictures[nonuniformEXT(which)]) < 2) return textureLod(pictures[nonuniformEXT(which)], uv, 0.0);
+    vec2 size = vec2(textureSize(pictures[nonuniformEXT(which)], 0));
+    float level = max(0.0, detail + 0.5 * log2(size.x * size.y));
+    if (longer == vec2(0.0)) return textureLod(pictures[nonuniformEXT(which)], uv, level);
+    vec4 sum = vec4(0.0);
+    for (int i = 0; i < 4; i++) sum += textureLod(pictures[nonuniformEXT(which)], uv + longer * (float(i) / 4.0 - 0.375), level) * 0.25;
+    return sum;
+}
+
+// The flags say whether it sees particles, and the mask what else. It begins this far from the origin.
+// From the eye, where several faces are in the same place it chooses the same one that is seen without rays.
+// A ray stands for all that a pixel sees, so it has a width: the first number of {wide} where it begins, and the second more in each metre.
+Hit trace(vec3 origin, vec3 way, uint flags, uint mask, float from, bool eye, vec2 wide) {
+    Hit hit;
+    hit.found = false;
+    rayQueryEXT ray;
+    rayQueryInitializeEXT(ray, world, flags, mask, origin, from, way, FAR);
+    // It only stops at particles, the pictures with holes.
+    while (rayQueryProceedEXT(ray)) {
+        Surface cut = surfaces[rayQueryGetIntersectionInstanceCustomIndexEXT(ray, false) + rayQueryGetIntersectionGeometryIndexEXT(ray, false)];
+        vec2 uv = place(cut, rayQueryGetIntersectionPrimitiveIndexEXT(ray, false), rayQueryGetIntersectionBarycentricsEXT(ray, false));
+        if (textureLod(pictures[nonuniformEXT(cut.picture.x)], uv, 0.0).a >= 0.1) rayQueryConfirmIntersectionEXT(ray);
+    }
+    if (rayQueryGetIntersectionTypeEXT(ray, true) == gl_RayQueryCommittedIntersectionNoneEXT) return hit;
+    hit.found = true;
+    hit.distance = rayQueryGetIntersectionTEXT(ray, true);
+    int which = rayQueryGetIntersectionInstanceCustomIndexEXT(ray, true) + rayQueryGetIntersectionGeometryIndexEXT(ray, true);
+    int triangle = rayQueryGetIntersectionPrimitiveIndexEXT(ray, true);
+    vec2 corner = rayQueryGetIntersectionBarycentricsEXT(ray, true);
+    if (eye) {
+        rayQueryEXT close;
+        float least = FAR * 2.0, stopped = hit.distance;
+        rayQueryInitializeEXT(close, world, gl_RayFlagsNoOpaqueEXT, mask, origin, max(from, stopped * 0.99999), way, stopped * 1.0032);
+        while (rayQueryProceedEXT(close)) {
+            int index = rayQueryGetIntersectionInstanceCustomIndexEXT(close, false) + rayQueryGetIntersectionGeometryIndexEXT(close, false);
+            int touched = rayQueryGetIntersectionPrimitiveIndexEXT(close, false);
+            vec2 at = rayQueryGetIntersectionBarycentricsEXT(close, false);
+            float distance = rayQueryGetIntersectionTEXT(close, false);
+            Surface other = surfaces[index];
+            uint v = Words(other.indices).at[touched * 3] * 8u;
+            Words vertices = Words(other.vertices);
+            vec3 toward = unpackSnorm4x8(vertices.at[v + 6u]).xyz;
+            float counted = distance * (1.0 - ahead(origin + way * distance, toward, float(vertices.at[v + 7u] >> 16u & 255u)));
+            if (counted >= least) continue;
+            if (textureLod(pictures[nonuniformEXT(other.picture.x)], place(other, touched, at), 0.0).a < 0.1) continue;
+            least = counted;
+            hit.distance = distance;
+            which = index;
+            triangle = touched;
+            corner = at;
+        }
+    }
+    hit.position = origin + way * hit.distance;
+    Surface surface = surfaces[which];
+    float weight[3] = float[](1.0 - corner.x - corner.y, corner.x, corner.y);
+    Words vertices = Words(surface.vertices), indices = Words(surface.indices);
+    vec3 at[3], normal = vec3(0.0);
+    vec2 touch[3];
+    vec4 color = vec4(0.0);
+    float kind = 0.0;
+    for (int i = 0; i < 3; i++) {
+        // Eight words per vertex: position, texture, colour, normal with glow, roughness, metal, layer and glint.
+        uint v = indices.at[triangle * 3 + i] * 8u;
+        at[i] = uintBitsToFloat(uvec3(vertices.at[v], vertices.at[v + 1u], vertices.at[v + 2u]));
+        touch[i] = uintBitsToFloat(uvec2(vertices.at[v + 3u], vertices.at[v + 4u]));
+        color += weight[i] * unpackUnorm4x8(vertices.at[v + 5u]);
+        vec4 packed = unpackSnorm4x8(vertices.at[v + 6u]);
+        normal += weight[i] * packed.xyz;
+        hit.glow = clamp(packed.w, 0.0, 1.0);
+        vec4 material = unpackUnorm4x8(vertices.at[v + 7u]);
+        hit.roughness = material.x;
+        hit.metallic = material.y;
+        // The other bits are for the wind, which does not blow here: what stays is only made once.
+        kind = mod(floor(material.w * 255.0 + 0.5), 4.0);
+    }
+    vec3 face = cross(at[1] - at[0], at[2] - at[0]);
+    hit.face = length(face) > 0.0 ? normalize(face) : -way;
+    if (dot(hit.face, way) > 0.0) hit.face = -hit.face;
+    hit.normal = length(normal) > 0.001 ? normalize(normal) : hit.face;
+    vec2 uv = touch[0] * weight[0] + touch[1] * weight[1] + touch[2] * weight[2], across = touch[1] - touch[0], along = touch[2] - touch[0];
+    // How much of an image the width of the ray covers, as a power of two.
+    float width = max(wide.x + wide.y * hit.distance, 1e-6), slope = max(abs(dot(hit.face, way)), 0.02);
+    float detail = 0.5 * log2(max(abs(across.x * along.y - across.y * along.x), 1e-12) / max(length(face), 1e-12)) + log2(width);
+    vec2 longer = vec2(0.0);
+    if (eye && slope < 0.7 && length(face) > 0.0) {
+        vec3 far = normalize(way - hit.face * dot(hit.face, way)) * width / slope, one = at[1] - at[0], two = at[2] - at[0];
+        longer = (across * dot(cross(far, two), face) + along * dot(cross(one, far), face)) / dot(face, face);
+        detail += max(0.0, -log2(slope) - 2.0);
+    } else detail -= 0.5 * log2(slope);
+    color *= seen(surface.picture.x, uv, detail, longer);
+    hit.albedo = pow(color.rgb, vec3(2.2));
+    hit.light = vec3(0.0);
+    hit.open = 1.0;
+    if (surface.details != uvec2(0u)) {
+        Words details = Words(surface.details);
+        vec4 tangent = vec4(0.0), light = vec4(0.0);
+        for (int i = 0; i < 3; i++) {
+            uint v = indices.at[triangle * 3 + i] * 2u;
+            tangent += weight[i] * unpackSnorm4x8(details.at[v]);
+            light = unpackUnorm4x8(details.at[v + 1u]);
+        }
+        int uses = int(light.w * 255.0 + 0.5);
+        if (surface.picture.z == 0xFFFFFFFFu) {
+            if ((uses & 2) != 0) hit.metallic = 0.0;
+        } else if (surface.picture.z > 0u) {
+            vec3 image = seen(surface.picture.z, uv, detail, longer).rgb;
+            if ((uses & 1) != 0) hit.roughness *= image.y;
+            if ((uses & 2) != 0) hit.metallic *= image.z;
+            hit.open = uncovered(image.x, uses);
+        }
+        if (surface.picture.y > 0u) {
+            vec4 bump = seen(surface.picture.y, uv, detail, longer);
+            hit.normal = bumped(hit.normal, tangent, bump.rgb);
+            hit.roughness = roughened(hit.roughness, tangent, bump.a);
+        }
+        if (surface.picture.w > 0u) hit.light = pow(seen(surface.picture.w, uv, detail, longer).rgb, vec3(2.2)) * light.rgb;
+    }
+    hit.glint = vec3(0.0);
+    if (kind > 2.5) hit.glint = textureLod(pictures[2], glinting(uv, kind), 0.0).rgb;
+    else if (kind > 0.5) hit.glint = textureLod(pictures[1], glinting(uv, kind), 0.0).rgb;
+    return hit;
+}
+
+float visible(vec3 origin, vec3 way, float reach) {
+    if (reach <= 0.0) return 1.0;
+    rayQueryEXT ray;
+    rayQueryInitializeEXT(ray, world, gl_RayFlagsOpaqueEXT | gl_RayFlagsTerminateOnFirstHitEXT, SOLID, origin, 0.0, way, reach);
+    while (rayQueryProceedEXT(ray)) { }
+    return rayQueryGetIntersectionTypeEXT(ray, true) == gl_RayQueryCommittedIntersectionNoneEXT ? 1.0 : 0.0;
+}
+
+vec3 sun(vec3 origin, vec3 normal) {
+    float facing = max(dot(normal, -SunDirection.xyz), 0.0);
+    if (facing <= 0.0) return vec3(0.0);
+    vec3 light = SunColor.rgb * facing * visible(origin, normalize(-SunDirection.xyz + onSphere() * 0.025), FAR);
+    return Clouds.w > 0.0 ? light * clouded(origin, pictures[3]) : light;
+}
+
+vec3 lamp(int i, vec3 position, vec3 origin, vec3 normal) {
+    vec3 to = LightPosition[i].xyz - position;
+    float away = length(to), reach = clamp(1.0 - away / LightPosition[i].w, 0.0, 1.0);
+    if (reach <= 0.0) return vec3(0.0);
+    vec3 strength = LightColor[i].rgb * reach * reach * (max(dot(normal, to / max(away, 0.001)), 0.0) * 0.85 + 0.15) * 2.0;
+    // The ball around a light is empty, because the torch itself is there.
+    vec3 aim = LightPosition[i].xyz + onSphere() * 0.18 - origin;
+    float distance = length(aim);
+    return strength * visible(origin, aim / distance, distance - 0.95);
+}
+
+vec3 sky(vec3 way) {
+    return mix(GroundColor.rgb, SkyColor.rgb, way.y * 0.5 + 0.5);
+}
+
+// Light that arrives at something seen through a bounce. One lamp stands for all of them.
+vec3 quick(Hit hit) {
+    if (hit.glow > 0.5) return hit.albedo;
+    vec3 origin = hit.position + hit.face * 0.004, light = sky(hit.normal) * 0.6 * hit.open + sun(origin, hit.normal);
+    int count = int(Settings.z);
+    if (count > 0) light += lamp(min(int(random() * float(count)), count - 1), hit.position, origin, hit.normal) * float(count);
+    return min(hit.albedo * exposed(light) * shaded(hit.normal) + hit.light, vec3(1.0));
+}
+
+void main() {
+    ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(pixel, imageSize(images[0])))) return;
+    // The same numbers in every frame, so the picture does not boil.
+    seed = uint(pixel.x) * 1973u + uint(pixel.y) * 9277u + 26699u;
+    random();
+    vec3 way = direction(pixel);
+    vec2 wide = vec2(0.0, distance(way, direction(pixel + ivec2(0, 1))));
+    float from = opening(way, vec2(pixel));
+    Hit hit = trace(Eye.xyz, way, gl_RayFlagsNoneEXT, from > 0.0 ? STILL : EVERYTHING, from, true, wide);
+    if (from > 0.0) {
+        Hit moving = trace(Eye.xyz, way, gl_RayFlagsNoneEXT, MOVING, 0.0, true, wide);
+        if (moving.found && (!hit.found || moving.distance < hit.distance)) hit = moving;
+    }
+    if (!hit.found) {
+        for (int i = 0; i < 8; i += i < 2 ? 1 : 2) imageStore(images[i], pixel, vec4(0.0));
+        imageStore(finished, pixel, vec4(0.0));
+        return;
+    }
+    imageStore(images[0], pixel, vec4(hit.albedo, hit.glow));
+    imageStore(images[1], pixel, vec4(hit.normal, hit.distance));
+    bool shines = hit.glint == vec3(0.0) && hit.light != vec3(0.0);
+    imageStore(finished, pixel, shines ? vec4(pow(hit.light, vec3(1.0 / 2.2)), 0.5) : vec4(hit.glint, 1.0));
+    vec3 origin = hit.position + hit.face * (0.002 + hit.distance * 0.0001), direct = vec3(0.0), bounced = vec3(0.0), reflected = vec3(0.0);
+    if (hit.glow < 0.99) {
+        direct = sun(origin, hit.normal);
+        reflected = direct * highlight(hit.normal, -SunDirection.xyz, -way, hit.roughness);
+        int count = int(Settings.z);
+        for (int i = 0; i < count; i++) {
+            vec3 light = lamp(i, hit.position, origin, hit.normal);
+            direct += light;
+            reflected += light * highlight(hit.normal, normalize(LightPosition[i].xyz - hit.position), -way, hit.roughness);
+        }
+        for (int i = 0; i < 2; i++) {
+            vec3 out_ = hit.normal + onSphere() * 0.999;
+            if (dot(out_, hit.face) < 0.0) out_ = reflect(out_, hit.face);
+            out_ = normalize(out_);
+            Hit next = trace(origin, out_, gl_RayFlagsCullNoOpaqueEXT, EVERYTHING, 0.0, false, vec2(wide.y * hit.distance, 0.3));
+            bounced += (next.found ? quick(next) : sky(out_)) * 0.5;
+        }
+        // Matt blocks reflect nothing, so they need no ray.
+        if (hit.roughness < 0.99 || hit.metallic > 0.0) {
+            // The rougher the surface, the wider the reflection. How strong it is comes after the filter, so that it does not blur the colours.
+            vec3 mirror = normalize(reflect(way, hit.normal) + onSphere() * hit.roughness * hit.roughness * 0.95);
+            if (dot(mirror, hit.face) < 0.0) mirror = reflect(mirror, hit.face);
+            Hit next = trace(origin, mirror, gl_RayFlagsCullNoOpaqueEXT, EVERYTHING, 0.0, false, vec2(wide.y * hit.distance, wide.y + hit.roughness * hit.roughness));
+            vec3 there = next.found ? next.glint == vec3(0.0) ? quick(next) : glinted(quick(next), next.glint) : Heaven.w > 0.0 ? heaven(mirror, pictures[3]) : FogColor.rgb;
+            reflected += there * uncovered(hit.open, hit.normal, -way, hit.roughness);
+        }
+    }
+    imageStore(images[2], pixel, vec4(direct, hit.metallic));
+    // The rays find what the triangles cover. An image of occlusion has the cracks that the triangles do not, so it still counts, and only for the light that
+    // bounces and for what is reflected: lamps and the sun have their own rays. It waits until the filter is done, which would blur the cracks.
+    imageStore(images[4], pixel, vec4(bounced, hit.open));
+    imageStore(images[6], pixel, vec4(reflected, hit.roughness));
+}

@@ -1,0 +1,21 @@
+plugins { id 'maven-publish' }
+
+// The core never depends on Minecraft or Fabric. Both libraries below also ship with Minecraft.
+dependencies {
+    api 'org.joml:joml:1.10.8'
+    api 'com.google.code.gson:gson:2.13.2'
+}
+
+// What the author of a plugin compiles against, with the sources: gradlew :engine-core:publish -PpublishTo=<folder>
+java { withSourcesJar() }
+publishing {
+    publications { core(MavenPublication) { from components.java } }
+    if (project.hasProperty('publishTo')) repositories { maven { url = rootProject.file(project.property('publishTo')) } }
+}
+
+// The code of the guide is compiled and run.
+test {
+    def guide = rootProject.file('docs/PLUGINS.md')
+    inputs.file(guide).withPathSensitivity(PathSensitivity.NONE)
+    systemProperty 'blockgine.guide', guide.path
+}

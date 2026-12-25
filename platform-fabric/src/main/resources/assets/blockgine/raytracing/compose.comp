@@ -1,0 +1,33 @@
+#version 460
+#extension GL_EXT_ray_query : require
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_buffer_reference_uvec2 : require
+#extension GL_EXT_nonuniform_qualifier : require
+
+#include common.glsl
+#include liquid.glsl
+
+// It comes with the glint of each pixel, or with its own light when the last number is 0.5.
+layout(set = 0, binding = 5, rgba8) uniform image2D finished;
+
+void main() {
+    ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(pixel, imageSize(images[0])))) return;
+    vec4 base = imageLoad(images[0], pixel), here = imageLoad(images[1], pixel);
+    vec3 color = FogColor.rgb, way = direction(pixel);
+    if (here.w <= 0.0 && Heaven.w > 0.0) color = heaven(way, liquidPictures[3]);
+    if (here.w > 0.0) {
+        vec4 direct = imageLoad(images[2 + from], pixel), shine = imageLoad(images[6 + from], pixel), bounced = imageLoad(images[4 + from], pixel);
+        vec3 light = direct.rgb + bounced.rgb * bounced.a;
+        color = mix(lit(base.rgb, here.xyz, -way, light, shine.rgb, shine.a, direct.a), base.rgb, base.a);
+        vec4 last = imageLoad(finished, pixel);
+        vec3 glint = last.a > 0.75 ? last.rgb : vec3(0.0);
+        if (last.a < 0.75) color = min(color + pow(last.rgb, vec3(2.2)), vec3(1.0));
+        if (glint != vec3(0.0)) color = glinted(color, glint);
+        color = mix(color, FogColor.rgb, smoothstep(Settings.x, Settings.y, length(way.xz * here.w)));
+    }
+    float reach = here.w > 0.0 ? here.w : 200.0;
+    vec3 shown = under(pow(color, vec3(1.0 / 2.2)), way, reach);
+    vec4 drops = falling(way, reach, liquidPictures[3], liquidPictures[4]);
+    imageStore(finished, pixel, vec4(mix(shown, drops.rgb, drops.a), 1.0));
+}

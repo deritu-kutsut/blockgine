@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "blockgine",
+  "version": "${version}",
+  "name": "Blockgine",
+  "description": "Modular game engine running on the Minecraft client.",
+  "authors": ["Deritu"],
+  "license": ["MIT", "All-Rights-Reserved"],
+  "environment": "client",
+  "entrypoints": { "client": ["dev.deritu.blockgine.fabric.BlockgineClient"] },
+  "mixins": ["blockgine.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" }
+}

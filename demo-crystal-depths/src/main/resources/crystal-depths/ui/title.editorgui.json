@@ -1,0 +1,397 @@
+{
+ "title": "Title",
+ "width": 1284,
+ "height": 720,
+ "canvas_match": 0.5,
+ "background": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "targets": {
+  "blockgine": {
+   "pixel": 3
+  }
+ },
+ "elements": [
+  {
+   "id": 1,
+   "name": "Name",
+   "kind": "Text",
+   "x": 192,
+   "y": 72,
+   "w": 900,
+   "h": 144,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    1
+   ],
+   "anchor_max": [
+    0.5,
+    1
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{game.title}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "align": 1,
+   "font_size": 180,
+   "targets": {
+    "blockgine": {
+     "text": "{game.title}",
+     "look": "block:amethyst_block"
+    }
+   }
+  },
+  {
+   "id": 2,
+   "name": "Level",
+   "kind": "Text",
+   "x": 192,
+   "y": 246,
+   "w": 900,
+   "h": 24,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{level.name}",
+   "text_color": [
+    255,
+    255,
+    85,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{level.name}"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "name": "Level info",
+   "kind": "Text",
+   "x": 192,
+   "y": 279,
+   "w": 900,
+   "h": 24,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "{level.info}",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "align": 1,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "text": "{level.info}"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "name": "Play",
+   "kind": "Button",
+   "x": 342,
+   "y": 324,
+   "w": 600,
+   "h": 60,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "{title.play}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "{title.play}",
+     "action": "play"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "name": "Difficulty",
+   "kind": "Button",
+   "x": 342,
+   "y": 396,
+   "w": 600,
+   "h": 60,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "{difficulty.text}",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "{difficulty.text}",
+     "action": "difficulty",
+     "visible": "difficulty.free"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "name": "Levels",
+   "kind": "Button",
+   "x": 342,
+   "y": 468,
+   "w": 600,
+   "h": 60,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Levels",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Levels",
+     "action": "levels"
+    }
+   }
+  },
+  {
+   "id": 7,
+   "name": "Back",
+   "kind": "Button",
+   "x": 342,
+   "y": 540,
+   "w": 600,
+   "h": 60,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    111,
+    111,
+    111,
+    255
+   ],
+   "text": "Back",
+   "text_color": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button",
+     "text": "Back",
+     "action": "back"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "name": "Difficulty off",
+   "kind": "Panel",
+   "x": 342,
+   "y": 396,
+   "w": 600,
+   "h": 60,
+   "parent": null,
+   "anchor_min": [
+    0.5,
+    0.75
+   ],
+   "anchor_max": [
+    0.5,
+    0.75
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "fill": [
+    48,
+    48,
+    48,
+    255
+   ],
+   "text": "{difficulty.text}",
+   "text_color": [
+    170,
+    170,
+    170,
+    255
+   ],
+   "stroke": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "stroke_w": 3,
+   "font_size": 30,
+   "targets": {
+    "blockgine": {
+     "look": "gui:widget/button_disabled",
+     "text": "{difficulty.text}",
+     "visible": "difficulty.fixed"
+    }
+   }
+  }
+ ]
+}

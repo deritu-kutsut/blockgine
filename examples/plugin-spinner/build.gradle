@@ -1,0 +1,2 @@
+// The engine is already in the game, so the jar only has the plugin.
+dependencies { compileOnly project(':engine-core') }

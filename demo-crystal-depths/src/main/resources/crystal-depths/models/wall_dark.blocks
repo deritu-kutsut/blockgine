@@ -1,0 +1,11 @@
+{
+  "blocks": [
+    {"mix": [{"id": "polished_deepslate"}], "at": [-2, 0, -0.5], "size": [4, 1, 1]},
+    {"mix": [{"id": "polished_blackstone_bricks", "weight": 6}, {"id": "cracked_polished_blackstone_bricks", "weight": 2}, {"id": "gilded_blackstone", "weight": 1}], "at": [-1, 1, -0.5], "size": [2, 2, 1]},
+    {"id": "polished_blackstone_brick_wall", "state": "up=false,east=tall,west=tall", "at": [-2, 1, -0.5], "size": [1, 2, 1]},
+    {"id": "polished_blackstone_brick_wall", "state": "up=false,east=tall,west=tall", "at": [1, 1, -0.5], "size": [1, 2, 1]},
+    {"id": "crying_obsidian", "at": [-2, 3, -0.5], "glow": 0.25},
+    {"mix": [{"id": "deepslate_tiles", "weight": 5}, {"id": "cracked_deepslate_tiles", "weight": 1}], "at": [-1, 3, -0.5], "size": [2, 1, 1]},
+    {"id": "crying_obsidian", "at": [1, 3, -0.5], "glow": 0.25}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "blocks": [
+    {"id": "soul_wall_torch", "state": "facing=south", "at": [-0.5, -0.45, 0.25], "scale": 1.5, "glow": 0.8}
+  ]
+}
